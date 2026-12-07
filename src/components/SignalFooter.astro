@@ -21,8 +21,7 @@ const termsPath = game ? `${game}/terms` as const : 'terms';
 const subscriptionGameIds: Record<GameSlug, string> = {
   'cheeky-roll': '383a92a6-db81-44a6-9a6c-fd2cc1ab17eb',
 };
-const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL
-  ?? 'https://game-admn.oddknack.com/api/v1/public/game-subscriptions';
+const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
 ---
 
 <footer id="signal" class="footer-section">
@@ -211,8 +210,13 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL
   const feedback = document.getElementById('signal-feedback');
   const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const challengeContainer = document.getElementById('signal-challenge');
+  const productionSite = ['oddknack.com', 'www.oddknack.com'].includes(location.hostname);
+  const endpoint = form?.dataset.endpoint ?? (productionSite
+    ? 'https://game-admn.oddknack.com/api/v1/public/game-subscriptions'
+    : undefined);
   let challenge: Promise<() => void> | undefined;
   let turnstileToken = '';
+  let verificationRequested = false;
 
   function showSubscriptionFeedback(message: string, state: 'ok' | 'error') {
     if (feedback) {
@@ -222,28 +226,30 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL
   }
 
   function startChallenge() {
-    const endpoint = form?.dataset.endpoint;
-    if (challenge || !challengeContainer || !endpoint) return;
-    challenge = renderSubscriptionChallenge(
-      challengeContainer,
-      endpoint,
-      (token) => {
-        turnstileToken = token;
-        if (feedback?.textContent === rt.emailVerify) feedback.textContent = '';
-      },
-      () => { turnstileToken = ''; },
-      () => {
-        turnstileToken = '';
-        showSubscriptionFeedback(rt.emailVerify, 'error');
-      },
-    );
-    void challenge.catch(() => {
-      challenge = undefined;
-      showSubscriptionFeedback(rt.emailFailed, 'error');
-    });
+    if (challengeContainer && endpoint) {
+      challenge ??= renderSubscriptionChallenge(
+        challengeContainer,
+        endpoint,
+        (token) => {
+          turnstileToken = token;
+          if (feedback?.textContent === rt.emailVerify) feedback.textContent = '';
+        },
+        () => { turnstileToken = ''; },
+        () => {
+          turnstileToken = '';
+          if (verificationRequested) showSubscriptionFeedback(rt.emailVerify, 'error');
+        },
+      ).catch((error: unknown) => {
+        challenge = undefined;
+        throw error;
+      });
+    }
+    return challenge;
   }
 
-  emailInput?.addEventListener('focus', startChallenge);
+  emailInput?.addEventListener('focus', () => {
+    void startChallenge()?.catch(() => {});
+  });
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -256,20 +262,32 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL
     }
 
     const email = emailInput.value.trim();
-    const { endpoint, gameId } = form.dataset;
+    const { gameId } = form.dataset;
     if (!endpoint || !gameId) {
-      showSubscriptionFeedback(rt.emailFailed, 'error');
-      return;
-    }
-    if (!turnstileToken) {
-      showSubscriptionFeedback(rt.emailVerify, 'error');
-      startChallenge();
+      showSubscriptionFeedback(rt.emailPreviewUnavailable, 'error');
       return;
     }
 
     submitButton.disabled = true;
     form.setAttribute('aria-busy', 'true');
     if (feedback) feedback.textContent = '';
+    verificationRequested = true;
+    try {
+      await startChallenge();
+    } catch {
+      showSubscriptionFeedback(rt.emailVerifyUnavailable, 'error');
+    } finally {
+      form.removeAttribute('aria-busy');
+      submitButton.disabled = false;
+    }
+    if (!challenge) return;
+    if (!turnstileToken) {
+      showSubscriptionFeedback(rt.emailVerify, 'error');
+      return;
+    }
+
+    submitButton.disabled = true;
+    form.setAttribute('aria-busy', 'true');
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -302,6 +320,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL
     } finally {
       form.removeAttribute('aria-busy');
       submitButton.disabled = false;
+      verificationRequested = false;
       turnstileToken = '';
       const reset = await challenge;
       reset?.();

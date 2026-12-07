@@ -65,6 +65,8 @@ export interface RuntimeStrings {
   emailFailed: string;
   emailRateLimited: string;
   emailVerify: string;
+  emailVerifyUnavailable: string;
+  emailPreviewUnavailable: string;
   emailStamped: string; // {email}
   swatchCopied: string; // {hex}
   swatchFallback: string; // {hex}

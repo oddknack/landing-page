@@ -260,6 +260,8 @@ export const en: SiteContent = {
     emailFailed: 'Could not save your email. Please try again later.',
     emailRateLimited: 'Too many attempts. Please try again later.',
     emailVerify: 'Please complete the human verification.',
+    emailVerifyUnavailable: 'Could not load human verification. Please try again.',
+    emailPreviewUnavailable: 'Email subscriptions are unavailable in this preview.',
     emailStamped: 'STAMPED ✓ Registered {email} — see you when Cheeky Roll rolls out!',
     swatchCopied: 'Copied {hex} ✓',
     swatchFallback: 'Color: {hex}',

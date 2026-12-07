@@ -260,6 +260,8 @@ export const zhTw: SiteContent = {
     emailFailed: '暫時無法登記電子信箱，請稍後再試。',
     emailRateLimited: '送出太頻繁，請稍後再試。',
     emailVerify: '請先完成人機驗證。',
+    emailVerifyUnavailable: '人機驗證暫時無法載入，請稍後再試。',
+    emailPreviewUnavailable: '目前的預覽尚未連線至電子信箱登記服務。',
     emailStamped: 'STAMPED ✓ 已登記 {email}，Cheeky Roll 新消息上線見！',
     swatchCopied: '已複製色碼 {hex} ✓',
     swatchFallback: '色碼：{hex}',

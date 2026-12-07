@@ -11,14 +11,14 @@ export const frPages: SubpagePack = {
   },
   cheekyRoll: {
     metaTitle: 'Cheeky Roll — Premier jeu du studio Oddknack',
-    metaDescription: 'Cheeky Roll est un jeu de réflexion en mode portrait. Touchez une case pour faire avancer le hamster. Après avoir ramassé deux en-cas, il se met en boule. Faites glisser le doigt pour traverser plusieurs cases en un seul coup et livrer chaque en-cas à la maison au symbole correspondant.',
+    metaDescription: 'Cheeky Roll est un jeu de parcours en écran vertical. Ramasse deux friandises pour te transformer en boule, puis roule vers les maisons qui portent le même symbole.',
     backToStudio: '← Retour chez Oddknack',
     eyebrow: 'ODDKNACK // PREMIER JEU #01',
     statusPill: '● EN DÉVELOPPEMENT',
-    subtitle: 'Ramassez des en-cas, transformez le hamster en boule et roulez de maison en maison.',
+    subtitle: 'Deux livraisons en une seule roulade ?',
     overview: [
-      'Cheeky Roll est un jeu de réflexion en mode portrait. Touchez une case pour faire avancer le hamster. Après avoir ramassé deux en-cas, il se met en boule. Faites glisser le doigt pour traverser plusieurs cases en un seul coup et livrer chaque en-cas à la maison au symbole correspondant.',
-      'Pour réussir en moins de coups, choisissez quel en-cas ramasser en second et d’où lancer la roulade. Plus loin, des champignons dévient votre trajectoire, le miel arrête votre roulade et certains niveaux demandent de briser des caisses.',
+      'Tu es un hamster livreur. Tape pour avancer case par case. En ramassant une deuxième friandise, tu te changes en boule. Fais glisser ton doigt pour traverser plusieurs cases en un seul coup.',
+      'La deuxième friandise détermine ton point de départ. Trouve une trajectoire qui passe devant les deux maisons correspondantes pour les livrer en une seule roulade. Plus tard, le miel te freine, les champignons te dévient et tu peux fracasser des caisses.',
     ],
     ctaFollow: 'Suivre le dev & la Démo →',
     ctaPress: 'Presse & Contact',
@@ -50,7 +50,7 @@ export const frPages: SubpagePack = {
       },
     ],
     galleryHeading: 'Captures du jeu et illustrations',
-    gallerySub: 'Au niveau 1, une roulade suffit pour deux livraisons. Au niveau 2, le hamster retrouve sa petite taille pour tourner au coin du chemin. Capture du jeu en anglais avec sa musique et ses effets sonores.',
+    gallerySub: 'Au niveau 1, le hamster livre deux maisons en une seule roulade. Au niveau 2, il reprend sa taille normale pour tourner à un coin. La vidéo démarre sans son. Active-le pour entendre la musique et les bruitages du jeu.',
     galleryVideoLabel: 'Lire la vidéo des niveaux 1 et 2',
     galleryAlt: {
       home: 'Écran titre de Cheeky Roll avec le hamster couronné sur l’herbe',

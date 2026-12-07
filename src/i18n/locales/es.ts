@@ -260,6 +260,8 @@ export const es: SiteContent = {
     emailFailed: 'No pudimos guardar tu dirección. Vuelve a intentarlo más tarde.',
     emailRateLimited: 'Demasiados intentos. Vuelve a intentarlo más tarde.',
     emailVerify: 'Completa primero la verificación humana.',
+    emailVerifyUnavailable: 'No se pudo cargar la verificación humana. Inténtalo de nuevo.',
+    emailPreviewUnavailable: 'La suscripción por correo no está disponible en esta vista previa.',
     emailStamped: 'SELLADO ✓ {email} apuntado — ¡nos vemos con Cheeky Roll!',
     swatchCopied: 'Copiado {hex} ✓',
     swatchFallback: 'Color: {hex}',

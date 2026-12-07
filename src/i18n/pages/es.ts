@@ -11,14 +11,14 @@ export const esPages: SubpagePack = {
   },
   cheekyRoll: {
     metaTitle: 'Cheeky Roll — Primer juego del estudio Oddknack',
-    metaDescription: 'Cheeky Roll es un juego de rutas y puzles en formato vertical. Toca para mover al hámster una casilla a la vez. Tras recoger dos bocaditos, se convierte en bola. Desliza el dedo para rodar varias casillas en un solo movimiento y llevar cada bocadito a la casa con su símbolo.',
+    metaDescription: 'Cheeky Roll es un puzle de rutas en pantalla vertical. Recoge dos aperitivos para convertirte en bola, rueda hasta las casas con el símbolo correspondiente e intenta hacer dos entregas en un solo movimiento.',
     backToStudio: '← Volver a Oddknack',
     eyebrow: 'ODDKNACK // JUEGO DEBUT #01',
     statusPill: '● EN DESARROLLO',
-    subtitle: 'Recoge bocaditos, convierte al hámster en bola y rueda por el pueblo haciendo entregas.',
+    subtitle: '¿Dos entregas en un solo impulso?',
     overview: [
-      'Cheeky Roll es un juego de rutas y puzles en formato vertical. Toca para mover al hámster una casilla a la vez. Tras recoger dos bocaditos, se convierte en bola. Desliza el dedo para rodar varias casillas en un solo movimiento y llevar cada bocadito a la casa con su símbolo.',
-      'Para resolver los niveles con menos movimientos, elige qué bocadito recoger en segundo lugar y desde dónde rodar. Más adelante encontrarás setas que cambian tu dirección, almohadillas de miel que frenan la bola y niveles en los que hay que romper cajas.',
+      'Eres un hámster repartidor. Toca para avanzar casilla a casilla. Al recoger el segundo aperitivo, te conviertes en bola. Desliza el dedo para cruzar varias casillas en un solo movimiento.',
+      'La segunda recogida marca el punto de partida. Busca una ruta que pase por las dos casas con los símbolos adecuados para hacer ambas entregas de una vez. Más adelante, la miel te frena, las setas te desvían y puedes romper cajas rodando.',
     ],
     ctaFollow: 'Seguir progreso y Demo →',
     ctaPress: 'Prensa y contacto',
@@ -50,7 +50,7 @@ export const esPages: SubpagePack = {
       },
     ],
     galleryHeading: 'Capturas y arte del juego',
-    gallerySub: 'En el nivel 1, una rodada sirve para dos entregas. En el nivel 2, el hámster vuelve a adelgazar para doblar la esquina. Vídeo del juego en inglés con su música y efectos de sonido.',
+    gallerySub: 'En el nivel 1, el hámster hace dos entregas sin dejar de rodar. En el nivel 2, recupera su tamaño para doblar una esquina a pie. El vídeo empieza sin sonido. Actívalo para escuchar la música y los efectos del juego.',
     galleryVideoLabel: 'Reproducir el vídeo de los niveles 1 y 2',
     galleryAlt: {
       home: 'Pantalla de título de Cheeky Roll, con el hámster coronado sobre el césped',
