@@ -50,7 +50,7 @@ export const enPages: SubpagePack = {
       },
     ],
     galleryHeading: 'Gameplay screenshots and game art',
-    gallerySub: 'Watch one roll deliver to two cottages in level 1, then see the hamster slim down and walk around a corner in level 2. The video starts muted. Turn sound on to hear the game music and effects.',
+    gallerySub: 'Watch the hamster deliver to two cottages in one roll in level 1, then slim down and walk around a corner in level 2. The video starts muted. Turn sound on to hear the game music and effects.',
     galleryVideoLabel: 'Play the level 1 and 2 gameplay video',
     galleryAlt: {
       home: 'Cheeky Roll title screen with the hamster wearing a crown on a grassy stage',

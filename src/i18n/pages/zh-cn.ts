@@ -50,7 +50,7 @@ export const zhCnPages: SubpagePack = {
       },
     ],
     galleryHeading: '研发画面与美术预览',
-    gallerySub: '看第 1 关怎么一杆连送两家，第 2 关怎么变回瘦身后拐弯送货。视频默认静音，可以打开声音听游戏音乐和音效。',
+    gallerySub: '看第 1 关怎么一杆连送两家，第 2 关怎么变回小仓鼠再拐弯送货。视频默认静音，可以打开声音听游戏音乐和音效。',
     galleryVideoLabel: '播放第 1–2 关实机录屏',
     galleryAlt: {
       home: '《鼓腮滚滚》游戏首页，戴皇冠的仓鼠站在草地上',
