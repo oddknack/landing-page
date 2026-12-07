@@ -1,0 +1,301 @@
+import type { SubpagePack } from '../types';
+
+export const zhTwPages: SubpagePack = {
+  navLabels: {
+    backHome: '返回工作室首頁',
+    cheekyRoll: 'Cheeky Roll',
+    privacy: '隱私權政策',
+    terms: '使用者條款',
+    legalHeading: '政策與條款',
+    viewGamePage: '進入 Cheeky Roll 介紹頁 →',
+  },
+  cheekyRoll: {
+    metaTitle: 'Cheeky Roll — Oddknack 首款原創獨立遊戲',
+    metaDescription: '《鼓腮滾滾》是一款直向路線解謎遊戲。點按讓倉鼠逐格走，撿滿兩顆點心就會變成球。朝一個方向滑動，就能用一步滾過多格，把點心送到圖案相符的小屋。',
+    backToStudio: '← 返回 Oddknack 首頁',
+    eyebrow: 'ODDKNACK // DEBUT GAME #01',
+    statusPill: '● 開發中 · IN DEVELOPMENT',
+    subtitle: '撿滿兩顆點心，變成球，滾去送貨。',
+    overview: [
+      '《鼓腮滾滾》是一款直向路線解謎遊戲。點按讓倉鼠逐格走，撿滿兩顆點心就會變成球。朝一個方向滑動，就能用一步滾過多格，把點心送到圖案相符的小屋。',
+      '想用更少的步數過關，得想好第二顆點心從哪邊撿、在哪一格起滾。後續會遇到改變方向的彈跳菇、讓滾球急停的蜂蜜墊，以及需要撞碎木箱的關卡。',
+    ],
+    ctaFollow: '訂閱試玩版與開發動態 →',
+    ctaPress: '媒體 / 合作聯繫',
+    facts: [
+      { k: '開發工作室', v: 'Oddknack（獨立自研）' },
+      { k: '目前狀態', v: '核心原型與手感打磨中' },
+      { k: '預計平台', v: '行動裝置' },
+      { k: '支援語言', v: '繁中 / 簡中 / 英 / 日 / 韓 / 法 / 西' },
+    ],
+    pillarsHeading: '怎麼玩',
+    pillars: [
+      {
+        num: '01',
+        title: '點按撿點心',
+        body: '瘦身時逐格走。先看點心和小屋的位置，再決定先撿哪一顆。',
+        accent: '#4A65E8',
+      },
+      {
+        num: '02',
+        title: '撿滿兩顆，滑動滾球',
+        body: '腮幫子裝滿就會變成球。朝目標方向滑一下，滾過多格也只算一步。',
+        accent: '#FFD84D',
+      },
+      {
+        num: '03',
+        title: '送到對應的小屋',
+        body: '依圖案送點心。同一條路線經過兩間對應的小屋，就能一桿連送兩家。',
+        accent: '#D6F34B',
+      },
+    ],
+    galleryHeading: '研發畫面與美術預覽',
+    gallerySub: '第 1–2 關英文實機錄影。第 1 關一桿連送兩家，第 2 關變回瘦身後轉彎送貨。影片保留了遊戲音樂和音效。',
+    galleryVideoLabel: '播放第 1–2 關實機錄影',
+    galleryAlt: {
+      home: '《鼓腮滾滾》遊戲首頁，戴皇冠的倉鼠站在草地上',
+      gameplay: '英文版第 46 關，倉鼠在雪地棋盤上的樹洞取放點心',
+      journeyMap: '英文旅程地圖，地圖路線串起各個關卡',
+    },
+    faqHeading: '關於 Cheeky Roll 的常見問題',
+    faqs: [
+      {
+        q: 'Cheeky Roll 什麼時候會有公開試玩版（Demo）？',
+        a: '我們目前專注於打磨核心滾動手感與前期關卡，首個公開試玩版就緒後會第一時間透過官網電子報與社群頻道通知。',
+      },
+      {
+        q: '遊戲預計登上哪些平台？',
+        a: '優先推出 iOS 版。其他行動平台的發行計畫會在這裡更新。',
+      },
+      {
+        q: '未來發售後可以實況、直播或製作營利影片嗎？',
+        a: '非常歡迎！只要遵守我們的使用者條款，玩家與創作者皆可自由在 YouTube、Twitch、Bilibili 等平台直播、錄影並開啟營利。',
+      },
+      {
+        q: '如何聯繫媒體合作或回饋建議？',
+        a: '直接寫信到 hello@oddknack.com，每一封信我們都會親自閱讀回覆。',
+      },
+    ],
+  },
+  siteLegal: {
+    privacy: {
+      metaTitle: '隱私權政策 — Oddknack Studio',
+      metaDescription: '本政策說明 Oddknack 如何處理 oddknack.com 的網站造訪及聯絡資訊。',
+      kicker: 'LEGAL // PRIVACY POLICY',
+      title: '隱私權政策',
+      updatedLabel: '生效與最後更新日期',
+      updatedDate: '2026-12-07',
+      intro:
+        '本政策說明 Oddknack 如何處理 oddknack.com 的網站造訪及聯絡資訊。',
+      sections: [
+        {
+          num: '01',
+          heading: '我們處理哪些資訊',
+          paragraphs: [],
+          bullets: [
+            '官網在瀏覽器儲存主題和音效偏好。網站代管服務可能處理 IP 位址、瀏覽器資訊及請求紀錄，以提供網頁、排查故障及維護安全。網站透過 Google Fonts 載入字型，字型請求會傳送至 Google。',
+            '你透過電子郵件與我們聯絡時，我們會收到你的電子郵件地址及來信內容。目前頁尾表單只在網頁顯示回饋，輸入的電子郵件地址不會傳送給我們。',
+          ],
+        },
+        {
+          num: '02',
+          heading: '資訊用途',
+          paragraphs: ['我們使用網站造訪資料提供及維護網站、排查故障並維護安全，並以來信資訊處理你的請求。'],
+        },
+        {
+          num: '03',
+          heading: '保存期限與安全',
+          paragraphs: ['我們在維護網站、保障安全或處理來信所需的期間保存相關資訊，並遵守適用法律的保存規定。我們採用存取控制等合理措施保護資訊。'],
+        },
+        {
+          num: '04',
+          heading: '兒童隱私',
+          paragraphs: ['如果家長或監護人認為我們處理了依法須經其同意的兒童個人資訊，請聯絡 hello@oddknack.com。我們會查證並依適用法律處理。'],
+        },
+        {
+          num: '05',
+          heading: '存取、更正及刪除請求',
+          paragraphs: [
+            '你可以來信 hello@oddknack.com 請求存取、更正或刪除與你有關的資訊。如果處理是以同意為依據，你也可請求撤回同意。為驗證請求，我們可能詢問來信日期等資訊。',
+          ],
+        },
+        {
+          num: '06',
+          heading: '政策更新與聯絡方式',
+          paragraphs: ['我們會在本頁公布政策更新及更新日期。隱私問題請聯絡 hello@oddknack.com。'],
+        },
+      ],
+      contactNote: '隱私諮詢或刪除請求請聯繫：hello@oddknack.com',
+    },
+    terms: {
+      metaTitle: '使用者條款 — Oddknack Studio',
+      metaDescription: '本條款適用於 oddknack.com 及其內容。各遊戲的條款可在相應的遊戲頁面查看。',
+      kicker: 'LEGAL // TERMS OF SERVICE',
+      title: '使用者條款',
+      updatedLabel: '生效與最後更新日期',
+      updatedDate: '2026-12-07',
+      intro:
+        '本條款適用於 oddknack.com 及其內容。各遊戲的條款可在相應的遊戲頁面查看。',
+      sections: [
+        {
+          num: '01',
+          heading: '智慧財產權與品牌素材',
+          paragraphs: [
+            'Oddknack 名稱、藍色小怪標誌、《Cheeky Roll》名稱與遊戲內所有美術、程式、音樂與文字之智慧財產權均歸 Oddknack 或授權人所有。Press Kit 素材可供媒體報導、評測與非誤導性社群介紹自由使用。',
+          ],
+        },
+        {
+          num: '02',
+          heading: '合理使用與玩家回饋',
+          paragraphs: ['請勿干擾網站，包括濫用自動化請求或未經授權存取。你主動提供的回饋可供我們改進網站，無須支付報酬。'],
+        },
+        {
+          num: '03',
+          heading: '預發行內容與法定權利',
+          paragraphs: ['網站上的預發行資訊可能變動。你的法定消費者權利仍然適用。'],
+        },
+        {
+          num: '04',
+          heading: '條款變更與聯絡我們',
+          paragraphs: [
+            '我們可能視營運與法規需要修訂本條款並更新日期。任何條款或授權問題，歡迎來信 hello@oddknack.com。',
+          ],
+        },
+      ],
+      contactNote: '條款或授權洽詢：hello@oddknack.com',
+    },
+  },
+  gameLegal: {
+    'cheeky-roll': {
+      privacy: {
+        metaTitle: '隱私權政策 — Cheeky Roll',
+        metaDescription: '說明《Cheeky Roll》的遊戲資料處理、iOS 安裝驗證、第三方服務及隱私請求。',
+        kicker: 'LEGAL // PRIVACY POLICY',
+        title: 'Cheeky Roll — 隱私權政策',
+        updatedLabel: '生效與最後更新日期',
+        updatedDate: '2026-12-07',
+        intro:
+          '本政策說明 Oddknack（下稱「我們」）在營運《Cheeky Roll》時如何處理你的資訊。',
+        sections: [
+          {
+            num: '01',
+            heading: '我們處理哪些資訊',
+            paragraphs: [
+              '你透過電子郵件與我們聯絡時，我們會收到你的電子郵件地址及來信內容。',
+              '《Cheeky Roll》的遊戲統計資料可能包含隨機產生的安裝及工作階段識別碼、遊戲識別碼、應用程式版本、平台、事件時間，以及遊戲啟動、關卡嘗試與結果、重試和道具使用等事件。遊戲統計資料不包含 Apple 帳號或廣告識別碼。',
+            ],
+          },
+          {
+            num: '02',
+            heading: '遊戲資料的用途與 iOS 安裝驗證',
+            paragraphs: [
+              '我們透過遊戲事件了解遊玩情況與關卡難度、改進遊戲及排查問題。iOS 版使用 Apple App Attest 驗證請求是否來自真實的遊戲安裝，減少偽造回報及濫用。驗證涉及安裝識別碼、應用程式識別碼、驗證金鑰識別碼、公開金鑰及驗證計數。簽章私密金鑰由裝置保管。',
+            ],
+          },
+          {
+            num: '03',
+            heading: '服務供應商、廣告與商店',
+            paragraphs: [
+              '我們使用 Google Cloud 執行遊戲資料 API 並儲存相關資料。透過 App Store 下載或購買時，Apple 依其隱私權政策處理商店活動。',
+              '在啟用獎勵影片廣告的版本中，玩家可自行選擇是否觀看。Google AdMob 可能處理裝置或網路資訊及廣告互動，以投放及評估廣告並防止詐欺。若提供應用程式內購買，Apple 負責處理付款，我們可能處理商品和交易識別碼、金額及幣別以記錄購買。付款卡資訊由商店處理。',
+            ],
+          },
+          {
+            num: '04',
+            heading: '保存期限與安全',
+            paragraphs: ['我們在分析遊戲、維護安全或處理來信所需的期間保存相關資料，並遵守適用法律的保存規定。我們採取存取控制等合理措施保護所儲存的資訊。'],
+          },
+          {
+            num: '05',
+            heading: '兒童隱私',
+            paragraphs: ['如果家長或監護人認為我們處理了依法須經其同意的兒童個人資訊，請聯絡 hello@oddknack.com。我們會查證並依適用法律處理。'],
+          },
+          {
+            num: '06',
+            heading: '存取、更正及刪除請求',
+            paragraphs: [
+              '你可以來信 hello@oddknack.com，請求存取、更正或刪除與你有關的資訊。若某項處理以同意為依據，你也可請求撤回同意。為找出遊戲資料並驗證請求，我們可能請你提供安裝識別碼或大致遊玩日期。請勿傳送密碼、付款卡資訊或完整收據。',
+            ],
+          },
+          {
+            num: '07',
+            heading: '政策更新與聯絡方式',
+            paragraphs: ['我們會在本頁公布政策更新及更新日期。隱私問題請聯絡 hello@oddknack.com。'],
+          },
+        ],
+        contactNote: '隱私諮詢或刪除請求請聯繫：hello@oddknack.com',
+      },
+      terms: {
+        metaTitle: '使用者條款 — Cheeky Roll',
+        metaDescription: '本條款規範你使用 Oddknack 發行的《Cheeky Roll》及其試玩版。',
+        kicker: 'LEGAL // TERMS OF SERVICE',
+        title: 'Cheeky Roll — 使用者條款',
+        updatedLabel: '生效與最後更新日期',
+        updatedDate: '2026-12-07',
+        intro:
+          '本條款規範你使用 Oddknack 發行的《Cheeky Roll》及其試玩版。',
+        sections: [
+          {
+            num: '01',
+            heading: '條款適用範圍與 App Store',
+            paragraphs: [
+              '本條款適用於《Cheeky Roll》及其試玩版。透過第三方商店取得遊戲時，該商店的相關條款也適用。除非 App Store 為 iOS 遊戲提供自訂授權合約，否則其遊戲授權適用 Apple 的標準終端使用者授權合約。',
+            ],
+          },
+          {
+            num: '02',
+            heading: '遊戲授權',
+            paragraphs: [
+              '在遵守本條款前提下，我們授予你個人、非專屬、不可轉讓之有限授權，於個人裝置安裝並遊玩合法取得之 Oddknack 遊戲。',
+            ],
+            bullets: [
+              '未經書面同意，不得散佈、轉售或公開提供遊戲安裝檔與原始資源；',
+              '除法律明文允許外，不得對遊戲程式進行逆向工程或惡意竄改。',
+            ],
+          },
+          {
+            num: '03',
+            heading: '智慧財產權與品牌素材',
+            paragraphs: [
+              'Oddknack 名稱、藍色小怪標誌、《Cheeky Roll》名稱與遊戲內所有美術、程式、音樂與文字之智慧財產權均歸 Oddknack 或授權人所有。Press Kit 素材可供媒體報導、評測與非誤導性社群介紹自由使用。',
+            ],
+          },
+          {
+            num: '04',
+            heading: '實況、直播與二創規範',
+            paragraphs: ['我們熱烈歡迎玩家與創作者分享遊玩內容：'],
+            bullets: [
+              '可自由於 YouTube、Twitch、Bilibili 等平台直播、錄製、剪輯《Cheeky Roll》及後續作品，並開啟平台合規營利；',
+              '歡迎非商業性質之同人創作與攻略分享，請勿冒充官方帳號或夾帶違法內容。',
+            ],
+          },
+          {
+            num: '05',
+            heading: '合理使用與玩家回饋',
+            paragraphs: ['請勿干擾遊戲服務，包括偽造回報、濫用自動化請求或未經授權存取服務。你提供的回饋可供我們改進遊戲，無須支付報酬。'],
+          },
+          {
+            num: '06',
+            heading: '預發行內容與法定權利',
+            paragraphs: ['預發行資訊及試玩內容可能變動。試玩版按現況提供。在適用法律允許的範圍內，Oddknack 對間接損失的責任受到限制。你的法定消費者權利仍然適用。'],
+          },
+          {
+            num: '07',
+            heading: '獎勵影片廣告與應用程式內購買',
+            paragraphs: [
+              '若遊戲提供獎勵影片廣告，玩家可自願選擇觀看。獎勵以遊戲中該廣告位置顯示的條件為準。若 iOS 版提供應用程式內購買，付款及退款依 App Store 流程及適用法律處理。',
+            ],
+          },
+          {
+            num: '08',
+            heading: '條款變更與聯絡我們',
+            paragraphs: [
+              '我們可能視營運與法規需要修訂本條款並更新日期。任何條款或授權問題，歡迎來信 hello@oddknack.com。',
+            ],
+          },
+        ],
+        contactNote: '條款或授權洽詢：hello@oddknack.com',
+      },
+    },
+  },
+};

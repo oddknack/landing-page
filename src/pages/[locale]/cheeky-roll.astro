@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CheekyRollPage from '../../components/CheekyRollPage.astro';
+import { DEFAULT_LOCALE, LOCALE_LIST, type Locale } from '../../i18n';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  LOCALE_LIST.filter((item) => item.slug !== DEFAULT_LOCALE).map((item) => ({
+    params: { locale: item.slug },
+  }));
+
+const { locale } = Astro.params as { locale: Locale };
+---
+
+<CheekyRollPage locale={locale} />

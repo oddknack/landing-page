@@ -1,0 +1,15 @@
+---
+import { DEFAULT_LOCALE, getGameLegalPaths, LOCALE_LIST } from '../../../i18n';
+import LegalPage from '../../../components/LegalPage.astro';
+
+export function getStaticPaths() {
+  const paths = getGameLegalPaths();
+  return LOCALE_LIST.filter(({ slug }) => slug !== DEFAULT_LOCALE).flatMap(({ slug }) =>
+    paths.map((path) => ({ params: { locale: slug, ...path } })),
+  );
+}
+
+const { locale, game, docType } = Astro.params;
+---
+
+<LegalPage locale={locale} game={game} docType={docType} />

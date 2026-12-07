@@ -1,0 +1,323 @@
+import type { SubpagePack } from '../types';
+
+export const enPages: SubpagePack = {
+  navLabels: {
+    backHome: 'Back to Studio Home',
+    cheekyRoll: 'Cheeky Roll',
+    privacy: 'Privacy Policy',
+    terms: 'Terms of Service',
+    legalHeading: 'Legal',
+    viewGamePage: 'Explore Cheeky Roll Page →',
+  },
+  cheekyRoll: {
+    metaTitle: 'Cheeky Roll — Debut Game by Oddknack',
+    metaDescription: 'Cheeky Roll is a portrait-mode route puzzle. Tap to walk the hamster one tile at a time. Pick up two snacks to puff into a ball, then swipe to roll across several tiles in one move and deliver each snack to the cottage with its matching symbol.',
+    backToStudio: '← Back to Oddknack',
+    eyebrow: 'ODDKNACK // DEBUT GAME #01',
+    statusPill: '● IN DEVELOPMENT',
+    subtitle: 'Pick up snacks, puff into a ball and roll through town to make your deliveries.',
+    overview: [
+      'Cheeky Roll is a portrait-mode route puzzle. Tap to walk the hamster one tile at a time. Pick up two snacks to puff into a ball, then swipe to roll across several tiles in one move and deliver each snack to the cottage with its matching symbol.',
+      'To finish in fewer moves, choose which snack to pick up second and where to start your roll. Later levels bring mushrooms that change your direction, honey pads that stop your roll, and puzzles where the goal is to smash crates.',
+    ],
+    ctaFollow: 'Follow Demo & Dev Updates →',
+    ctaPress: 'Press & Inquiries',
+    facts: [
+      { k: 'Developer', v: 'Oddknack (100% Indie)' },
+      { k: 'Status', v: 'Core Feel & Prototype' },
+      { k: 'Platforms', v: 'Mobile' },
+      { k: 'Languages', v: 'EN / ZH / JA / KO / FR / ES' },
+    ],
+    pillarsHeading: 'How to play',
+    pillars: [
+      {
+        num: '01',
+        title: 'Tap to pick up snacks',
+        body: 'Walk one tile at a time while slim. Check where the snacks and cottages are before choosing what to pick up first.',
+        accent: '#4A65E8',
+      },
+      {
+        num: '02',
+        title: 'Pick up two, then swipe to roll',
+        body: 'With two snacks in its cheeks, the hamster puffs into a ball. Swipe in one direction to roll across several tiles in a single move.',
+        accent: '#FFD84D',
+      },
+      {
+        num: '03',
+        title: 'Deliver to matching cottages',
+        body: 'Match each snack to its cottage symbol. Line up both cottages along your route to make two deliveries in one roll.',
+        accent: '#D6F34B',
+      },
+    ],
+    galleryHeading: 'Gameplay screenshots and game art',
+    gallerySub: 'Watch two deliveries in one roll in level 1, then see the hamster slim down and turn a corner in level 2. Recorded with in-game music and sound effects.',
+    galleryVideoLabel: 'Play the level 1 and 2 gameplay video',
+    galleryAlt: {
+      home: 'Cheeky Roll title screen with the hamster wearing a crown on a grassy stage',
+      gameplay: 'Level 46 gameplay with the hamster, cottages and a tree hollow on a snowy board',
+      journeyMap: 'Town Route Map in English, with a path connecting level markers',
+    },
+    faqHeading: 'Cheeky Roll — Quick FAQ',
+    faqs: [
+      {
+        q: 'When will a playable demo of Cheeky Roll be ready?',
+        a: 'We are focused on nailing the core game feel and early stages first. As soon as our first public demo is ready, newsletter subscribers and social channels will hear first.',
+      },
+      {
+        q: 'Which platforms are planned?',
+        a: 'iOS is the first planned release. We’ll share news about other mobile platforms here.',
+      },
+      {
+        q: 'Can creators stream or make monetized videos of Cheeky Roll?',
+        a: 'Absolutely! Once demos or full builds release, creators and press are welcome to stream, record, and monetize coverage on YouTube, Twitch, Bilibili, and similar platforms.',
+      },
+      {
+        q: 'How can I reach Oddknack for press or feedback?',
+        a: 'Email us anytime at hello@oddknack.com—every message goes straight to the team.',
+      },
+    ],
+  },
+  siteLegal: {
+    privacy: {
+      metaTitle: 'Privacy Policy — Oddknack Studio',
+      metaDescription: 'This policy explains how Oddknack handles visitor and contact information on oddknack.com.',
+      kicker: 'LEGAL // PRIVACY POLICY',
+      title: 'Privacy Policy',
+      updatedLabel: 'Effective & Last Updated',
+      updatedDate: '2026-12-07',
+      intro:
+        'This policy explains how Oddknack handles visitor and contact information on oddknack.com.',
+      sections: [
+        {
+          num: '01',
+          heading: 'Information we handle',
+          paragraphs: [],
+          bullets: [
+            'The site saves theme and sound preferences in your browser. Hosting services may process IP addresses, browser details and request logs to serve and secure the site and investigate faults. The site loads typefaces from Google Fonts, which receives font requests.',
+            'If you email us, we receive your email address and the contents of your message. The current footer form displays feedback on the page without sending your address to us.',
+          ],
+        },
+        {
+          num: '02',
+          heading: 'How we use information',
+          paragraphs: [
+            'We use website access data to run and secure the site and investigate issues. We use correspondence to respond to your requests.',
+          ],
+        },
+        {
+          num: '03',
+          heading: 'Retention and security',
+          paragraphs: [
+            'We retain relevant information for as long as needed to operate and protect the site or respond to correspondence, subject to applicable legal retention requirements. We safeguard stored information with measures such as access controls.',
+          ],
+        },
+        {
+          num: '04',
+          heading: 'Children’s privacy',
+          paragraphs: [
+            'If a parent or guardian believes we have processed a child’s personal information where their consent was legally required, please contact hello@oddknack.com. We will review and address the request under applicable law.',
+          ],
+        },
+        {
+          num: '05',
+          heading: 'Access, correction and deletion',
+          paragraphs: [
+            'Email hello@oddknack.com to request access to, correction of or deletion of information relating to you, or to withdraw consent where processing relies on it. We may ask for details such as the date of your message to verify the request.',
+          ],
+        },
+        {
+          num: '06',
+          heading: 'Updates and contact',
+          paragraphs: [
+            'We post policy updates and the updated date on this page. For privacy questions, email hello@oddknack.com.',
+          ],
+        },
+      ],
+      contactNote: 'Privacy questions or deletion requests: hello@oddknack.com',
+    },
+    terms: {
+      metaTitle: 'Terms of Service — Oddknack Studio',
+      metaDescription: 'These terms apply to oddknack.com and its content. Game terms are available on the individual game pages.',
+      kicker: 'LEGAL // TERMS OF SERVICE',
+      title: 'Terms of Service',
+      updatedLabel: 'Effective & Last Updated',
+      updatedDate: '2026-12-07',
+      intro:
+        'These terms apply to oddknack.com and its content. Game terms are available on the individual game pages.',
+      sections: [
+        {
+          num: '01',
+          heading: 'Intellectual Property & Press Kit',
+          paragraphs: [
+            'All rights in the Oddknack name, mascot, Cheeky Roll title, artwork, code, music, and writing belong to Oddknack or its licensors. Official Press Kit files may be used freely for news coverage, reviews, thumbnails, and honest community posts.',
+          ],
+        },
+        {
+          num: '02',
+          heading: 'Acceptable use and feedback',
+          paragraphs: [
+            'Do not disrupt the site, including by abusing automated requests or accessing it without authorization. If you send us feedback, we may use it to improve the site without paying compensation.',
+          ],
+        },
+        {
+          num: '03',
+          heading: 'Pre-release content and statutory rights',
+          paragraphs: [
+            'Pre-release information on the site may change. Your statutory consumer rights continue to apply.',
+          ],
+        },
+        {
+          num: '04',
+          heading: 'Changes & Contact',
+          paragraphs: [
+            'We may revise these terms as our studio grows and post the updated date above. For legal or licensing inquiries, reach out to hello@oddknack.com.',
+          ],
+        },
+      ],
+      contactNote: 'Terms or licensing inquiries: hello@oddknack.com',
+    },
+  },
+  gameLegal: {
+    'cheeky-roll': {
+      privacy: {
+        metaTitle: 'Privacy Policy — Cheeky Roll',
+        metaDescription: 'How Cheeky Roll handles game data, iOS installation verification, third-party services, and privacy requests.',
+        kicker: 'LEGAL // PRIVACY POLICY',
+        title: 'Cheeky Roll — Privacy Policy',
+        updatedLabel: 'Effective & Last Updated',
+        updatedDate: '2026-12-07',
+        intro:
+          'This policy explains how Oddknack (we, us) handles information when you play Cheeky Roll.',
+        sections: [
+          {
+            num: '01',
+            heading: 'Information we handle',
+            paragraphs: [
+              'If you email us, we receive your email address and the contents of your message.',
+              'Cheeky Roll telemetry may include randomly generated installation and session identifiers, a game identifier, app version, platform, event times, and gameplay events such as launches, level attempts and outcomes, retries and item use. Game telemetry excludes your Apple Account and advertising identifier.',
+            ],
+          },
+          {
+            num: '02',
+            heading: 'How we use game data and verify iOS installations',
+            paragraphs: [
+              'We use game events to understand play and level difficulty, improve the game and investigate issues. On iOS, Apple App Attest helps verify that requests come from a genuine installation and reduce forged reports and abuse. Verification involves the installation identifier, app identifier, verification key identifier, public key and verification counter. The device holds the private signing key.',
+            ],
+          },
+          {
+            num: '03',
+            heading: 'Service providers, ads and stores',
+            paragraphs: [
+              'We use Google Cloud to run the game data API and store related data. When you download or buy through the App Store, Apple handles store activity under its privacy policy.',
+              'In versions with rewarded video enabled, players can choose to watch an ad. Google AdMob may process device or network information and ad interactions to deliver and measure ads and prevent fraud. If in-app purchases are enabled, Apple handles payment and we may process product and transaction identifiers, amount and currency to record the purchase. The store handles payment card information.',
+            ],
+          },
+          {
+            num: '04',
+            heading: 'Retention and security',
+            paragraphs: [
+              'We retain data for as long as needed to analyze the game, protect our services or respond to correspondence, subject to applicable legal retention requirements. We use reasonable safeguards, including access controls, to protect stored information.',
+            ],
+          },
+          {
+            num: '05',
+            heading: 'Children’s privacy',
+            paragraphs: [
+              'If a parent or guardian believes we have processed a child’s personal information where their consent was legally required, please contact hello@oddknack.com. We will review and address the request under applicable law.',
+            ],
+          },
+          {
+            num: '06',
+            heading: 'Access, correction and deletion',
+            paragraphs: [
+              'Email hello@oddknack.com to request access to, correction of or deletion of information relating to you. Where processing relies on consent, you may also request to withdraw it. We may ask for an installation identifier or approximate play dates to locate game data and verify the request. Please keep passwords, payment card details and full receipts out of your message.',
+            ],
+          },
+          {
+            num: '07',
+            heading: 'Updates and contact',
+            paragraphs: [
+              'We post policy updates and the updated date on this page. For privacy questions, email hello@oddknack.com.',
+            ],
+          },
+        ],
+        contactNote: 'Privacy questions or deletion requests: hello@oddknack.com',
+      },
+      terms: {
+        metaTitle: 'Terms of Service — Cheeky Roll',
+        metaDescription: 'These terms govern your use of Cheeky Roll and its demos, published by Oddknack.',
+        kicker: 'LEGAL // TERMS OF SERVICE',
+        title: 'Cheeky Roll — Terms of Service',
+        updatedLabel: 'Effective & Last Updated',
+        updatedDate: '2026-12-07',
+        intro:
+          'These terms govern your use of Cheeky Roll and its demos, published by Oddknack.',
+        sections: [
+          {
+            num: '01',
+            heading: 'Scope and App Store terms',
+            paragraphs: [
+              'These terms apply to Cheeky Roll and its demos. When you obtain the game from a third-party store, its relevant terms also apply. For the iOS game license, Apple’s Standard End User License Agreement applies unless the App Store provides a custom license agreement for the game.',
+            ],
+          },
+          {
+            num: '02',
+            heading: 'License to Play',
+            paragraphs: [
+              'Subject to these terms, we grant you a personal, non-exclusive, non-transferable license to install and play legally obtained copies of Oddknack games for personal, non-commercial enjoyment.',
+            ],
+            bullets: [
+              'Do not redistribute, resell, or publicly host game builds or raw assets without written permission;',
+              'Do not reverse-engineer, tamper with, or bypass platform protections except where expressly permitted by applicable law.',
+            ],
+          },
+          {
+            num: '03',
+            heading: 'Intellectual Property & Press Kit',
+            paragraphs: [
+              'All rights in the Oddknack name, mascot, Cheeky Roll title, artwork, code, music, and writing belong to Oddknack or its licensors. Official Press Kit files may be used freely for news coverage, reviews, thumbnails, and honest community posts.',
+            ],
+          },
+          {
+            num: '04',
+            heading: 'Streaming, Video & Fan Art Policy',
+            paragraphs: ['We love creators and community art!'],
+            bullets: [
+              'You are welcome to stream, record, review, and monetize gameplay videos of Cheeky Roll and future Oddknack titles on YouTube, Twitch, Bilibili, and similar platforms;',
+              'Non-commercial fan art, guides, and community creations are warmly encouraged as long as they do not impersonate Oddknack or promote unlawful content.',
+            ],
+          },
+          {
+            num: '05',
+            heading: 'Acceptable use and feedback',
+            paragraphs: [
+              'Do not disrupt game services by forging reports, abusing automated requests or accessing services without authorization. If you send us feedback, we may use it to improve the game without paying compensation.',
+            ],
+          },
+          {
+            num: '06',
+            heading: 'Pre-release content and statutory rights',
+            paragraphs: [
+              'Pre-release information and demo content may change. Demos are provided as is. Oddknack’s liability for indirect losses is limited to the extent permitted by applicable law. Your statutory consumer rights continue to apply.',
+            ],
+          },
+          {
+            num: '07',
+            heading: 'Rewarded video and in-app purchases',
+            paragraphs: [
+              'Where rewarded video is offered, watching is optional. The conditions shown on the relevant in-game ad placement determine the reward. If the iOS version offers in-app purchases, payments and refunds follow App Store procedures and applicable law.',
+            ],
+          },
+          {
+            num: '08',
+            heading: 'Changes & Contact',
+            paragraphs: [
+              'We may revise these terms as our studio grows and post the updated date above. For legal or licensing inquiries, reach out to hello@oddknack.com.',
+            ],
+          },
+        ],
+        contactNote: 'Terms or licensing inquiries: hello@oddknack.com',
+      },
+    },
+  },
+};

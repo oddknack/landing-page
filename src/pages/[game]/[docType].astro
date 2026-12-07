@@ -1,0 +1,12 @@
+---
+import { DEFAULT_LOCALE, getGameLegalPaths } from '../../i18n';
+import LegalPage from '../../components/LegalPage.astro';
+
+export function getStaticPaths() {
+  return getGameLegalPaths().map((params) => ({ params }));
+}
+
+const { game, docType } = Astro.params;
+---
+
+<LegalPage locale={DEFAULT_LOCALE} game={game} docType={docType} />

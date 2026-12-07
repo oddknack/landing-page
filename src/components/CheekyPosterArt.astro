@@ -1,0 +1,70 @@
+---
+import { cheekyRollMediaBase } from '../lib/cheeky-media';
+
+interface Props {
+  placement: 'home' | 'game';
+}
+
+const { placement } = Astro.props;
+const home = placement === 'home';
+const loading = home ? 'lazy' : 'eager';
+---
+
+<div class="poster-scene" aria-hidden="true">
+  <img class="poster-backdrop" src={`${cheekyRollMediaBase}/meadow-poster.webp`} alt="" width="720" height="540" loading={loading} decoding="async" />
+  <img class="poster-stage" src={`${cheekyRollMediaBase}/home-stage.webp`} alt="" width="760" height="337" loading={loading} decoding="async" />
+  <div class="poster-character" id={home ? 'cheeky-roller-parallax' : undefined}>
+    <img
+      id={home ? 'cheeky-roller-spin' : 'cr-page-roller'}
+      src={`${cheekyRollMediaBase}/hamster-ball-front.webp`}
+      alt=""
+      width="256"
+      height="256"
+      loading={loading}
+      decoding="async"
+    />
+  </div>
+</div>
+
+<style>
+  .poster-scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    isolation: isolate;
+    overflow: hidden;
+    background: #a9bf64;
+  }
+
+  .poster-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .poster-stage,
+  .poster-character {
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+
+  .poster-stage {
+    bottom: 7%;
+    width: 80%;
+    height: auto;
+  }
+
+  .poster-character {
+    bottom: 24%;
+    width: 47%;
+  }
+
+  .poster-character img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

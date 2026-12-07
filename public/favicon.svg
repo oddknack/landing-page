@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Oddknack</title>
+  <rect width="256" height="256" fill="#4A65E8"/>
+  <g transform="translate(128 128) scale(.83) translate(-128 -128)">
+    <path fill="#F8F7F4" d="M43 67Q48 56 61 55L83 53L100 31Q108 21 121 24L175 38.47Q188 42 188 54V65L217 70Q231 73 229 88L222 114.12Q219.5 125 209 125H184L209 150Q216 158 212 170L205 190Q193 223 156 228C111 234 67 217 43 186C18 153 19 102 43 67Z"/>
+    <path fill="#161820" d="M78 111Q75 110 74 114L69 138Q68 143 73 144L89 148.29Q94 149.5 95 144L101.16 121Q102 115 97 114Z M125 126Q122 128 124 132L129 143Q131 147 135 145L173 129Q177 127 175 123L170 112Q168 108 164 110Z"/>
+  </g>
+</svg>

@@ -1,0 +1,652 @@
+---
+import { GAME_NAMES, getSubpageContent, LOCALE_LIST, localePath, type GameSlug, type Locale, type SiteContent, type SubPage } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+  pagePath?: SubPage;
+  game?: GameSlug;
+}
+
+const { locale, content, pagePath = '', game } = Astro.props;
+const { footer, runtime } = content;
+const { navLabels } = getSubpageContent(locale);
+const gamePath = game ?? 'cheeky-roll';
+const gameLabel = game ? GAME_NAMES[game] : navLabels.cheekyRoll;
+const privacyPath = game ? `${game}/privacy` as const : 'privacy';
+const termsPath = game ? `${game}/terms` as const : 'terms';
+---
+
+<footer id="signal" class="footer-section">
+  <div class="container">
+    <div class="signal-panel sticker-card reveal-on-scroll">
+      <div class="signal-grid">
+        <!-- Left: Tactile Signal Subscription -->
+        <div class="signal-left">
+          <span class="section-kicker">{footer.kicker}</span>
+          <h2 class="signal-title">{footer.title}</h2>
+          <p class="signal-lead">
+            {footer.leadBefore}<strong>{footer.leadStrong}</strong>{footer.leadAfter}
+          </p>
+
+          <form class="signal-form" id="signal-form" novalidate>
+            <label for="signal-email" class="sr-only">{footer.emailLabel}</label>
+            <input
+              id="signal-email"
+              type="email"
+              autocomplete="email"
+              required
+              placeholder={footer.emailPlaceholder}
+              class="signal-input"
+            />
+            <button type="submit" class="btn-tactile btn-tactile--yellow">
+              <span>{footer.submitBtn}</span>
+            </button>
+          </form>
+          <p class="signal-feedback" id="signal-feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- Right: Channels & Press Kit Trigger -->
+        <div class="signal-right">
+          <div class="channel-card">
+            <span class="channel-head">{footer.channelsHead}</span>
+            <ul class="channel-list">
+              {footer.channels.map((item) => (
+                <li>
+                  <a href={item.href} class="channel-link">
+                    <span>{item.label}</span>
+                    <span class="channel-badge">{item.badge}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="press-row">
+              <button type="button" class="btn-tactile btn-tactile--paper press-btn" id="open-presskit-btn">
+                <Icon name="sparkles" />
+                <span>{footer.presskitBtn}</span>
+              </button>
+              <a href="mailto:hello@oddknack.com" class="mail-pill">hello@oddknack.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Language & Legal Navigation Bar -->
+      <div class="footer-lang-bar">
+        <div class="footer-lang-pills">
+          {LOCALE_LIST.map((item) => (
+            <a
+              href={localePath(item.slug, pagePath)}
+              hreflang={item.hreflang}
+              class={`footer-lang-pill ${item.slug === locale ? 'is-current' : ''}`}
+              aria-current={item.slug === locale ? 'page' : undefined}
+            >
+              {item.nativeName}
+            </a>
+          ))}
+        </div>
+        <nav class="footer-legal-links" aria-label={navLabels.legalHeading}>
+          <a href={localePath(locale, gamePath)} class:list={{ 'is-current': pagePath === gamePath }} aria-current={pagePath === gamePath ? 'page' : undefined}>{gameLabel}</a>
+          <span aria-hidden="true">·</span>
+          <a href={localePath(locale, privacyPath)} class:list={{ 'is-current': pagePath === privacyPath }} aria-current={pagePath === privacyPath ? 'page' : undefined}>{navLabels.privacy}</a>
+          <span aria-hidden="true">·</span>
+          <a href={localePath(locale, termsPath)} class:list={{ 'is-current': pagePath === termsPath }} aria-current={pagePath === termsPath ? 'page' : undefined}>{navLabels.terms}</a>
+        </nav>
+      </div>
+
+      <!-- Cobalt Brand Sign-off Banner -->
+      <div class="footer-cobalt-band">
+        <img
+          src="/brand/oddknack-logo.svg"
+          alt="Oddknack Studio"
+          width="420"
+          height="118"
+          loading="lazy"
+          class="footer-logo-img"
+        />
+        <div class="footer-meta">
+          <span class="play-counter-pill" id="workshop-play-counter">{runtime.playCounterZero}</span>
+          <span>{footer.copyright}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Native Modern Press Kit <dialog> -->
+  <dialog id="presskit-dialog" class="odd-dialog" closedby="any" aria-labelledby="presskit-title">
+    <div class="pk-head">
+      <div>
+        <span class="pk-kicker">ODDKNACK // PRESS KIT</span>
+        <h3 id="presskit-title">{footer.pkTitle}</h3>
+      </div>
+      <button type="button" class="pk-close" data-dialog-close aria-label={footer.pkCloseAria}>✕</button>
+    </div>
+
+    <div class="pk-body">
+      <div class="pk-preview-row">
+        <div class="pk-asset-box">
+          <img src="/brand/oddknack-logo.svg" alt={footer.pkLogoAlt} class="pk-logo-thumb" />
+          <div class="pk-dl-row">
+            <a href="/brand/oddknack-logo.svg" download class="pk-dl">{footer.pkDlLogoSvg}</a>
+            <a href="/brand/oddknack-logo.png" download class="pk-dl">{footer.pkDlLogoPng}</a>
+          </div>
+        </div>
+        <div class="pk-asset-box">
+          <img src="/brand/github-avatar.svg" alt={footer.pkAvatarAlt} class="pk-avatar-thumb" />
+          <div class="pk-dl-row">
+            <a href="/brand/github-avatar.svg" download class="pk-dl">{footer.pkDlAvatarSvg}</a>
+            <a href="/brand/github-avatar.png" download class="pk-dl">{footer.pkDlAvatarPng}</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="pk-sub">{footer.pkSwatchHint}</span>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-btn" data-copy-hex="#4A65E8" style="--sw:#4A65E8; --swf:#F8F7F4;">
+            <strong>Cobalt</strong>
+            <span>#4A65E8</span>
+          </button>
+          <button type="button" class="swatch-btn" data-copy-hex="#161820" style="--sw:#161820; --swf:#F8F7F4;">
+            <strong>Comic Ink</strong>
+            <span>#161820</span>
+          </button>
+          <button type="button" class="swatch-btn" data-copy-hex="#F8F7F4" style="--sw:#F8F7F4; --swf:#161820;">
+            <strong>Warm Paper</strong>
+            <span>#F8F7F4</span>
+          </button>
+          <button type="button" class="swatch-btn" data-copy-hex="#FFD84D" style="--sw:#FFD84D; --swf:#161820;">
+            <strong>Spark Yellow</strong>
+            <span>#FFD84D</span>
+          </button>
+        </div>
+        <p class="swatch-status" id="swatch-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+</footer>
+
+<script>
+  import { wireDialog } from '../lib/dialog';
+  import { fmt, getClientRuntime } from '../lib/i18n-client';
+  import { sfx } from '../lib/sfx';
+
+  const rt = getClientRuntime();
+
+  const counterEl = document.getElementById('workshop-play-counter');
+  function renderCount() {
+    if (!counterEl) return;
+    const n = sfx.getInteractions();
+    counterEl.textContent =
+      n === 0
+        ? rt.playCounterZero
+        : n >= 10
+          ? fmt(rt.playCounterPro, { n })
+          : fmt(rt.playCounterSome, { n });
+  }
+  renderCount();
+  sfx.subscribe(renderCount);
+
+  const form = document.getElementById('signal-form') as HTMLFormElement | null;
+  const emailInput = document.getElementById('signal-email') as HTMLInputElement | null;
+  const feedback = document.getElementById('signal-feedback');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!emailInput || !emailInput.checkValidity()) {
+      emailInput?.focus();
+      if (feedback) {
+        feedback.textContent = rt.emailInvalid;
+        feedback.dataset.state = 'error';
+      }
+      sfx.playChomp();
+      return;
+    }
+
+    sfx.playStamp();
+    sfx.recordInteraction();
+    if (feedback) {
+      feedback.textContent = fmt(rt.emailStamped, { email: emailInput.value });
+      feedback.dataset.state = 'ok';
+    }
+    emailInput.value = '';
+  });
+
+  const pkDialog = document.getElementById('presskit-dialog') as HTMLDialogElement | null;
+  const pkBtn = document.getElementById('open-presskit-btn');
+  const swatchStatus = document.getElementById('swatch-status');
+
+  if (pkDialog) wireDialog(pkDialog);
+
+  pkBtn?.addEventListener('click', () => {
+    sfx.playSnap();
+    sfx.recordInteraction();
+    pkDialog?.showModal();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-hex]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const hex = btn.dataset.copyHex ?? '';
+      sfx.playClick(760);
+      try {
+        await navigator.clipboard.writeText(hex);
+        if (swatchStatus) swatchStatus.textContent = fmt(rt.swatchCopied, { hex });
+      } catch {
+        if (swatchStatus) swatchStatus.textContent = fmt(rt.swatchFallback, { hex });
+      }
+    });
+  });
+</script>
+
+<style>
+  .footer-section {
+    padding-top: 1.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .signal-panel {
+    overflow: hidden;
+  }
+
+  .signal-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+  }
+
+  .signal-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .signal-lead {
+    margin: 0.75rem 0 1.4rem;
+    color: var(--fg-muted);
+    max-width: 48ch;
+    font-size: 0.96rem;
+  }
+
+  .signal-lead strong {
+    color: var(--fg);
+  }
+
+  .signal-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .signal-input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 0.82rem 1rem;
+    border-radius: 14px;
+    border: 3px solid var(--border-ink);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 600;
+    box-shadow: inset 2px 2px 0 rgba(22, 24, 32, 0.08);
+    transition: background-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+  }
+
+  .signal-input:focus,
+  .signal-input:focus-visible {
+    outline: none;
+    background: var(--bg-elevated);
+    border-color: var(--border-ink);
+    box-shadow: 4px 4px 0 var(--cobalt);
+    transform: translate(-1px, -1px);
+  }
+
+  .signal-feedback {
+    margin: 0.75rem 0 0;
+    min-height: 1.4em;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .signal-feedback[data-state='ok'] {
+    color: var(--cobalt-bright);
+  }
+
+  .signal-feedback[data-state='error'] {
+    color: var(--coral);
+  }
+
+  .channel-card {
+    padding: 1.2rem;
+    border-radius: 18px;
+    background: var(--bg-muted);
+    border: 2.5px solid var(--border-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .channel-head {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--fg-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .channel-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .channel-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.58rem 0.85rem;
+    border-radius: 12px;
+    background: var(--bg-elevated);
+    border: 2px solid var(--border-ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: transform 120ms ease, background-color 120ms ease;
+  }
+
+  .channel-link:hover {
+    transform: translateX(4px);
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  .channel-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.14rem 0.45rem;
+    border-radius: 6px;
+    border: 1.5px solid currentColor;
+  }
+
+  .press-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    padding-top: 0.4rem;
+  }
+
+  .press-btn {
+    padding: 0.54rem 0.9rem;
+    font-size: 0.84rem;
+  }
+
+  .mail-pill {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cobalt-bright);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer-lang-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding: 0.85rem clamp(1.5rem, 4vw, 2.75rem);
+    border-top: 2px dashed var(--border-subtle);
+    background: var(--bg-muted);
+  }
+
+  .footer-lang-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .footer-legal-links a {
+    color: var(--fg-muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 120ms ease, border-color 120ms ease;
+  }
+
+  .footer-legal-links a:hover,
+  .footer-legal-links a.is-current {
+    color: var(--cobalt-bright);
+    border-color: var(--cobalt-bright);
+  }
+
+  .footer-lang-pill {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.26rem 0.65rem;
+    border-radius: 999px;
+    border: 2px solid var(--border-ink);
+    background: var(--bg-elevated);
+    text-decoration: none;
+    transition: transform 110ms ease, background-color 120ms ease;
+  }
+
+  .footer-lang-pill:hover {
+    transform: translateY(-1px);
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  .footer-lang-pill.is-current {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .footer-cobalt-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.4rem clamp(1.5rem, 4vw, 2.75rem);
+    background: var(--cobalt);
+    color: var(--paper);
+    border-top: var(--ink-width) solid var(--ink);
+  }
+
+  .footer-logo-img {
+    width: clamp(190px, 28vw, 290px);
+    height: auto;
+    display: block;
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .play-counter-pill {
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  /* Press Kit Dialog */
+  .pk-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.2rem 1.4rem;
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .pk-kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--lime);
+    font-weight: 800;
+  }
+
+  .pk-head h3 {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+  }
+
+  .pk-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 2.5px solid var(--paper);
+    background: transparent;
+    color: var(--paper);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .pk-body {
+    padding: 1.35rem;
+    background: var(--bg-elevated);
+    max-height: calc(100dvh - 9.5rem);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .pk-preview-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 0.9rem;
+  }
+
+  .pk-asset-box {
+    padding: 1rem;
+    border-radius: 14px;
+    background: var(--bg-muted);
+    border: 2.5px solid var(--border-ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+  }
+
+  .pk-logo-thumb {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+  }
+
+  .pk-avatar-thumb {
+    width: 78px;
+    height: 78px;
+    border-radius: 16px;
+    border: 2.5px solid var(--ink);
+  }
+
+  .pk-dl-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .pk-dl {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 0.28rem 0.6rem;
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 2px solid var(--border-ink);
+    text-decoration: none;
+  }
+
+  .pk-sub {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--fg-muted);
+    margin-bottom: 0.55rem;
+    font-weight: 700;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+  }
+
+  .swatch-btn {
+    padding: 0.7rem 0.55rem;
+    border-radius: 12px;
+    border: 2.5px solid var(--ink);
+    background: var(--sw);
+    color: var(--swf);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .swatch-status {
+    margin: 0.55rem 0 0;
+    min-height: 1.2em;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cobalt-bright);
+  }
+
+  @media (max-width: 860px) {
+    .signal-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-meta {
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pk-preview-row,
+    .swatch-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

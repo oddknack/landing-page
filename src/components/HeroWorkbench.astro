@@ -1,0 +1,593 @@
+---
+import type { SiteContent } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  content: SiteContent;
+}
+
+const { hero } = Astro.props.content;
+---
+
+<section id="top" class="hero-section">
+  <div class="container">
+    <div class="workbench" id="hero-workbench">
+      <!-- Top Drafting Board Status Bar -->
+      <div class="workbench-bar">
+        <div class="bar-left">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span>{hero.barLeft}</span>
+        </div>
+        <div class="bar-right">
+          <span class="chomp-pill" id="chomp-counter" hidden>0</span>
+          <span>{hero.barStudio}</span>
+        </div>
+      </div>
+
+      <!-- Playable Sticker Stage -->
+      <div class="workbench-canvas" id="sticker-board">
+        {hero.stickers.map((s, idx) => (
+          <div
+            class={`desk-sticker desk-sticker--slot-${idx}`}
+            data-draggable-sticker
+            style={`--srot:${s.rot}deg; --sbg:${s.bg}; --sfg:${s.fg};`}
+            tabindex="0"
+            role="button"
+            aria-label={`${hero.stickerAriaPrefix}${s.label}`}
+          >
+            <div class={`sticker-inner sticker-inner--${s.shape}`}>
+              <span class="stk-main">{s.label}</span>
+              {s.sub && <span class="stk-sub">{s.sub}</span>}
+            </div>
+          </div>
+        ))}
+
+        <div class="burst-layer" id="hero-burst-layer" aria-hidden="true"></div>
+
+        <!-- Living Official Oddknack Brand Logo -->
+        <div class="logo-stage">
+          <button
+            type="button"
+            class="living-logo-trigger"
+            id="living-logo-btn"
+            aria-label={hero.logoAria}
+          >
+            <svg
+              class="living-logo-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 843 237"
+              role="img"
+              aria-labelledby="hero-logo-title"
+            >
+              <title id="hero-logo-title">Oddknack</title>
+
+              <g id="hero-mascot" transform="translate(15 13) scale(0.875)">
+                <g id="hero-mascot-spring">
+                  <path
+                    d="M43 67Q48 56 61 55L83 53L100 31Q108 21 121 24L175 38.47Q188 42 188 54V65L217 70Q231 73 229 88L222 114.12Q219.5 125 209 125H184L209 150Q216 158 212 170L205 190Q193 223 156 228C111 234 67 217 43 186C18 153 19 102 43 67Z"
+                    fill="#4A65E8"
+                    stroke="#161820"
+                    stroke-width="9"
+                    stroke-linejoin="round"
+                  />
+                  <g id="hero-mascot-eyes">
+                    <path
+                      d="M78 111Q75 110 74 114L69 138Q68 143 73 144L89 148.29Q94 149.5 95 144L101.16 121Q102 115 97 114Z M125 126Q122 128 124 132L129 143Q131 147 135 145L173 129Q177 127 175 123L170 112Q168 108 164 110Z"
+                      fill="#161820"
+                    />
+                  </g>
+                </g>
+              </g>
+
+              <g transform="translate(197 96)">
+                <g class="letter-hop">
+                  <path fill-rule="evenodd" fill="#161820" stroke="#161820" stroke-width="14" stroke-linejoin="round" transform="translate(0 0) rotate(-7 35 62)" d="M41 -2C15 -2 1 18 0 47C-1 79 15 99 41 100C67 101 84 80 84 49C84 19 69 -2 41 -2Z M41 18C54 18 61 29 61 49C61 69 54 80 41 80C28 80 22 69 22 49C22 29 29 18 41 18Z"/>
+                  <path fill-rule="evenodd" fill="#F8F7F4" transform="translate(0 0) rotate(-7 35 62)" d="M41 -2C15 -2 1 18 0 47C-1 79 15 99 41 100C67 101 84 80 84 49C84 19 69 -2 41 -2Z M41 18C54 18 61 29 61 49C61 69 54 80 41 80C28 80 22 69 22 49C22 29 29 18 41 18Z"/>
+                </g>
+                <g class="letter-hop">
+                  <path fill-rule="evenodd" fill="#161820" stroke="#161820" stroke-width="14" stroke-linejoin="round" transform="translate(93 0) rotate(-3 35 62)" d="M49 -1L70 1L68 98L49 99V91C44 98 36 101 28 101C11 101 0 86 0 62C0 39 12 24 29 24C37 24 44 27 49 32Z M34 43C25 43 20 50 20 62C20 75 25 82 34 82C44 82 49 74 49 62C49 50 44 43 34 43Z"/>
+                  <path fill-rule="evenodd" fill="#F8F7F4" transform="translate(93 0) rotate(-3 35 62)" d="M49 -1L70 1L68 98L49 99V91C44 98 36 101 28 101C11 101 0 86 0 62C0 39 12 24 29 24C37 24 44 27 49 32Z M34 43C25 43 20 50 20 62C20 75 25 82 34 82C44 82 49 74 49 62C49 50 44 43 34 43Z"/>
+                </g>
+                <g class="letter-hop">
+                  <path fill-rule="evenodd" fill="#161820" stroke="#161820" stroke-width="14" stroke-linejoin="round" transform="translate(166 -3) rotate(2 35 62)" d="M49 -1L70 1L68 98L49 99V91C44 98 36 101 28 101C11 101 0 86 0 62C0 39 12 24 29 24C37 24 44 27 49 32Z M34 43C25 43 20 50 20 62C20 75 25 82 34 82C44 82 49 74 49 62C49 50 44 43 34 43Z"/>
+                  <path fill-rule="evenodd" fill="#F8F7F4" transform="translate(166 -3) rotate(2 35 62)" d="M49 -1L70 1L68 98L49 99V91C44 98 36 101 28 101C11 101 0 86 0 62C0 39 12 24 29 24C37 24 44 27 49 32Z M34 43C25 43 20 50 20 62C20 75 25 82 34 82C44 82 49 74 49 62C49 50 44 43 34 43Z"/>
+                </g>
+                <g class="letter-hop">
+                  <path fill-rule="evenodd" fill="#161820" stroke="#161820" stroke-width="14" stroke-linejoin="round" transform="translate(241 0) rotate(-2 35 62)" d="M0 -1L21 0L20 51L45 28L68 27L42 58L71 99L47 101L26 72L20 79L20 100L0 98Z"/>
+                  <path fill-rule="evenodd" fill="#F8F7F4" transform="translate(241 0) rotate(-2 35 62)" d="M0 -1L21 0L20 51L45 28L68 27L42 58L71 99L47 101L26 72L20 79L20 100L0 98Z"/>
+                </g>
+                <g class="letter-hop">
+                  <path fill-rule="evenodd" fill="#161820" stroke="#161820" stroke-width="14" stroke-linejoin="round" transform="translate(318 -3) rotate(1 35 62)" d="M1 27L19 25L20 35C25 28 35 24 44 24C60 24 69 34 69 53L68 99L47 101L48 58C48 49 44 44 36 44C27 44 21 51 21 61V100L0 99Z"/>
+                  <path fill-rule="evenodd" fill="#F8F7F4" transform="translate(318 -3) rotate(1 35 62)" d="M1 27L19 25L20 35C25 28 35 24 44 24C60 24 69 34 69 53L68 99L47 101L48 58C48 49 44 44 36 44C27 44 21 51 21 61V100L0 99Z"/>
+                </g>
+                <g class="letter-hop">
+                  <path fill-rule="evenodd" fill="#161820" stroke="#161820" stroke-width="14" stroke-linejoin="round" transform="translate(394 0) rotate(-2 35 62)" d="M28 24C37 24 44 27 49 33L51 26L70 28L68 99L50 100L48 92C43 98 35 101 27 101C10 101 0 85 0 62C0 39 11 24 28 24ZM34 43C25 43 20 51 20 62C20 75 26 82 34 82C44 82 49 74 49 62C49 50 44 43 34 43Z"/>
+                  <path fill-rule="evenodd" fill="#F8F7F4" transform="translate(394 0) rotate(-2 35 62)" d="M28 24C37 24 44 27 49 33L51 26L70 28L68 99L50 100L48 92C43 98 35 101 27 101C10 101 0 85 0 62C0 39 11 24 28 24ZM34 43C25 43 20 51 20 62C20 75 26 82 34 82C44 82 49 74 49 62C49 50 44 43 34 43Z"/>
+                </g>
+                <g class="letter-hop">
+                  <path fill-rule="evenodd" fill="#161820" stroke="#161820" stroke-width="14" stroke-linejoin="round" transform="translate(470 -2) rotate(2 35 62)" d="M36 23C52 23 64 32 68 45L50 52C47 45 43 42 36 42C26 42 21 50 21 62C21 74 26 82 36 82C43 82 48 78 51 71L69 78C64 92 53 101 36 101C13 101 0 85 0 62C0 39 14 23 36 23Z"/>
+                  <path fill-rule="evenodd" fill="#F8F7F4" transform="translate(470 -2) rotate(2 35 62)" d="M36 23C52 23 64 32 68 45L50 52C47 45 43 42 36 42C26 42 21 50 21 62C21 74 26 82 36 82C43 82 48 78 51 71L69 78C64 92 53 101 36 101C13 101 0 85 0 62C0 39 14 23 36 23Z"/>
+                </g>
+                <g class="letter-hop">
+                  <path fill-rule="evenodd" fill="#161820" stroke="#161820" stroke-width="14" stroke-linejoin="round" transform="translate(545 -4) rotate(4 35 62)" d="M0 -1L21 0L20 51L45 28L68 27L42 58L71 99L47 101L26 72L20 79L20 100L0 98Z"/>
+                  <path fill-rule="evenodd" fill="#F8F7F4" transform="translate(545 -4) rotate(4 35 62)" d="M0 -1L21 0L20 51L45 28L68 27L42 58L71 99L47 101L26 72L20 79L20 100L0 98Z"/>
+                </g>
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <div class="hero-copy">
+          <h1 class="hero-headline">
+            {hero.headlineBefore}<span class="highlight-odd">{hero.headlineHighlight}</span>{hero.headlineAfter}
+          </h1>
+          <p class="hero-sub">
+            {hero.subLine1}
+            <br class="br-desktop" />
+            {hero.subLine2Lead}<strong>{hero.subLine2Strong}</strong>
+          </p>
+
+          <div class="hero-actions">
+            <a href="#debut" class="btn-tactile">
+              <Icon name="sparkles" />
+              <span>{hero.ctaGame}</span>
+            </a>
+            <a href="#about" class="btn-tactile btn-tactile--yellow">
+              <Icon name="arrow-right" />
+              <span>{hero.ctaAbout}</span>
+            </a>
+            <button type="button" class="btn-tactile btn-tactile--paper" id="hero-reset-stickers">
+              <Icon name="rotate-ccw" />
+              <span>{hero.ctaResetStickers}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Spec Strip -->
+      <div class="workbench-foot">
+        {hero.specs.map((sp) => (
+          <div>
+            <strong>{sp.key}</strong> · {sp.text}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { fmt, getClientRuntime } from '../lib/i18n-client';
+  import { playComicPopChip, playMascotChomp, playStickerSettle } from '../lib/motion';
+  import { sfx } from '../lib/sfx';
+
+  const rt = getClientRuntime();
+  const board = document.getElementById('sticker-board');
+  const eyes = document.getElementById('hero-mascot-eyes');
+  const mascotSpring = document.getElementById('hero-mascot-spring');
+  const logoBtn = document.getElementById('living-logo-btn');
+  const burstLayer = document.getElementById('hero-burst-layer');
+  const chompCounter = document.getElementById('chomp-counter');
+  const resetBtn = document.getElementById('hero-reset-stickers');
+
+  const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (eyes && board) {
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (reducedMotion()) return;
+        const rect = eyes.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const angle = Math.atan2(dy, dx);
+        const dist = Math.min(8, Math.hypot(dx, dy) / 36);
+        eyes.setAttribute(
+          'transform',
+          `translate(${(Math.cos(angle) * dist).toFixed(1)} ${(Math.sin(angle) * dist).toFixed(1)})`
+        );
+      },
+      { passive: true }
+    );
+  }
+
+  let chomps = 0;
+  const comicColors = ['#FFD84D', '#D6F34B', '#FF6B4A', '#4A65E8', '#F8F7F4'];
+
+  logoBtn?.addEventListener('click', () => {
+    chomps += 1;
+    sfx.playChomp();
+    sfx.recordInteraction();
+
+    if (chompCounter) {
+      chompCounter.hidden = false;
+      chompCounter.textContent = fmt(rt.chompCount, { n: chomps });
+    }
+
+    if (mascotSpring) {
+      playMascotChomp(mascotSpring);
+    }
+
+    if (burstLayer && !reducedMotion()) {
+      const chip = document.createElement('span');
+      const word = rt.comicWords[(chomps - 1) % rt.comicWords.length];
+      const bg = comicColors[(chomps - 1) % comicColors.length];
+      const rot = -16 + Math.random() * 32;
+      chip.className = 'comic-pop-chip';
+      chip.textContent = word;
+      chip.style.setProperty('--pop-bg', bg);
+      chip.style.setProperty('--pop-fg', bg === '#4A65E8' ? '#F8F7F4' : '#161820');
+      chip.style.setProperty('--pop-x', `${24 + Math.random() * 44}%`);
+      burstLayer.appendChild(chip);
+      playComicPopChip(chip, rot);
+    }
+  });
+
+  const stickers = Array.from(document.querySelectorAll<HTMLElement>('[data-draggable-sticker]'));
+  let topZ = 15;
+
+  stickers.forEach((stk) => {
+    const inner = stk.querySelector('.sticker-inner');
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    stk.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      topZ += 1;
+      stk.style.zIndex = String(topZ);
+      stk.classList.add('is-dragging');
+      stk.classList.remove('is-resetting');
+      startX = e.clientX - offsetX;
+      startY = e.clientY - offsetY;
+      stk.setPointerCapture(e.pointerId);
+      sfx.playClick(680);
+      sfx.recordInteraction();
+    });
+
+    stk.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      offsetX = e.clientX - startX;
+      offsetY = e.clientY - startY;
+      stk.style.setProperty('--dx', `${offsetX}px`);
+      stk.style.setProperty('--dy', `${offsetY}px`);
+    });
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      stk.classList.remove('is-dragging');
+      if (inner) playStickerSettle(inner);
+      sfx.playStamp();
+    };
+
+    stk.addEventListener('pointerup', endDrag);
+    stk.addEventListener('pointercancel', endDrag);
+
+    stk.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (inner) playStickerSettle(inner);
+        sfx.playBoing(1.1);
+      }
+    });
+
+    stk.addEventListener('oddknack:reset', () => {
+      offsetX = 0;
+      offsetY = 0;
+      stk.classList.add('is-resetting');
+      stk.style.setProperty('--dx', '0px');
+      stk.style.setProperty('--dy', '0px');
+      if (inner) playStickerSettle(inner);
+      window.setTimeout(() => stk.classList.remove('is-resetting'), 420);
+    });
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    stickers.forEach((stk) => stk.dispatchEvent(new CustomEvent('oddknack:reset')));
+    sfx.playSnap();
+    sfx.recordInteraction();
+  });
+</script>
+
+<style>
+  .hero-section {
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .workbench {
+    background: var(--border-ink);
+    border: var(--ink-width) solid var(--border-ink);
+    border-radius: 28px;
+    box-shadow: 9px 9px 0 var(--hard-shadow);
+    overflow: hidden;
+  }
+
+  .workbench-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1.25rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .bar-left,
+  .bar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .led-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--lime);
+    box-shadow: 0 0 0 2px rgba(214, 243, 75, 0.3);
+    flex-shrink: 0;
+  }
+
+  .chomp-pill {
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .workbench-canvas {
+    position: relative;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) clamp(2.4rem, 5vw, 3.6rem);
+    background-color: light-dark(#faf8ef, #191c28);
+    background-image:
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+    background-size: 40px 40px;
+    overflow: hidden;
+  }
+
+  .burst-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+  }
+
+  .logo-stage {
+    display: flex;
+    justify-content: center;
+    margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
+    position: relative;
+    z-index: 5;
+  }
+
+  .living-logo-trigger {
+    appearance: none;
+    background: transparent;
+    border: none;
+    padding: 0.35rem;
+    cursor: pointer;
+    width: min(670px, 100%);
+    display: block;
+    filter: drop-shadow(0 8px 0 rgba(22, 24, 32, 0.14));
+    transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .living-logo-trigger:hover {
+    transform: scale(1.015);
+  }
+
+  .living-logo-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  #hero-mascot-spring,
+  .letter-hop {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .letter-hop {
+    transform-origin: center bottom;
+  }
+
+  .desk-sticker {
+    position: absolute;
+    z-index: 12;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--srot));
+  }
+
+  .desk-sticker.is-resetting {
+    transition: transform 0.38s cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
+
+  .sticker-inner {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.44rem 0.82rem;
+    background: var(--sbg);
+    color: var(--sfg);
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: box-shadow 140ms ease;
+  }
+
+  .sticker-inner--pill {
+    border-radius: 999px;
+  }
+
+  .sticker-inner--tag {
+    border-radius: 12px;
+  }
+
+  .sticker-inner--ticket {
+    border-radius: 6px;
+  }
+
+  .desk-sticker--slot-0 { left: 2.6%; top: 7%; }
+  .desk-sticker--slot-1 { right: 2.6%; top: 6%; }
+  .desk-sticker--slot-2 { right: 2.4%; bottom: 18px; }
+  .desk-sticker--slot-3 { left: 2.6%; bottom: 20px; }
+
+  .desk-sticker.is-dragging {
+    cursor: grabbing;
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(calc(var(--srot) * 0.4)) scale(1.06);
+  }
+
+  .desk-sticker.is-dragging .sticker-inner {
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+
+  .stk-main {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.84rem;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .stk-sub {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    font-weight: 700;
+    opacity: 0.85;
+    letter-spacing: 0.06em;
+  }
+
+  :global(.comic-pop-chip) {
+    position: absolute;
+    left: var(--pop-x);
+    top: 26%;
+    padding: 0.3rem 0.75rem;
+    border-radius: 10px;
+    border: 3px solid #161820;
+    background: var(--pop-bg);
+    color: var(--pop-fg);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 4px 4px 0 #161820;
+    will-change: transform, opacity;
+  }
+
+  .hero-copy {
+    text-align: center;
+    max-width: 860px;
+    margin-inline: auto;
+    position: relative;
+    z-index: 6;
+  }
+
+  .hero-headline {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.6vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .highlight-odd {
+    display: inline-block;
+    padding: 0.04em 0.28em;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: rotate(-1.6deg);
+    margin-inline: 0.08em;
+  }
+
+  .hero-sub {
+    margin: 1.1rem auto 0;
+    font-size: clamp(0.96rem, 1.45vw, 1.08rem);
+    color: var(--fg-muted);
+    max-width: 52ch;
+  }
+
+  .hero-sub strong {
+    color: var(--fg);
+  }
+
+  .hero-actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  .workbench-foot {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: var(--ink-width) solid var(--border-ink);
+    background: var(--bg-muted);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
+  .workbench-foot > div {
+    padding: 0.85rem 0.9rem;
+    border-right: 2px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    text-align: center;
+  }
+
+  .workbench-foot > div:last-child {
+    border-right: none;
+  }
+
+  .workbench-foot strong {
+    color: var(--cobalt-bright);
+    font-weight: 800;
+  }
+
+  @media (max-width: 1020px) {
+    .desk-sticker {
+      display: none;
+    }
+
+    .workbench-foot {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .workbench-foot > div:nth-child(2) {
+      border-right: none;
+    }
+
+    .workbench-foot > div:nth-child(1),
+    .workbench-foot > div:nth-child(2) {
+      border-bottom: 2px solid var(--border-subtle);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .br-desktop {
+      display: none;
+    }
+  }
+</style>

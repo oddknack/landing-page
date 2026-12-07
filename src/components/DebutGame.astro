@@ -1,0 +1,532 @@
+---
+import { getSubpageContent, localePath, type Locale, type SiteContent } from '../i18n';
+import CheekyPosterArt from './CheekyPosterArt.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+}
+
+const { locale, content } = Astro.props;
+const { debut } = content;
+const { navLabels } = getSubpageContent(locale);
+const gamePageHref = localePath(locale, 'cheeky-roll');
+---
+
+<section id="debut" class="section-block">
+  <div class="container">
+    <div class="debut-head reveal-on-scroll">
+      <div>
+        <span class="section-kicker">{debut.kicker}</span>
+        <h2 class="section-title">{debut.title}</h2>
+        <p class="section-lead">{debut.lead}</p>
+      </div>
+      <span class="status-pill">{debut.statusPill}</span>
+    </div>
+
+    <div class="debut-showcase sticker-card reveal-on-scroll">
+      <!-- Left: Tactile Comic Collector Poster for Cheeky Roll -->
+      <div class="poster-col">
+        <div class="cheeky-poster" id="cheeky-poster" role="button" tabindex="0" aria-label={`${debut.gameName} · ${debut.posterNote}`}>
+          <div class="poster-top-bar">
+            <span class="poster-serial">{debut.posterTag}</span>
+            <span class="poster-sub">{debut.posterSub}</span>
+          </div>
+
+          <CheekyPosterArt placement="home" />
+
+          <div class="poster-title-plate">
+            <span class="plate-badge">{debut.badgeDebut}</span>
+            <strong class="plate-name">{debut.gameName}</strong>
+            <span class="plate-note">{debut.posterNote}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Cheeky Roll Overview & Roadmap -->
+      <div class="info-col">
+        <div class="game-title-row">
+          <h3 class="game-name">{debut.gameName}</h3>
+        </div>
+        <p class="game-tagline">{debut.tagline}</p>
+        <p class="game-desc">{debut.description}</p>
+
+        <div class="duo-boxes">
+          <div class="duo-box">
+            <span class="duo-label">{debut.cheekyLabel}</span>
+            <p>{debut.cheekyText}</p>
+          </div>
+          <div class="duo-box">
+            <span class="duo-label">{debut.rollLabel}</span>
+            <p>{debut.rollText}</p>
+          </div>
+        </div>
+
+        <!-- Honest Development Stage Tracker -->
+        <div class="roadmap-box">
+          <span class="roadmap-label">{debut.roadmapLabel}</span>
+          <ol class="roadmap-steps">
+            {debut.roadmapSteps.map((st, idx) => (
+              <li class={`rm-step rm-step--${st.state}`}>
+                <span class="rm-dot" aria-hidden="true">
+                  {st.state === 'done' ? '✓' : idx + 1}
+                </span>
+                <span class="rm-text">{st.label}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="debut-actions">
+          <a href={gamePageHref} class="btn-tactile">
+            <span>{navLabels.viewGamePage}</span>
+          </a>
+          <button type="button" class="btn-tactile btn-tactile--paper" id="open-brief-btn">
+            <Icon name="file-text" />
+            <span>{debut.openBriefBtn}</span>
+          </button>
+          <a href="#signal" class="btn-tactile btn-tactile--yellow">
+            <span>{debut.followBtn}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Native Modern Light-Dismiss Cheeky Roll Brief <dialog> -->
+  <dialog id="cheeky-brief-dialog" class="odd-dialog" closedby="any" aria-labelledby="brief-title">
+    <div class="brief-top">
+      <div>
+        <span class="brief-kicker">{debut.brief.kicker}</span>
+        <h3 id="brief-title">{debut.brief.title}</h3>
+      </div>
+      <button type="button" class="brief-close" data-dialog-close aria-label={debut.brief.closeAria}>✕</button>
+    </div>
+
+    <div class="brief-body">
+      <p class="brief-tagline">{debut.tagline}</p>
+
+      <div class="brief-meta">
+        <div>
+          <span>{debut.brief.metaRoleLabel}</span>
+          <strong>{debut.brief.metaRoleValue}</strong>
+        </div>
+        <div>
+          <span>{debut.brief.metaStatusLabel}</span>
+          <strong>{debut.brief.metaStatusValue}</strong>
+        </div>
+        <div>
+          <span>{debut.brief.metaPlatformLabel}</span>
+          <strong>{debut.brief.metaPlatformValue}</strong>
+        </div>
+      </div>
+
+      <div class="brief-highlights">
+        <h4>{debut.brief.highlightsTitle}</h4>
+        <ul>
+          {debut.brief.highlights.map((h) => (
+            <li>{h}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="brief-foot">
+        <a href="#signal" class="btn-tactile btn-tactile--yellow" data-dialog-close>{debut.brief.cta}</a>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  import { wireDialog } from '../lib/dialog';
+  import { playCheekySpin } from '../lib/motion';
+  import { sfx } from '../lib/sfx';
+
+  const briefBtn = document.getElementById('open-brief-btn');
+  const briefDialog = document.getElementById('cheeky-brief-dialog') as HTMLDialogElement | null;
+  const poster = document.getElementById('cheeky-poster');
+  const rollerSpin = document.getElementById('cheeky-roller-spin');
+
+  if (briefDialog) wireDialog(briefDialog);
+
+  briefBtn?.addEventListener('click', () => {
+    sfx.playSnap();
+    sfx.recordInteraction();
+    briefDialog?.showModal();
+  });
+
+  const triggerSpin = () => {
+    sfx.playBoing(1.05);
+    sfx.recordInteraction();
+    if (rollerSpin) playCheekySpin(rollerSpin);
+  };
+
+  poster?.addEventListener('click', triggerSpin);
+  poster?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      triggerSpin();
+    }
+  });
+</script>
+
+<style>
+  .debut-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .status-pill {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: var(--coral);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--hard-shadow);
+    white-space: nowrap;
+  }
+
+  .debut-showcase {
+    display: grid;
+    grid-template-columns: minmax(290px, 0.95fr) minmax(0, 1.25fr);
+    overflow: hidden;
+  }
+
+  /* Left Poster */
+  .poster-col {
+    background: var(--cobalt);
+    padding: 1.35rem;
+    border-right: var(--ink-width) solid var(--border-ink);
+    display: flex;
+    align-items: center;
+  }
+
+  .cheeky-poster {
+    width: 100%;
+    background: var(--ink);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .cheeky-poster:hover {
+    transform: rotate(-1.2deg) scale(1.015);
+  }
+
+  .poster-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.95rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .poster-sub {
+    color: var(--yellow);
+  }
+
+  .poster-title-plate {
+    padding: 0.9rem 1rem 1rem;
+    background: var(--yellow);
+    border-top: 3px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .plate-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.12rem 0.45rem;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .plate-name {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .plate-note {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    opacity: 0.78;
+  }
+
+  /* Right Info Column */
+  .info-col {
+    padding: clamp(1.35rem, 3.2vw, 2.2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .game-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  .game-tagline {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--fg);
+  }
+
+  .game-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--fg-muted);
+    line-height: 1.7;
+  }
+
+  .duo-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .duo-box {
+    padding: 0.85rem 0.95rem;
+    border-radius: 14px;
+    background: var(--bg-muted);
+    border: 2.5px solid var(--border-ink);
+  }
+
+  .duo-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--cobalt-bright);
+    margin-bottom: 0.25rem;
+  }
+
+  .duo-box p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--fg-muted);
+    line-height: 1.5;
+  }
+
+  .roadmap-box {
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background: var(--bg-muted);
+    border: 2.5px dashed var(--border-ink);
+  }
+
+  .roadmap-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--fg-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .roadmap-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .rm-step {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .rm-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    background: var(--bg-elevated);
+  }
+
+  .rm-step--done .rm-dot {
+    background: var(--lime);
+    color: var(--ink);
+  }
+
+  .rm-step--active .rm-dot {
+    background: var(--cobalt);
+    color: var(--paper);
+  }
+
+  .rm-step--next {
+    opacity: 0.65;
+  }
+
+  .debut-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.3rem;
+  }
+
+  /* Brief Dialog */
+  .brief-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--cobalt);
+    color: var(--paper);
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .brief-kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--yellow);
+  }
+
+  .brief-top h3 {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+  }
+
+  .brief-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 2.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink);
+    flex-shrink: 0;
+  }
+
+  .brief-body {
+    padding: 1.4rem;
+    background: var(--bg-elevated);
+    max-height: calc(100dvh - 9.5rem);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .brief-tagline {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .brief-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+  }
+
+  .brief-meta > div {
+    padding: 0.7rem 0.8rem;
+    border-radius: 12px;
+    background: var(--bg-muted);
+    border: 2px solid var(--border-ink);
+  }
+
+  .brief-meta span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--fg-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .brief-highlights h4 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+  }
+
+  .brief-highlights ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+  }
+
+  .brief-foot {
+    padding-top: 0.8rem;
+    border-top: 2px dashed var(--border-subtle);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 920px) {
+    .debut-showcase {
+      grid-template-columns: 1fr;
+    }
+
+    .poster-col {
+      border-right: none;
+      border-bottom: var(--ink-width) solid var(--border-ink);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .duo-boxes,
+    .brief-meta {
+      grid-template-columns: 1fr;
+    }
+
+    .roadmap-steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

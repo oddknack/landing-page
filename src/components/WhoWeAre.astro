@@ -1,0 +1,312 @@
+---
+import type { SiteContent } from '../i18n';
+
+interface Props {
+  content: SiteContent;
+}
+
+const { about } = Astro.props.content;
+---
+
+<section id="about" class="section-block">
+  <div class="container">
+    <div class="about-head reveal-on-scroll">
+      <span class="section-kicker">{about.kicker}</span>
+      <h2 class="section-title">{about.title}</h2>
+      <p class="section-lead">{about.lead}</p>
+    </div>
+
+    <div class="about-grid reveal-on-scroll">
+      <!-- Left: Honest Story & ODD + KNACK Formula -->
+      <article class="story-card sticker-card">
+        <h3 class="story-heading">{about.storyTitle}</h3>
+        <div class="story-copy">
+          {about.storyParagraphs.map((para) => (
+            <p>{para}</p>
+          ))}
+        </div>
+
+        <!-- Visual Equation: ODD + KNACK = ODDKNACK -->
+        <div class="formula-row">
+          <div class="formula-chip formula-chip--odd">
+            <strong>{about.equationOdd}</strong>
+            <span>{about.equationOddDesc}</span>
+          </div>
+          <span class="formula-plus" aria-hidden="true">＋</span>
+          <div class="formula-chip formula-chip--knack">
+            <strong>{about.equationKnack}</strong>
+            <span>{about.equationKnackDesc}</span>
+          </div>
+        </div>
+
+        <div class="fact-strip">
+          {about.facts.map((f) => (
+            <div class="fact-item">
+              <span class="fact-k">{f.k}</span>
+              <strong class="fact-v">{f.v}</strong>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <!-- Right: Starting From Zero Journey Pinboard -->
+      <aside class="journey-card sticker-card">
+        <div class="journey-head">
+          <h3>{about.journeyTitle}</h3>
+          <span class="journey-badge">{about.journeyBadge}</span>
+        </div>
+
+        <ol class="milestone-list">
+          {about.milestones.map((m) => (
+            <li class={`milestone milestone--${m.state}`}>
+              <div class="ms-step">{m.step}</div>
+              <div class="ms-body">
+                <span class="ms-tag">{m.tag}</span>
+                <h4>{m.title}</h4>
+                <p>{m.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-head {
+    margin-bottom: 2rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.95fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .story-card,
+  .journey-card {
+    padding: clamp(1.35rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .story-heading {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.28rem, 2.2vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .story-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .story-copy p {
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .formula-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .formula-chip {
+    padding: 0.9rem 1rem;
+    border-radius: 16px;
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .formula-chip--odd {
+    background: var(--cobalt);
+    color: var(--paper);
+  }
+
+  .formula-chip--knack {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  .formula-chip strong {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  .formula-chip span {
+    font-size: 0.82rem;
+    opacity: 0.92;
+    line-height: 1.4;
+  }
+
+  .formula-plus {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--fg);
+  }
+
+  .fact-strip {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--border-subtle);
+  }
+
+  .fact-item {
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    background: var(--bg-muted);
+    border: 2px solid var(--border-ink);
+  }
+
+  .fact-k {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--fg-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .fact-v {
+    font-size: 0.84rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  /* Journey Card */
+  .journey-card {
+    background: var(--bg-muted);
+  }
+
+  .journey-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .journey-head h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .journey-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+  }
+
+  .milestone-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .milestone {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 0.85rem;
+    padding: 0.95rem;
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    border: 2.5px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--hard-shadow);
+  }
+
+  .milestone--active {
+    border-color: var(--ink);
+    box-shadow: 5px 5px 0 var(--cobalt);
+  }
+
+  .ms-step {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 0.95rem;
+    border: 2.5px solid var(--ink);
+    background: var(--bg-muted);
+  }
+
+  .milestone--done .ms-step {
+    background: var(--lime);
+    color: var(--ink);
+  }
+
+  .milestone--active .ms-step {
+    background: var(--cobalt);
+    color: var(--paper);
+  }
+
+  .ms-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--cobalt-bright);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+  }
+
+  .ms-body h4 {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 800;
+  }
+
+  .ms-body p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 920px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .formula-row,
+    .fact-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .formula-plus {
+      text-align: center;
+    }
+  }
+</style>

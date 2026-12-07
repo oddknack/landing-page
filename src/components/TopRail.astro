@@ -1,0 +1,394 @@
+---
+import { getLocaleMeta, LOCALE_LIST, localePath, type Locale, type SiteContent, type SubPage } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+  pagePath?: SubPage;
+}
+
+const { locale, content, pagePath = '' } = Astro.props;
+const currentMeta = getLocaleMeta(locale);
+const { nav } = content;
+const homeHref = localePath(locale, '');
+const cheekyHref = localePath(locale, 'cheeky-roll');
+const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${hash}`);
+---
+
+<header class="top-rail-wrap">
+  <div class="container">
+    <nav class="top-rail" aria-label={nav.ariaLabel}>
+      <a href={pagePath === '' ? '#top' : homeHref} class="brand-chip" id="rail-brand-chip" aria-label={nav.homeAria}>
+        <span class="avatar-badge" aria-hidden="true">
+          <svg viewBox="0 0 256 256" width="32" height="32" fill="none">
+            <rect width="256" height="256" rx="44" fill="#4A65E8" />
+            <g transform="translate(128 128) scale(.83) translate(-128 -128)">
+              <path
+                fill="#F8F7F4"
+                d="M43 67Q48 56 61 55L83 53L100 31Q108 21 121 24L175 38.47Q188 42 188 54V65L217 70Q231 73 229 88L222 114.12Q219.5 125 209 125H184L209 150Q216 158 212 170L205 190Q193 223 156 228C111 234 67 217 43 186C18 153 19 102 43 67Z"
+              />
+              <path
+                fill="#161820"
+                d="M78 111Q75 110 74 114L69 138Q68 143 73 144L89 148.29Q94 149.5 95 144L101.16 121Q102 115 97 114Z M125 126Q122 128 124 132L129 143Q131 147 135 145L173 129Q177 127 175 123L170 112Q168 108 164 110Z"
+              />
+            </g>
+          </svg>
+        </span>
+        <span class="brand-label">
+          <strong>Oddknack</strong>
+          <small>{nav.subtitle}</small>
+        </span>
+      </a>
+
+      <div class="nav-tabs">
+        <a href={sectionHref('#about')} class="tab-pill" style="--tab-acc:#4A65E8; --tab-fg:#F8F7F4;">
+          <span class="tab-badge">01</span><span>{nav.about}</span>
+        </a>
+        <a
+          href={cheekyHref}
+          class={`tab-pill tab-pill--featured ${pagePath === 'cheeky-roll' ? 'is-active' : ''}`}
+          aria-current={pagePath === 'cheeky-roll' ? 'page' : undefined}
+          style="--tab-acc:#FFD84D; --tab-fg:#161820;"
+        >
+          <span class="tab-badge">02</span><span>{nav.game}</span>
+        </a>
+        <a href={sectionHref('#knack')} class="tab-pill" style="--tab-acc:#D6F34B; --tab-fg:#161820;">
+          <span class="tab-badge">03</span><span>{nav.knack}</span>
+        </a>
+        <a href={sectionHref('#notes')} class="tab-pill" style="--tab-acc:#FF6B4A; --tab-fg:#161820;">
+          <span class="tab-badge">04</span><span>{nav.notes}</span>
+        </a>
+        <a href={sectionHref('#signal')} class="tab-pill" style="--tab-acc:#161820; --tab-fg:#F8F7F4;">
+          <span class="tab-badge">05</span><span>{nav.contact}</span>
+        </a>
+      </div>
+
+      <div class="rail-controls">
+        <!-- Tactile 7-Language Popover Switcher -->
+        <button
+          type="button"
+          class="ctrl-btn ctrl-btn--lang"
+          popovertarget="lang-popover"
+          title={nav.langButtonTitle}
+        >
+          <Icon name="globe" size="1.15em" />
+          <span>{currentMeta.shortLabel}</span>
+          <Icon name="chevron-down" size="1em" class="lang-caret" />
+        </button>
+
+        <div id="lang-popover" popover="auto" class="lang-popover" aria-label={nav.langPanelAria}>
+          <ul class="lang-list">
+            {LOCALE_LIST.map((item) => (
+              <li>
+                <a
+                  href={localePath(item.slug, pagePath)}
+                  hreflang={item.hreflang}
+                  data-lang-link
+                  class={`lang-option ${item.slug === locale ? 'is-current' : ''}`}
+                  aria-current={item.slug === locale ? 'page' : undefined}
+                >
+                  <span class="lang-native">{item.nativeName}</span>
+                  <span class="lang-code">{item.shortLabel}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <button type="button" class="ctrl-btn ctrl-btn--icon" id="lamp-toggle" title={nav.lampTitle}>
+          <span class="theme-icon-dark" aria-hidden="true">
+            <Icon name="moon" size="16px" />
+          </span>
+          <span class="theme-icon-dark sr-only">{nav.switchToDark}</span>
+          <span class="theme-icon-light" aria-hidden="true">
+            <Icon name="sun" size="16px" />
+          </span>
+          <span class="theme-icon-light sr-only">{nav.switchToLight}</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { sfx } from '../lib/sfx';
+  import { toggleColorScheme } from '../lib/theme';
+
+  const lampBtn = document.getElementById('lamp-toggle');
+  const brandChip = document.getElementById('rail-brand-chip');
+
+  lampBtn?.addEventListener('click', () => {
+    toggleColorScheme();
+    sfx.playClick(760);
+    sfx.recordInteraction();
+  });
+
+  brandChip?.addEventListener('click', () => {
+    sfx.playChomp();
+    sfx.recordInteraction();
+  });
+
+  // Preserve current section hash when switching language
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((link) => {
+    link.addEventListener('click', () => {
+      sfx.playClick(640);
+      if (window.location.hash && !link.href.includes('#')) {
+        link.href = `${link.getAttribute('href')}${window.location.hash}`;
+      }
+    });
+  });
+</script>
+
+<style>
+  .top-rail-wrap {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 50;
+    padding-top: 0.75rem;
+    pointer-events: none;
+  }
+
+  .top-rail {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--bg-elevated);
+    border: var(--ink-width) solid var(--border-ink);
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--hard-shadow);
+  }
+
+  .brand-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    padding: 0.15rem 0.55rem 0.15rem 0.2rem;
+    border-radius: 12px;
+    transition: transform 140ms ease;
+    flex-shrink: 0;
+  }
+
+  .brand-chip:hover {
+    transform: rotate(-2deg) scale(1.03);
+  }
+
+  .avatar-badge {
+    display: inline-flex;
+    border: 2.5px solid var(--ink);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .brand-label {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .brand-label strong {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-label small {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--fg-muted);
+    font-weight: 700;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    overflow: visible;
+    padding: 3px 2px;
+  }
+
+  .tab-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 36px;
+    padding: 0 0.72rem 0 0.42rem;
+    border-radius: 11px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 2.5px solid transparent;
+    box-shadow: 0 0 0 transparent;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      box-shadow 140ms ease,
+      transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .tab-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 22px;
+    padding-inline: 0.28rem;
+    border-radius: 7px;
+    border: 2px solid var(--border-ink);
+    background: var(--bg-muted);
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    box-shadow: 1.5px 1.5px 0 var(--hard-shadow);
+    transform: rotate(-4deg);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      transform 180ms cubic-bezier(0.34, 1.8, 0.64, 1),
+      box-shadow 140ms ease;
+  }
+
+  .tab-pill:nth-child(even) .tab-badge {
+    transform: rotate(4deg);
+  }
+
+  .tab-pill--featured .tab-badge {
+    background: var(--yellow);
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .tab-pill:hover,
+  .tab-pill.is-active {
+    background: var(--bg-muted);
+    border-color: var(--border-ink);
+    box-shadow: 3px 3px 0 var(--hard-shadow);
+    transform: translate(-1px, -1.5px);
+  }
+
+  .tab-pill:hover .tab-badge,
+  .tab-pill.is-active .tab-badge {
+    background: var(--tab-acc);
+    color: var(--tab-fg);
+    border-color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  .tab-pill:active {
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 0.5px 0.5px 0 var(--hard-shadow);
+  }
+
+  .rail-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.34rem;
+    height: 36px;
+    padding: 0 0.7rem;
+    border-radius: 10px;
+    border: 2.5px solid var(--border-ink);
+    background: var(--bg-muted);
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--hard-shadow);
+    transition: transform 100ms ease, box-shadow 100ms ease;
+    white-space: nowrap;
+  }
+
+  .ctrl-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--hard-shadow);
+  }
+
+  .ctrl-btn:active {
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 0.5px 0.5px 0 var(--hard-shadow);
+  }
+
+  .ctrl-btn--lang {
+    background: var(--yellow);
+    color: var(--ink);
+    border-color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .lang-caret {
+    font-size: 0.7rem;
+    opacity: 0.8;
+  }
+
+  .ctrl-btn--icon {
+    width: 36px;
+    padding: 0;
+  }
+
+  /* Language Popover List */
+  .lang-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .lang-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.48rem 0.7rem;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .lang-option:hover {
+    background: var(--bg-muted);
+    border-color: var(--border-ink);
+  }
+
+  .lang-option.is-current {
+    background: var(--cobalt);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .lang-code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 800;
+    opacity: 0.82;
+  }
+
+  @media (max-width: 1040px) {
+    .nav-tabs {
+      display: none;
+    }
+  }
+</style>

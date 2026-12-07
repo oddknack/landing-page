@@ -1,0 +1,294 @@
+---
+import type { SiteContent } from '../i18n';
+
+interface Props {
+  content: SiteContent;
+}
+
+const { manifesto } = Astro.props.content;
+---
+
+<section id="knack" class="section-block">
+  <div class="container">
+    <div class="manifesto-head reveal-on-scroll">
+      <span class="section-kicker">{manifesto.kicker}</span>
+      <h2 class="section-title">{manifesto.title}</h2>
+      <p class="section-lead">{manifesto.lead}</p>
+    </div>
+
+    <div class="pillar-grid reveal-on-scroll">
+      {manifesto.pillars.map((item) => (
+        <article
+          class="pillar-card sticker-card"
+          style={`--p-accent:${item.accent}; --p-tilt:${item.tilt};`}
+        >
+          <div class="pillar-top">
+            <span class="pillar-num">{item.index}</span>
+            <span class="pillar-stamp">{item.stamp}</span>
+          </div>
+          <span class="pillar-en">{item.en}</span>
+          <h3 class="pillar-title">{item.title}</h3>
+          <p class="pillar-body">{item.body}</p>
+        </article>
+      ))}
+    </div>
+
+    <!-- Studio Startup Notes Accordion -->
+    <div id="notes" class="devlog-wrap reveal-on-scroll">
+      <div class="devlog-head">
+        <div>
+          <span class="section-kicker">{manifesto.notesKicker}</span>
+          <h2 class="devlog-title" id="notes-heading">{manifesto.notesTitle}</h2>
+        </div>
+        <span class="tape-serial">{manifesto.notesSerial}</span>
+      </div>
+
+      <section class="lab-accordion" aria-labelledby="notes-heading">
+        {manifesto.notes.map((entry, index) => (
+          <details open={index === 0}>
+            <summary>
+              <span class="log-summary-main">
+                <span class="log-id">{entry.id}</span>
+                <span class="log-title-text">{entry.title}</span>
+              </span>
+              <span class="log-summary-meta">
+                <span class="log-metric">{entry.metric}</span>
+                <span class="log-date">{entry.date}</span>
+              </span>
+            </summary>
+            <div class="log-content">
+              <p class="log-lead">{entry.summary}</p>
+              <ul>
+                {entry.details.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        ))}
+      </section>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { sfx } from '../lib/sfx';
+
+  document.querySelectorAll('.lab-accordion summary').forEach((summary) => {
+    summary.addEventListener('click', () => {
+      sfx.playClick(520);
+      sfx.recordInteraction();
+    });
+  });
+</script>
+
+<style>
+  .manifesto-head {
+    margin-bottom: 2rem;
+  }
+
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+
+  .pillar-card {
+    padding: 1.5rem 1.45rem;
+    position: relative;
+    transform: rotate(var(--p-tilt));
+    transition: box-shadow 180ms ease;
+  }
+
+  .pillar-card:hover {
+    box-shadow: 9px 9px 0 var(--hard-shadow);
+  }
+
+  .pillar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.1rem;
+  }
+
+  .pillar-num {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--p-accent);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .pillar-card:first-child .pillar-num {
+    color: var(--paper);
+  }
+
+  .pillar-stamp {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.22rem 0.55rem;
+    border-radius: 8px;
+    border: 2px dashed var(--border-ink);
+    color: var(--fg-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .pillar-en {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--cobalt-bright);
+    letter-spacing: 0.08em;
+  }
+
+  .pillar-title {
+    margin: 0.25rem 0 0.65rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .pillar-body {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--fg-muted);
+    line-height: 1.65;
+  }
+
+  .devlog-wrap {
+    margin-top: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .devlog-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .devlog-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .tape-serial {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--fg-muted);
+    padding: 0.3rem 0.7rem;
+    border: 2px dashed var(--border-ink);
+    border-radius: 8px;
+  }
+
+  .lab-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .log-summary-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .log-id {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 0.16rem 0.5rem;
+    border-radius: 6px;
+    background: var(--cobalt);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+  }
+
+  .log-title-text {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .log-summary-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .log-metric {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: 6px;
+    background: var(--lime);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+  }
+
+  .log-date {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--fg-muted);
+  }
+
+  .log-content {
+    padding: 0.1rem 1.4rem 1.25rem 2.75rem;
+    border-top: 2px dashed var(--border-subtle);
+  }
+
+  .log-lead {
+    margin: 0.9rem 0 0.6rem;
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+
+  .log-content ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 860px) {
+    .pillar-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pillar-card {
+      transform: none;
+    }
+
+    .log-summary-meta {
+      display: none;
+    }
+
+    .log-content {
+      padding-left: 1.25rem;
+    }
+  }
+</style>

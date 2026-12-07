@@ -1,0 +1,300 @@
+---
+import { GAME_NAMES, getSiteContent, getSubpageContent, localePath, type GameSlug, type LegalDocType, type Locale, type SubPage } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopRail from './TopRail.astro';
+import SignalFooter from './SignalFooter.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  docType: LegalDocType;
+  game?: GameSlug;
+}
+
+const { locale, docType, game } = Astro.props;
+const content = getSiteContent(locale);
+const sub = getSubpageContent(locale);
+const doc = (game ? sub.gameLegal[game] : sub.siteLegal)[docType];
+const pagePath: SubPage = game ? `${game}/${docType}` : docType;
+const backHref = localePath(locale, game);
+const backLabel = game ? GAME_NAMES[game] : sub.navLabels.backHome;
+const privacyHref = localePath(locale, game ? `${game}/privacy` : 'privacy');
+const termsHref = localePath(locale, game ? `${game}/terms` : 'terms');
+---
+
+<BaseLayout
+  locale={locale}
+  content={content}
+  pagePath={pagePath}
+  pageTitle={doc.metaTitle}
+  pageDescription={doc.metaDescription}
+>
+  <TopRail locale={locale} content={content} pagePath={pagePath} />
+
+  <main id="main-content" class="legal-main">
+    <div class="container legal-container">
+      <!-- Top Document Switcher Bar -->
+      <div class="doc-nav-row">
+        <a href={backHref} class="doc-back">← {backLabel}</a>
+        <div class="doc-tabs" aria-label={sub.navLabels.legalHeading}>
+          <a href={privacyHref} class={`doc-tab ${docType === 'privacy' ? 'is-active' : ''}`} aria-current={docType === 'privacy' ? 'page' : undefined}>
+            {sub.navLabels.privacy}
+          </a>
+          <a href={termsHref} class={`doc-tab ${docType === 'terms' ? 'is-active' : ''}`} aria-current={docType === 'terms' ? 'page' : undefined}>
+            {sub.navLabels.terms}
+          </a>
+        </div>
+      </div>
+
+      <!-- Stamped Studio Legal Sheet -->
+      <article class="legal-sheet sticker-card">
+        <header class="legal-header">
+          <div class="legal-header-top">
+            <span class="section-kicker">{doc.kicker}</span>
+            <span class="updated-pill">
+              {doc.updatedLabel}: <strong>{doc.updatedDate}</strong>
+            </span>
+          </div>
+          <h1 class="legal-h1">{doc.title}</h1>
+          <p class="legal-intro">{doc.intro}</p>
+        </header>
+
+        <div class="legal-body">
+          {doc.sections.map((sec) => (
+            <section class="clause">
+              <div class="clause-head">
+                <span class="clause-num">{sec.num}</span>
+                <h2>{sec.heading}</h2>
+              </div>
+              <div class="clause-content">
+                {sec.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+                {sec.bullets && (
+                  <ul>
+                    {sec.bullets.map((b) => (
+                      <li>{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <footer class="legal-contact-box">
+          <span>{doc.contactNote}</span>
+          <a href="mailto:hello@oddknack.com" class="btn-tactile btn-tactile--yellow">
+            <Icon name="mail" />
+            <span>hello@oddknack.com</span>
+          </a>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <SignalFooter locale={locale} content={content} pagePath={pagePath} game={game} />
+</BaseLayout>
+
+<style>
+  .legal-main {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .legal-container {
+    max-width: 920px;
+  }
+
+  .doc-nav-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .doc-back {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 0.42rem 0.85rem;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    border: 2.5px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--hard-shadow);
+  }
+
+  .doc-tabs {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .doc-tab {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 0.42rem 0.9rem;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    border: 2.5px solid var(--border-ink);
+    box-shadow: 3px 3px 0 var(--hard-shadow);
+  }
+
+  .doc-tab.is-active {
+    background: var(--cobalt);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .legal-sheet {
+    overflow: hidden;
+  }
+
+  .legal-header {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-bottom: var(--ink-width) solid var(--border-ink);
+    background-color: light-dark(#faf8ef, #191c28);
+    background-image:
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .legal-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .legal-header-top .section-kicker {
+    margin-bottom: 0;
+  }
+
+  .updated-pill {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 2px solid var(--border-ink);
+    color: var(--fg-muted);
+  }
+
+  .updated-pill strong {
+    color: var(--fg);
+  }
+
+  .legal-h1 {
+    margin: 0.4rem 0 0.85rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.4vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .legal-intro {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--fg-muted);
+    line-height: 1.72;
+    max-width: 68ch;
+  }
+
+  .legal-body {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .clause {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px dashed var(--border-subtle);
+  }
+
+  .clause:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .clause-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .clause-num {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .clause-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .clause-content {
+    padding-left: 2.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    line-height: 1.72;
+  }
+
+  .clause-content p {
+    margin: 0;
+  }
+
+  .clause-content ul {
+    margin: 0.2rem 0 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .legal-contact-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--bg-muted);
+    border-top: var(--ink-width) solid var(--border-ink);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 640px) {
+    .clause-content {
+      padding-left: 0;
+    }
+  }
+</style>

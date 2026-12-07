@@ -1,0 +1,56 @@
+---
+import type { SiteContent } from '../i18n';
+
+interface Props {
+  content: SiteContent;
+}
+
+const { marquee } = Astro.props.content;
+---
+
+<div class="tape-strip" aria-label={marquee.ariaLabel}>
+  <div class="tape-track continuous-motion" aria-hidden="true">
+    {[0, 1, 2].map(() => (
+      <div class="tape-group">
+        {marquee.items.map((text) => (
+          <span class="tape-item">{text}</span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .tape-strip {
+    background: var(--cobalt);
+    color: var(--paper);
+    border-block: var(--ink-width) solid var(--ink);
+    padding-block: 0.72rem;
+    overflow: hidden;
+    transform: rotate(-0.8deg) scale(1.015);
+    box-shadow: 0 5px 0 var(--hard-shadow);
+    margin-block: 0.75rem 1rem;
+  }
+
+  .tape-track {
+    display: flex;
+    width: max-content;
+    gap: 2.2rem;
+    will-change: transform;
+  }
+
+  .tape-group {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    flex-shrink: 0;
+  }
+
+  .tape-item {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.98rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+</style>

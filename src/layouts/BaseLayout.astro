@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import { getLocaleMeta, LOCALE_LIST, localePath, type Locale, type SiteContent, type SubPage } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+  pagePath?: SubPage;
+  pageTitle?: string;
+  pageDescription?: string;
+}
+
+const { locale, content, pagePath = '', pageTitle, pageDescription } = Astro.props;
+const meta = getLocaleMeta(locale);
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://oddknack.com';
+const currentPath = localePath(locale, pagePath);
+const finalTitle = pageTitle ?? content.meta.title;
+const finalDescription = pageDescription ?? content.meta.description;
+const clientPayload = JSON.stringify({
+  locale,
+  runtime: content.runtime,
+});
+---
+
+<!doctype html>
+<html lang={meta.htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var saved = localStorage.getItem('color-scheme');
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = saved === 'light' || saved === 'dark' ? saved : 'light dark';
+      } catch (e) {}
+    </script>
+    <title>{finalTitle}</title>
+    <meta name="description" content={finalDescription} />
+    <link rel="canonical" href={`${siteOrigin}${currentPath}`} />
+    {LOCALE_LIST.map((item) => (
+      <link rel="alternate" hreflang={item.hreflang} href={`${siteOrigin}${localePath(item.slug, pagePath)}`} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${localePath('en', pagePath)}`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{content.meta.skipToMain}</a>
+    <slot />
+
+    <script id="oddknack-locale-data" type="application/json" set:html={clientPayload}></script>
+
+    <script>
+      import { initStudioMotion } from '../lib/motion';
+      import { initThemeSync } from '../lib/theme';
+
+      initThemeSync();
+      initStudioMotion();
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 1000;
+    padding: 0.6rem 1rem;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+</style>

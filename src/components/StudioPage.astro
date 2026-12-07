@@ -1,0 +1,30 @@
+---
+import { getSiteContent, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopRail from './TopRail.astro';
+import HeroWorkbench from './HeroWorkbench.astro';
+import MarqueeTape from './MarqueeTape.astro';
+import WhoWeAre from './WhoWeAre.astro';
+import DebutGame from './DebutGame.astro';
+import KnackManifesto from './KnackManifesto.astro';
+import SignalFooter from './SignalFooter.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = getSiteContent(locale);
+---
+
+<BaseLayout locale={locale} content={content} pagePath="">
+  <TopRail locale={locale} content={content} pagePath="" />
+  <main id="main-content">
+    <HeroWorkbench content={content} />
+    <MarqueeTape content={content} />
+    <WhoWeAre content={content} />
+    <DebutGame locale={locale} content={content} />
+    <KnackManifesto content={content} />
+  </main>
+  <SignalFooter locale={locale} content={content} pagePath="" />
+</BaseLayout>
