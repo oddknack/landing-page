@@ -36,7 +36,10 @@ const termsHref = localePath(locale, game ? `${game}/terms` : 'terms');
     <div class="container legal-container">
       <!-- Top Document Switcher Bar -->
       <div class="doc-nav-row">
-        <a href={backHref} class="doc-back">← {backLabel}</a>
+        <a href={backHref} class="doc-back">
+          <Icon name="arrow-left" />
+          <span>{backLabel}</span>
+        </a>
         <div class="doc-tabs" aria-label={sub.navLabels.legalHeading}>
           <a href={privacyHref} class={`doc-tab ${docType === 'privacy' ? 'is-active' : ''}`} aria-current={docType === 'privacy' ? 'page' : undefined}>
             {sub.navLabels.privacy}
@@ -117,6 +120,9 @@ const termsHref = localePath(locale, game ? `${game}/terms` : 'terms');
   }
 
   .doc-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-family: var(--font-mono);
     font-size: 0.82rem;
     font-weight: 800;
@@ -294,8 +300,91 @@ const termsHref = localePath(locale, game ? `${game}/terms` : 'terms');
   }
 
   @media (max-width: 640px) {
+    .legal-main {
+      padding-top: 0.9rem;
+    }
+
+    .doc-nav-row {
+      gap: 0.6rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .doc-back {
+      min-block-size: 42px;
+      padding: 0.4rem 0.78rem;
+      font-size: 0.8rem;
+    }
+
+    .doc-tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+    }
+
+    .doc-tab {
+      min-block-size: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.85rem;
+    }
+
+    .legal-header {
+      padding: 1.25rem 1.05rem;
+      background-size: 24px 24px;
+    }
+
+    .legal-h1 {
+      font-size: clamp(1.7rem, 7vw, 2.25rem);
+      margin: 0.35rem 0 0.65rem;
+    }
+
+    .legal-intro {
+      font-size: 0.92rem;
+      line-height: 1.66;
+    }
+
+    .legal-body {
+      padding: 1.25rem 1.05rem;
+      gap: 1.35rem;
+    }
+
+    .clause {
+      padding-bottom: 1.2rem;
+    }
+
+    .clause-head {
+      align-items: flex-start;
+      gap: 0.62rem;
+    }
+
+    .clause-num {
+      width: 30px;
+      height: 30px;
+      font-size: 0.74rem;
+    }
+
+    .clause-head h2 {
+      font-size: 1.1rem;
+      line-height: 1.32;
+    }
+
     .clause-content {
       padding-left: 0;
+      font-size: 0.92rem;
+      line-height: 1.68;
+    }
+
+    .legal-contact-box {
+      padding: 1.05rem;
+      gap: 0.8rem;
+    }
+
+    .legal-contact-box .btn-tactile {
+      width: 100%;
     }
   }
 </style>

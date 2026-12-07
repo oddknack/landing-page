@@ -7,12 +7,12 @@ export const frPages: SubpagePack = {
     privacy: 'Confidentialité',
     terms: 'Conditions d’utilisation',
     legalHeading: 'Mentions légales',
-    viewGamePage: 'Voir la page Cheeky Roll →',
+    viewGamePage: 'Voir la page Cheeky Roll',
   },
   cheekyRoll: {
     metaTitle: 'Cheeky Roll — Premier jeu du studio Oddknack',
     metaDescription: 'Cheeky Roll est un jeu de parcours en écran vertical. Ramasse deux friandises pour te transformer en boule, puis roule vers les maisons qui portent le même symbole.',
-    backToStudio: '← Retour chez Oddknack',
+    backToStudio: 'Retour chez Oddknack',
     eyebrow: 'ODDKNACK // PREMIER JEU #01',
     statusPill: '● EN DÉVELOPPEMENT',
     subtitle: 'Deux livraisons en une seule roulade ?',
@@ -20,7 +20,7 @@ export const frPages: SubpagePack = {
       'Tu es un hamster livreur. Tape pour avancer case par case. En ramassant une deuxième friandise, tu te changes en boule. Fais glisser ton doigt pour traverser plusieurs cases en un seul coup.',
       'La deuxième friandise détermine ton point de départ. Trouve une trajectoire qui passe devant les deux maisons correspondantes pour les livrer en une seule roulade. Plus tard, le miel te freine, les champignons te dévient et tu peux fracasser des caisses.',
     ],
-    ctaFollow: 'Suivre le dev & la Démo →',
+    ctaFollow: 'Suivre le dev & la Démo',
     ctaPress: 'Presse & Contact',
     facts: [
       { k: 'Studio', v: 'Oddknack (100% Indé)' },

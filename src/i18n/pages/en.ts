@@ -7,12 +7,12 @@ export const enPages: SubpagePack = {
     privacy: 'Privacy Policy',
     terms: 'Terms of Service',
     legalHeading: 'Legal',
-    viewGamePage: 'Explore Cheeky Roll Page →',
+    viewGamePage: 'Explore Cheeky Roll Page',
   },
   cheekyRoll: {
     metaTitle: 'Cheeky Roll — Debut Game by Oddknack',
     metaDescription: 'Cheeky Roll is a portrait route puzzle. Pick up two snacks to puff into a ball, then roll past matching cottages to see if you can make both deliveries in one move.',
-    backToStudio: '← Back to Oddknack',
+    backToStudio: 'Back to Oddknack',
     eyebrow: 'ODDKNACK // DEBUT GAME #01',
     statusPill: '● IN DEVELOPMENT',
     subtitle: 'Can you make two deliveries in one roll?',
@@ -20,7 +20,7 @@ export const enPages: SubpagePack = {
       'You’re a hamster courier. Tap to walk one tile at a time. Pick up a second snack and you puff into a ball. One swipe can take you across several tiles, all in a single move.',
       'Your second pickup decides where the roll starts. Find a line through two matching cottages for a double delivery. Later, use honey to stop, mushrooms to change direction, or a good roll to smash crates.',
     ],
-    ctaFollow: 'Follow Demo & Dev Updates →',
+    ctaFollow: 'Follow Demo & Dev Updates',
     ctaPress: 'Press & Inquiries',
     facts: [
       { k: 'Developer', v: 'Oddknack (100% Indie)' },

@@ -299,14 +299,100 @@ const { about } = Astro.props.content;
     }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
+    .about-head {
+      margin-bottom: 1.35rem;
+    }
+
+    .about-grid {
+      gap: 1.15rem;
+    }
+
+    .story-card,
+    .journey-card {
+      padding: 1.15rem 1.05rem;
+      gap: 1rem;
+    }
+
+    .story-copy p {
+      font-size: 0.92rem;
+      line-height: 1.66;
+    }
+
     .formula-row,
     .fact-strip {
       grid-template-columns: 1fr;
     }
 
+    .formula-row {
+      gap: 0.45rem;
+    }
+
+    .formula-chip {
+      padding: 0.8rem 0.9rem;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
     .formula-plus {
       text-align: center;
+      font-size: 1.15rem;
+      line-height: 1;
+      margin-block: -0.12rem;
+    }
+
+    .fact-strip {
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+    }
+
+    .fact-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.62rem 0.78rem;
+    }
+
+    .fact-k {
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    .fact-v {
+      text-align: right;
+    }
+
+    .journey-head {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .journey-head h3 {
+      font-size: 1.14rem;
+    }
+
+    .milestone-list {
+      gap: 0.72rem;
+    }
+
+    .milestone {
+      grid-template-columns: 38px 1fr;
+      gap: 0.72rem;
+      padding: 0.82rem;
+      border-radius: 14px;
+      box-shadow: 2.5px 2.5px 0 var(--hard-shadow);
+    }
+
+    .milestone--active {
+      box-shadow: 4px 4px 0 var(--cobalt);
+    }
+
+    .ms-step {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 0.86rem;
     }
   }
 </style>

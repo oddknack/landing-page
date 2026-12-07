@@ -7,12 +7,12 @@ export const esPages: SubpagePack = {
     privacy: 'Privacidad',
     terms: 'Términos de uso',
     legalHeading: 'Legal',
-    viewGamePage: 'Ver página de Cheeky Roll →',
+    viewGamePage: 'Ver página de Cheeky Roll',
   },
   cheekyRoll: {
     metaTitle: 'Cheeky Roll — Primer juego del estudio Oddknack',
     metaDescription: 'Cheeky Roll es un puzle de rutas en pantalla vertical. Recoge dos aperitivos para convertirte en bola, rueda hasta las casas con el símbolo correspondiente e intenta hacer dos entregas en un solo movimiento.',
-    backToStudio: '← Volver a Oddknack',
+    backToStudio: 'Volver a Oddknack',
     eyebrow: 'ODDKNACK // JUEGO DEBUT #01',
     statusPill: '● EN DESARROLLO',
     subtitle: '¿Dos entregas en un solo impulso?',
@@ -20,7 +20,7 @@ export const esPages: SubpagePack = {
       'Eres un hámster repartidor. Toca para avanzar casilla a casilla. Al recoger el segundo aperitivo, te conviertes en bola. Desliza el dedo para cruzar varias casillas en un solo movimiento.',
       'La segunda recogida marca el punto de partida. Busca una ruta que pase por las dos casas con los símbolos adecuados para hacer ambas entregas de una vez. Más adelante, la miel te frena, las setas te desvían y puedes romper cajas rodando.',
     ],
-    ctaFollow: 'Seguir progreso y Demo →',
+    ctaFollow: 'Seguir progreso y Demo',
     ctaPress: 'Prensa y contacto',
     facts: [
       { k: 'Estudio', v: 'Oddknack (100% Indie)' },

@@ -130,7 +130,7 @@ export const ko: SiteContent = {
       { label: '정식 출시', state: 'next' },
     ],
     openBriefBtn: 'Cheeky Roll 소개서 열기',
-    followBtn: '개발 소식 · 데모 알림 받기 →',
+    followBtn: '개발 소식 · 데모 알림 받기',
     brief: {
       kicker: 'GAME #01 // DEBUT BRIEF',
       title: 'Cheeky Roll — 프로젝트 요약',
@@ -147,7 +147,7 @@ export const ko: SiteContent = {
         '확실한 개성: Oddknack만의 굵은 잉크 선과 발랄한 사운드 톤을 고스란히 반영.',
         '정직한 밀도: 처음부터 만드는 데뷔작이기에 거품 대신 쫀쫀한 완성도를 선택합니다.',
       ],
-      cta: '데모 공개 시 이메일로 알림 받기 →',
+      cta: '데모 공개 시 이메일로 알림 받기',
     },
   },
   manifesto: {
@@ -230,7 +230,7 @@ export const ko: SiteContent = {
     leadAfter: ' 같은 굵직한 소식 때만 똑똑 두드립니다.',
     emailLabel: '이메일 주소',
     emailPlaceholder: 'player@example.com',
-    submitBtn: '신호 보내기 →',
+    submitBtn: '신호 보내기',
     channelsHead: 'STUDIO CHANNELS',
     channels: [
       { label: 'itch.io 스튜디오 페이지', href: '#signal', badge: 'SOON' },

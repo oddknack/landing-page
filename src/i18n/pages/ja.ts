@@ -7,12 +7,12 @@ export const jaPages: SubpagePack = {
     privacy: 'プライバシーポリシー',
     terms: '利用規約',
     legalHeading: '規約・ポリシー',
-    viewGamePage: 'Cheeky Roll 詳細ページへ →',
+    viewGamePage: 'Cheeky Roll 詳細ページへ',
   },
   cheekyRoll: {
     metaTitle: 'Cheeky Roll — Oddknack デビュー作品',
     metaDescription: 'Cheeky Rollは縦画面のルートパズルです。おやつを2つ拾ってボールになり、同じマークの家へ配達しましょう。一度に2軒へ届けられるルートもあります。',
-    backToStudio: '← Oddknack トップへ',
+    backToStudio: 'Oddknack トップへ',
     eyebrow: 'ODDKNACK // DEBUT GAME #01',
     statusPill: '● 開発中 · IN DEVELOPMENT',
     subtitle: '一度転がるだけで、2軒に配達できる？',
@@ -20,7 +20,7 @@ export const jaPages: SubpagePack = {
       'あなたはハムスターの配達員。タップで1マスずつ歩き、2つ目のおやつを拾うと丸いボールに。スワイプすれば、何マス転がっても1手です。',
       '2つ目のおやつを拾う場所が、転がり始める地点です。おやつのマークと同じ家を2軒通るルートを探しましょう。後半では、はちみつで止まったり、キノコで向きを変えたり、木箱を壊したりできます。',
     ],
-    ctaFollow: '体験版・開発の最新情報を受け取る →',
+    ctaFollow: '体験版・開発の最新情報を受け取る',
     ctaPress: '取材・お問い合わせ',
     facts: [
       { k: '開発スタジオ', v: 'Oddknack（完全独立）' },

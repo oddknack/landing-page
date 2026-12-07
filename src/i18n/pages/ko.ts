@@ -7,12 +7,12 @@ export const koPages: SubpagePack = {
     privacy: '개인정보처리방침',
     terms: '이용약관',
     legalHeading: '정책 및 약관',
-    viewGamePage: 'Cheeky Roll 상세 보기 →',
+    viewGamePage: 'Cheeky Roll 상세 보기',
   },
   cheekyRoll: {
     metaTitle: 'Cheeky Roll — Oddknack 첫 번째 오리지널 게임',
     metaDescription: 'Cheeky Roll은 세로 화면으로 즐기는 경로 퍼즐입니다. 간식 두 개를 주워 공으로 변한 뒤, 같은 그림이 있는 집에 한 번에 두 건을 배달해 보세요.',
-    backToStudio: '← Oddknack 홈으로',
+    backToStudio: 'Oddknack 홈으로',
     eyebrow: 'ODDKNACK // DEBUT GAME #01',
     statusPill: '● 개발 중 · IN DEVELOPMENT',
     subtitle: '한 번 굴러 두 집에 배달할 수 있을까요?',
@@ -20,7 +20,7 @@ export const koPages: SubpagePack = {
       '햄스터 배달원이 되어 보세요. 탭하면 한 칸씩 걷고, 두 번째 간식을 주우면 몸이 공처럼 부풀어요. 스와이프 한 번이면 여러 칸을 굴러가도 한 수만 써요.',
       '두 번째 간식을 주운 칸에서 굴러가기 시작해요. 간식과 그림이 같은 집 두 곳을 지나는 길을 찾아보세요. 이후 스테이지에서는 꿀 위에서 멈추고, 버섯으로 방향을 틀고, 나무 상자를 부술 수도 있어요.',
     ],
-    ctaFollow: '데모 및 개발 소식 구독하기 →',
+    ctaFollow: '데모 및 개발 소식 구독하기',
     ctaPress: '프레스 / 협업 문의',
     facts: [
       { k: '개발사', v: 'Oddknack (100% 인디)' },
