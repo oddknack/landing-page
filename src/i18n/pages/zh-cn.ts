@@ -94,7 +94,7 @@ export const zhCnPages: SubpagePack = {
           paragraphs: [],
           bullets: [
             '官网在浏览器中保存语言、主题和音效偏好。官网托管服务可能处理 IP 地址、浏览器信息和请求日志，以提供页面、排查故障和保障安全。官网使用 Google Fonts 加载字体，字体请求会发送给 Google。',
-            '你通过电子邮件联系我们时，我们会收到你的邮箱地址和来信内容。通过页脚表单订阅时，我们会保存你的邮箱地址、所订阅的游戏和登记时间，用于发送该游戏的进展和发布通知。你可以发邮件到 hello@oddknack.com 申请取消订阅。',
+            '你通过电子邮件联系我们时，我们会收到你的邮箱地址和来信内容。通过页脚表单订阅时，我们会保存你的邮箱地址、所订阅的游戏和登记时间，用于发送该游戏的进展和发布通知。你可以发邮件到 support@oddknack.com 申请取消订阅。',
           ],
         },
         {
@@ -110,22 +110,22 @@ export const zhCnPages: SubpagePack = {
         {
           num: '04',
           heading: '未成年人隐私',
-          paragraphs: ['如家长或监护人认为我们处理了依法需要其同意的儿童个人信息，请联系 hello@oddknack.com。我们会核实并按适用法律处理。'],
+          paragraphs: ['如家长或监护人认为我们处理了依法需要其同意的儿童个人信息，请联系 support@oddknack.com。我们会核实并按适用法律处理。'],
         },
         {
           num: '05',
           heading: '访问、更正和删除请求',
           paragraphs: [
-            '你可通过 hello@oddknack.com 请求访问、更正或删除与你有关的信息，或撤回作为处理依据的同意。为核实请求，我们可能请你提供来信时间等信息。',
+            '你可通过 support@oddknack.com 请求访问、更正或删除与你有关的信息，或撤回作为处理依据的同意。为核实请求，我们可能请你提供来信时间等信息。',
           ],
         },
         {
           num: '06',
           heading: '政策更新与联系方式',
-          paragraphs: ['我们会在此页公布政策更新及更新日期。隐私问题请联系 hello@oddknack.com。'],
+          paragraphs: ['我们会在此页公布政策更新及更新日期。隐私问题请联系 support@oddknack.com。'],
         },
       ],
-      contactNote: '隐私咨询或数据删除请求请直接联系：hello@oddknack.com',
+      contactNote: '隐私咨询或数据删除请求请直接联系：support@oddknack.com',
     },
     terms: {
       metaTitle: '用户协议 — Oddknack Studio',
@@ -158,11 +158,11 @@ export const zhCnPages: SubpagePack = {
           num: '04',
           heading: '条款更新与联系我们',
           paragraphs: [
-            '我们可能会随新游戏发布或法规变化更新本协议，更新后将在本页注明最新日期。如对本协议或授权事宜有任何疑问，欢迎写信至 hello@oddknack.com。',
+            '我们可能会随新游戏发布或法规变化更新本协议，更新后将在本页注明最新日期。如对本协议或授权事宜有任何疑问，欢迎写信至 support@oddknack.com。',
           ],
         },
       ],
-      contactNote: '条款与授权咨询请联系：hello@oddknack.com',
+      contactNote: '条款与授权咨询请联系：support@oddknack.com',
     },
   },
   gameLegal: {
@@ -208,22 +208,22 @@ export const zhCnPages: SubpagePack = {
           {
             num: '05',
             heading: '未成年人隐私',
-            paragraphs: ['如家长或监护人认为我们处理了依法需要其同意的儿童个人信息，请联系 hello@oddknack.com。我们会核实并按适用法律处理。'],
+            paragraphs: ['如家长或监护人认为我们处理了依法需要其同意的儿童个人信息，请联系 support@oddknack.com。我们会核实并按适用法律处理。'],
           },
           {
             num: '06',
             heading: '访问、更正和删除请求',
             paragraphs: [
-              '你可通过 hello@oddknack.com 请求访问、更正或删除与你有关的信息。若某项处理以同意为依据，你也可通过此邮箱请求撤回同意。为定位游戏数据和核实请求，我们可能请你提供安装标识或大致游玩时间。请勿发送密码、支付卡信息或完整收据。',
+              '你可通过 support@oddknack.com 请求访问、更正或删除与你有关的信息。若某项处理以同意为依据，你也可通过此邮箱请求撤回同意。为定位游戏数据和核实请求，我们可能请你提供安装标识或大致游玩时间。请勿发送密码、支付卡信息或完整收据。',
             ],
           },
           {
             num: '07',
             heading: '政策更新与联系方式',
-            paragraphs: ['我们会在此页公布政策更新及更新日期。隐私问题请联系 hello@oddknack.com。'],
+            paragraphs: ['我们会在此页公布政策更新及更新日期。隐私问题请联系 support@oddknack.com。'],
           },
         ],
-        contactNote: '隐私咨询或数据删除请求请直接联系：hello@oddknack.com',
+        contactNote: '隐私咨询或数据删除请求请直接联系：support@oddknack.com',
       },
       terms: {
         metaTitle: '用户协议 — Cheeky Roll',
@@ -292,11 +292,11 @@ export const zhCnPages: SubpagePack = {
             num: '08',
             heading: '条款更新与联系我们',
             paragraphs: [
-              '我们可能会随新游戏发布或法规变化更新本协议，更新后将在本页注明最新日期。如对本协议或授权事宜有任何疑问，欢迎写信至 hello@oddknack.com。',
+              '我们可能会随新游戏发布或法规变化更新本协议，更新后将在本页注明最新日期。如对本协议或授权事宜有任何疑问，欢迎写信至 support@oddknack.com。',
             ],
           },
         ],
-        contactNote: '条款与授权咨询请联系：hello@oddknack.com',
+        contactNote: '条款与授权咨询请联系：support@oddknack.com',
       },
     },
   },

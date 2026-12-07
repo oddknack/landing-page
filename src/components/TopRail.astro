@@ -70,6 +70,7 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
           type="button"
           class="ctrl-btn ctrl-btn--lang"
           popovertarget="lang-popover"
+          aria-label={nav.langButtonTitle}
           title={nav.langButtonTitle}
         >
           <Icon name="globe" size="1.15em" />
@@ -484,6 +485,18 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
       gap: 0.35rem;
       padding-inline: 0.3rem 0.5rem;
       font-size: 0.94rem;
+    }
+  }
+
+  @media (max-width: 375px) {
+    .ctrl-btn--lang {
+      width: 36px;
+      padding: 0;
+    }
+
+    .ctrl-btn--lang span,
+    .ctrl-btn--lang .lang-caret {
+      display: none;
     }
   }
 </style>
