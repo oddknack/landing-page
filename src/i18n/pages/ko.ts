@@ -93,8 +93,8 @@ export const koPages: SubpagePack = {
           heading: '처리하는 정보',
           paragraphs: [],
           bullets: [
-            '웹사이트는 테마와 효과음 설정을 브라우저에 저장합니다. 호스팅 서비스는 페이지 제공, 장애 조사, 보안을 위해 IP 주소, 브라우저 정보 및 요청 로그를 처리할 수 있습니다. 웹사이트는 Google Fonts를 사용하며 글꼴 요청은 Google에 전송됩니다.',
-            '이메일로 문의하면 이메일 주소와 메시지 내용을 받습니다. 현재 바닥글의 양식은 페이지에 응답만 표시하고 입력한 이메일 주소를 당사에 전송하지 않습니다.',
+            '웹사이트는 언어, 테마 및 효과음 설정을 브라우저에 저장합니다. 호스팅 서비스는 페이지 제공, 장애 조사, 보안을 위해 IP 주소, 브라우저 정보 및 요청 로그를 처리할 수 있습니다. 웹사이트는 Google Fonts를 사용하며 글꼴 요청은 Google에 전송됩니다.',
+            '이메일로 문의하면 이메일 주소와 메시지 내용을 받습니다. 하단 양식으로 구독하면 해당 게임의 소식과 출시 안내를 보내기 위해 이메일 주소, 구독한 게임, 등록 시각을 저장합니다. 구독을 취소하려면 support@oddknack.com으로 연락해 주세요.',
           ],
         },
         {
@@ -113,23 +113,23 @@ export const koPages: SubpagePack = {
           num: '04',
           heading: '아동의 개인정보',
           paragraphs: [
-            '법적으로 보호자의 동의가 필요한 아동의 개인정보를 당사가 처리했다고 생각하시는 경우 hello@oddknack.com으로 연락해 주세요. 내용을 확인한 뒤 관련 법에 따라 처리합니다.',
+            '법적으로 보호자의 동의가 필요한 아동의 개인정보를 당사가 처리했다고 생각하시는 경우 support@oddknack.com으로 연락해 주세요. 내용을 확인한 뒤 관련 법에 따라 처리합니다.',
           ],
         },
         {
           num: '05',
           heading: '열람, 정정 및 삭제 요청',
           paragraphs: [
-            '정보의 열람, 정정 또는 삭제를 요청하거나 동의에 근거한 처리에 대한 동의를 철회하려면 hello@oddknack.com으로 연락해 주세요. 요청 확인을 위해 문의를 보낸 날짜 등을 물어볼 수 있습니다.',
+            '정보의 열람, 정정 또는 삭제를 요청하거나 동의에 근거한 처리에 대한 동의를 철회하려면 support@oddknack.com으로 연락해 주세요. 요청 확인을 위해 문의를 보낸 날짜 등을 물어볼 수 있습니다.',
           ],
         },
         {
           num: '06',
           heading: '방침 변경 및 문의',
-          paragraphs: ['변경된 방침과 날짜는 이 페이지에 게시합니다. 개인정보 관련 문의는 hello@oddknack.com으로 보내 주세요.'],
+          paragraphs: ['변경된 방침과 날짜는 이 페이지에 게시합니다. 개인정보 관련 문의는 support@oddknack.com으로 보내 주세요.'],
         },
       ],
-      contactNote: '개인정보 문의 및 삭제 요청: hello@oddknack.com',
+      contactNote: '개인정보 문의 및 삭제 요청: support@oddknack.com',
     },
     terms: {
       metaTitle: '이용약관 — Oddknack Studio',
@@ -164,11 +164,11 @@ export const koPages: SubpagePack = {
           num: '04',
           heading: '약관 개정 및 연락처',
           paragraphs: [
-            '당사는 필요에 따라 본 약관을 개정할 수 있으며 변경 시 상단 날짜를 갱신합니다. 약관 및 라이선스 문의는 hello@oddknack.com 으로 보내주세요.',
+            '당사는 필요에 따라 본 약관을 개정할 수 있으며 변경 시 상단 날짜를 갱신합니다. 약관 및 라이선스 문의는 support@oddknack.com 으로 보내주세요.',
           ],
         },
       ],
-      contactNote: '이용약관 및 라이선스 문의: hello@oddknack.com',
+      contactNote: '이용약관 및 라이선스 문의: support@oddknack.com',
     },
   },
   gameLegal: {
@@ -217,23 +217,23 @@ export const koPages: SubpagePack = {
             num: '05',
             heading: '아동의 개인정보',
             paragraphs: [
-              '법적으로 보호자의 동의가 필요한 아동의 개인정보를 당사가 처리했다고 생각하시는 경우 hello@oddknack.com으로 연락해 주세요. 내용을 확인한 뒤 관련 법에 따라 처리합니다.',
+              '법적으로 보호자의 동의가 필요한 아동의 개인정보를 당사가 처리했다고 생각하시는 경우 support@oddknack.com으로 연락해 주세요. 내용을 확인한 뒤 관련 법에 따라 처리합니다.',
             ],
           },
           {
             num: '06',
             heading: '열람, 정정 및 삭제 요청',
             paragraphs: [
-              '본인에 관한 정보의 열람, 정정 또는 삭제를 요청하려면 hello@oddknack.com으로 연락해 주세요. 동의에 근거한 처리의 경우 동의 철회도 요청할 수 있습니다. 게임 데이터를 찾고 요청을 확인하기 위해 설치 식별자나 대략적인 플레이 날짜를 물어볼 수 있습니다. 비밀번호, 결제 카드 정보, 영수증 전문은 보내지 마세요.',
+              '본인에 관한 정보의 열람, 정정 또는 삭제를 요청하려면 support@oddknack.com으로 연락해 주세요. 동의에 근거한 처리의 경우 동의 철회도 요청할 수 있습니다. 게임 데이터를 찾고 요청을 확인하기 위해 설치 식별자나 대략적인 플레이 날짜를 물어볼 수 있습니다. 비밀번호, 결제 카드 정보, 영수증 전문은 보내지 마세요.',
             ],
           },
           {
             num: '07',
             heading: '방침 변경 및 문의',
-            paragraphs: ['변경된 방침과 날짜는 이 페이지에 게시합니다. 개인정보 관련 문의는 hello@oddknack.com으로 보내 주세요.'],
+            paragraphs: ['변경된 방침과 날짜는 이 페이지에 게시합니다. 개인정보 관련 문의는 support@oddknack.com으로 보내 주세요.'],
           },
         ],
-        contactNote: '개인정보 문의 및 삭제 요청: hello@oddknack.com',
+        contactNote: '개인정보 문의 및 삭제 요청: support@oddknack.com',
       },
       terms: {
         metaTitle: '이용약관 — Cheeky Roll',
@@ -304,11 +304,11 @@ export const koPages: SubpagePack = {
             num: '08',
             heading: '약관 개정 및 연락처',
             paragraphs: [
-              '당사는 필요에 따라 본 약관을 개정할 수 있으며 변경 시 상단 날짜를 갱신합니다. 약관 및 라이선스 문의는 hello@oddknack.com 으로 보내주세요.',
+              '당사는 필요에 따라 본 약관을 개정할 수 있으며 변경 시 상단 날짜를 갱신합니다. 약관 및 라이선스 문의는 support@oddknack.com 으로 보내주세요.',
             ],
           },
         ],
-        contactNote: '이용약관 및 라이선스 문의: hello@oddknack.com',
+        contactNote: '이용약관 및 라이선스 문의: support@oddknack.com',
       },
     },
   },

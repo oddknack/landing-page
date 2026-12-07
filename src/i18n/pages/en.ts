@@ -93,8 +93,8 @@ export const enPages: SubpagePack = {
           heading: 'Information we handle',
           paragraphs: [],
           bullets: [
-            'The site saves theme and sound preferences in your browser. Hosting services may process IP addresses, browser details and request logs to serve and secure the site and investigate faults. The site loads typefaces from Google Fonts, which receives font requests.',
-            'If you email us, we receive your email address and the contents of your message. The current footer form displays feedback on the page without sending your address to us.',
+            'The site saves language, theme and sound preferences in your browser. Hosting services may process IP addresses, browser details and request logs to serve and secure the site and investigate faults. The site loads typefaces from Google Fonts, which receives font requests.',
+            'If you email us, we receive your address and the contents of your message. If you subscribe through the footer form, we store your email address, the game you subscribed to and the signup time so we can send updates and release announcements for that game. To unsubscribe, email support@oddknack.com.',
           ],
         },
         {
@@ -115,25 +115,25 @@ export const enPages: SubpagePack = {
           num: '04',
           heading: 'Children’s privacy',
           paragraphs: [
-            'If a parent or guardian believes we have processed a child’s personal information where their consent was legally required, please contact hello@oddknack.com. We will review and address the request under applicable law.',
+            'If a parent or guardian believes we have processed a child’s personal information where their consent was legally required, please contact support@oddknack.com. We will review and address the request under applicable law.',
           ],
         },
         {
           num: '05',
           heading: 'Access, correction and deletion',
           paragraphs: [
-            'Email hello@oddknack.com to request access to, correction of or deletion of information relating to you, or to withdraw consent where processing relies on it. We may ask for details such as the date of your message to verify the request.',
+            'Email support@oddknack.com to request access to, correction of or deletion of information relating to you, or to withdraw consent where processing relies on it. We may ask for details such as the date of your message to verify the request.',
           ],
         },
         {
           num: '06',
           heading: 'Updates and contact',
           paragraphs: [
-            'We post policy updates and the updated date on this page. For privacy questions, email hello@oddknack.com.',
+            'We post policy updates and the updated date on this page. For privacy questions, email support@oddknack.com.',
           ],
         },
       ],
-      contactNote: 'Privacy questions or deletion requests: hello@oddknack.com',
+      contactNote: 'Privacy questions or deletion requests: support@oddknack.com',
     },
     terms: {
       metaTitle: 'Terms of Service — Oddknack Studio',
@@ -170,11 +170,11 @@ export const enPages: SubpagePack = {
           num: '04',
           heading: 'Changes & Contact',
           paragraphs: [
-            'We may revise these terms as our studio grows and post the updated date above. For legal or licensing inquiries, reach out to hello@oddknack.com.',
+            'We may revise these terms as our studio grows and post the updated date above. For legal or licensing inquiries, reach out to support@oddknack.com.',
           ],
         },
       ],
-      contactNote: 'Terms or licensing inquiries: hello@oddknack.com',
+      contactNote: 'Terms or licensing inquiries: support@oddknack.com',
     },
   },
   gameLegal: {
@@ -223,25 +223,25 @@ export const enPages: SubpagePack = {
             num: '05',
             heading: 'Children’s privacy',
             paragraphs: [
-              'If a parent or guardian believes we have processed a child’s personal information where their consent was legally required, please contact hello@oddknack.com. We will review and address the request under applicable law.',
+              'If a parent or guardian believes we have processed a child’s personal information where their consent was legally required, please contact support@oddknack.com. We will review and address the request under applicable law.',
             ],
           },
           {
             num: '06',
             heading: 'Access, correction and deletion',
             paragraphs: [
-              'Email hello@oddknack.com to request access to, correction of or deletion of information relating to you. Where processing relies on consent, you may also request to withdraw it. We may ask for an installation identifier or approximate play dates to locate game data and verify the request. Please keep passwords, payment card details and full receipts out of your message.',
+              'Email support@oddknack.com to request access to, correction of or deletion of information relating to you. Where processing relies on consent, you may also request to withdraw it. We may ask for an installation identifier or approximate play dates to locate game data and verify the request. Please keep passwords, payment card details and full receipts out of your message.',
             ],
           },
           {
             num: '07',
             heading: 'Updates and contact',
             paragraphs: [
-              'We post policy updates and the updated date on this page. For privacy questions, email hello@oddknack.com.',
+              'We post policy updates and the updated date on this page. For privacy questions, email support@oddknack.com.',
             ],
           },
         ],
-        contactNote: 'Privacy questions or deletion requests: hello@oddknack.com',
+        contactNote: 'Privacy questions or deletion requests: support@oddknack.com',
       },
       terms: {
         metaTitle: 'Terms of Service — Cheeky Roll',
@@ -312,11 +312,11 @@ export const enPages: SubpagePack = {
             num: '08',
             heading: 'Changes & Contact',
             paragraphs: [
-              'We may revise these terms as our studio grows and post the updated date above. For legal or licensing inquiries, reach out to hello@oddknack.com.',
+              'We may revise these terms as our studio grows and post the updated date above. For legal or licensing inquiries, reach out to support@oddknack.com.',
             ],
           },
         ],
-        contactNote: 'Terms or licensing inquiries: hello@oddknack.com',
+        contactNote: 'Terms or licensing inquiries: support@oddknack.com',
       },
     },
   },

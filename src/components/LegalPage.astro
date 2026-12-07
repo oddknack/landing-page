@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TopRail from './TopRail.astro';
 import SignalFooter from './SignalFooter.astro';
 import Icon from './Icon.astro';
+import { SUPPORT_EMAIL } from '../lib/contact';
 
 interface Props {
   locale: Locale;
@@ -84,16 +85,16 @@ const termsHref = localePath(locale, game ? `${game}/terms` : 'terms');
 
         <footer class="legal-contact-box">
           <span>{doc.contactNote}</span>
-          <a href="mailto:hello@oddknack.com" class="btn-tactile btn-tactile--yellow">
+          <a href={`mailto:${SUPPORT_EMAIL}`} class="btn-tactile btn-tactile--yellow">
             <Icon name="mail" />
-            <span>hello@oddknack.com</span>
+            <span>{SUPPORT_EMAIL}</span>
           </a>
         </footer>
       </article>
     </div>
   </main>
 
-  <SignalFooter locale={locale} content={content} pagePath={pagePath} game={game} />
+  <SignalFooter locale={locale} content={content} pagePath={pagePath} game={game} contactEmail={SUPPORT_EMAIL} />
 </BaseLayout>
 
 <style>

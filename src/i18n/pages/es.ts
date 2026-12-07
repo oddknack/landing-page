@@ -93,8 +93,8 @@ export const esPages: SubpagePack = {
           heading: 'Información que tratamos',
           paragraphs: [],
           bullets: [
-            'El sitio guarda tus preferencias de tema y sonido en el navegador. Los servicios de alojamiento pueden tratar direcciones IP, datos del navegador y registros de solicitudes para servir y proteger el sitio e investigar fallos. El sitio usa Google Fonts, que recibe las solicitudes de fuentes.',
-            'Si nos escribes por correo electrónico, recibimos tu dirección y el contenido de tu mensaje. El formulario actual del pie de página muestra una respuesta en la página sin enviarnos tu dirección.',
+            'El sitio guarda tus preferencias de idioma, tema y sonido en el navegador. Los servicios de alojamiento pueden tratar direcciones IP, datos del navegador y registros de solicitudes para servir y proteger el sitio e investigar fallos. El sitio usa Google Fonts, que recibe las solicitudes de fuentes.',
+            'Si nos escribes por correo electrónico, recibimos tu dirección y el contenido de tu mensaje. Si te suscribes mediante el formulario del pie de página, guardamos tu dirección, el juego elegido y la fecha de registro para enviarte novedades y avisos de lanzamiento de ese juego. Para cancelar la suscripción, escribe a support@oddknack.com.',
           ],
         },
         {
@@ -115,25 +115,25 @@ export const esPages: SubpagePack = {
           num: '04',
           heading: 'Privacidad de menores',
           paragraphs: [
-            'Si un padre, madre o tutor cree que hemos tratado datos personales de un menor para los que la ley exigía su consentimiento, puede escribir a hello@oddknack.com. Comprobaremos la solicitud y la tramitaremos según la ley aplicable.',
+            'Si un padre, madre o tutor cree que hemos tratado datos personales de un menor para los que la ley exigía su consentimiento, puede escribir a support@oddknack.com. Comprobaremos la solicitud y la tramitaremos según la ley aplicable.',
           ],
         },
         {
           num: '05',
           heading: 'Acceso, rectificación y supresión',
           paragraphs: [
-            'Escribe a hello@oddknack.com para solicitar el acceso, la rectificación o la supresión de tus datos, o para retirar el consentimiento cuando el tratamiento se base en él. Podemos pedir detalles como la fecha de tu mensaje para verificar la solicitud.',
+            'Escribe a support@oddknack.com para solicitar el acceso, la rectificación o la supresión de tus datos, o para retirar el consentimiento cuando el tratamiento se base en él. Podemos pedir detalles como la fecha de tu mensaje para verificar la solicitud.',
           ],
         },
         {
           num: '06',
           heading: 'Actualizaciones y contacto',
           paragraphs: [
-            'Publicamos las actualizaciones de esta política y su fecha en esta página. Para consultas sobre privacidad, escribe a hello@oddknack.com.',
+            'Publicamos las actualizaciones de esta política y su fecha en esta página. Para consultas sobre privacidad, escribe a support@oddknack.com.',
           ],
         },
       ],
-      contactNote: 'Dudas de privacidad o solicitud de borrado: hello@oddknack.com',
+      contactNote: 'Dudas de privacidad o solicitud de borrado: support@oddknack.com',
     },
     terms: {
       metaTitle: 'Términos de Uso — Oddknack Studio',
@@ -170,11 +170,11 @@ export const esPages: SubpagePack = {
           num: '04',
           heading: 'Modificaciones y contacto',
           paragraphs: [
-            'Podemos actualizar estos términos conforme crezca el estudio, mostrando la nueva fecha arriba. Para consultas legales o de licencias: hello@oddknack.com.',
+            'Podemos actualizar estos términos conforme crezca el estudio, mostrando la nueva fecha arriba. Para consultas legales o de licencias: support@oddknack.com.',
           ],
         },
       ],
-      contactNote: 'Consultas legales o de licencias: hello@oddknack.com',
+      contactNote: 'Consultas legales o de licencias: support@oddknack.com',
     },
   },
   gameLegal: {
@@ -223,25 +223,25 @@ export const esPages: SubpagePack = {
             num: '05',
             heading: 'Privacidad de menores',
             paragraphs: [
-              'Si un padre, madre o tutor cree que hemos tratado datos personales de un menor para los que la ley exigía su consentimiento, puede escribir a hello@oddknack.com. Comprobaremos la solicitud y la tramitaremos según la ley aplicable.',
+              'Si un padre, madre o tutor cree que hemos tratado datos personales de un menor para los que la ley exigía su consentimiento, puede escribir a support@oddknack.com. Comprobaremos la solicitud y la tramitaremos según la ley aplicable.',
             ],
           },
           {
             num: '06',
             heading: 'Acceso, rectificación y supresión',
             paragraphs: [
-              'Escribe a hello@oddknack.com para solicitar el acceso, la rectificación o la supresión de tus datos. Si el tratamiento se basa en el consentimiento, también puedes solicitar retirarlo. Podemos pedirte el identificador de instalación o fechas aproximadas de juego para localizar los datos y verificar la solicitud. Evita enviar contraseñas, datos de tarjetas de pago o recibos completos.',
+              'Escribe a support@oddknack.com para solicitar el acceso, la rectificación o la supresión de tus datos. Si el tratamiento se basa en el consentimiento, también puedes solicitar retirarlo. Podemos pedirte el identificador de instalación o fechas aproximadas de juego para localizar los datos y verificar la solicitud. Evita enviar contraseñas, datos de tarjetas de pago o recibos completos.',
             ],
           },
           {
             num: '07',
             heading: 'Actualizaciones y contacto',
             paragraphs: [
-              'Publicamos las actualizaciones de esta política y su fecha en esta página. Para consultas sobre privacidad, escribe a hello@oddknack.com.',
+              'Publicamos las actualizaciones de esta política y su fecha en esta página. Para consultas sobre privacidad, escribe a support@oddknack.com.',
             ],
           },
         ],
-        contactNote: 'Dudas de privacidad o solicitud de borrado: hello@oddknack.com',
+        contactNote: 'Dudas de privacidad o solicitud de borrado: support@oddknack.com',
       },
       terms: {
         metaTitle: 'Términos de Uso — Cheeky Roll',
@@ -312,11 +312,11 @@ export const esPages: SubpagePack = {
             num: '08',
             heading: 'Modificaciones y contacto',
             paragraphs: [
-              'Podemos actualizar estos términos conforme crezca el estudio, mostrando la nueva fecha arriba. Para consultas legales o de licencias: hello@oddknack.com.',
+              'Podemos actualizar estos términos conforme crezca el estudio, mostrando la nueva fecha arriba. Para consultas legales o de licencias: support@oddknack.com.',
             ],
           },
         ],
-        contactNote: 'Consultas legales o de licencias: hello@oddknack.com',
+        contactNote: 'Consultas legales o de licencias: support@oddknack.com',
       },
     },
   },

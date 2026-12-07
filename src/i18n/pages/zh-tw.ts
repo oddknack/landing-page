@@ -93,8 +93,8 @@ export const zhTwPages: SubpagePack = {
           heading: '我們處理哪些資訊',
           paragraphs: [],
           bullets: [
-            '官網在瀏覽器儲存主題和音效偏好。網站代管服務可能處理 IP 位址、瀏覽器資訊及請求紀錄，以提供網頁、排查故障及維護安全。網站透過 Google Fonts 載入字型，字型請求會傳送至 Google。',
-            '你透過電子郵件與我們聯絡時，我們會收到你的電子郵件地址及來信內容。目前頁尾表單只在網頁顯示回饋，輸入的電子郵件地址不會傳送給我們。',
+            '官網在瀏覽器儲存語言、主題和音效偏好。網站代管服務可能處理 IP 位址、瀏覽器資訊及請求紀錄，以提供網頁、排查故障及維護安全。網站透過 Google Fonts 載入字型，字型請求會傳送至 Google。',
+            '你透過電子郵件與我們聯絡時，我們會收到你的電子郵件地址及來信內容。透過頁尾表單訂閱時，我們會保存你的電子郵件地址、訂閱的遊戲和登記時間，以便寄送該遊戲的開發近況和發布通知。你可以寄信到 support@oddknack.com 取消訂閱。',
           ],
         },
         {
@@ -110,22 +110,22 @@ export const zhTwPages: SubpagePack = {
         {
           num: '04',
           heading: '兒童隱私',
-          paragraphs: ['如果家長或監護人認為我們處理了依法須經其同意的兒童個人資訊，請聯絡 hello@oddknack.com。我們會查證並依適用法律處理。'],
+          paragraphs: ['如果家長或監護人認為我們處理了依法須經其同意的兒童個人資訊，請聯絡 support@oddknack.com。我們會查證並依適用法律處理。'],
         },
         {
           num: '05',
           heading: '存取、更正及刪除請求',
           paragraphs: [
-            '你可以來信 hello@oddknack.com 請求存取、更正或刪除與你有關的資訊。如果處理是以同意為依據，你也可請求撤回同意。為驗證請求，我們可能詢問來信日期等資訊。',
+            '你可以來信 support@oddknack.com 請求存取、更正或刪除與你有關的資訊。如果處理是以同意為依據，你也可請求撤回同意。為驗證請求，我們可能詢問來信日期等資訊。',
           ],
         },
         {
           num: '06',
           heading: '政策更新與聯絡方式',
-          paragraphs: ['我們會在本頁公布政策更新及更新日期。隱私問題請聯絡 hello@oddknack.com。'],
+          paragraphs: ['我們會在本頁公布政策更新及更新日期。隱私問題請聯絡 support@oddknack.com。'],
         },
       ],
-      contactNote: '隱私諮詢或刪除請求請聯繫：hello@oddknack.com',
+      contactNote: '隱私諮詢或刪除請求請聯繫：support@oddknack.com',
     },
     terms: {
       metaTitle: '使用者條款 — Oddknack Studio',
@@ -158,11 +158,11 @@ export const zhTwPages: SubpagePack = {
           num: '04',
           heading: '條款變更與聯絡我們',
           paragraphs: [
-            '我們可能視營運與法規需要修訂本條款並更新日期。任何條款或授權問題，歡迎來信 hello@oddknack.com。',
+            '我們可能視營運與法規需要修訂本條款並更新日期。任何條款或授權問題，歡迎來信 support@oddknack.com。',
           ],
         },
       ],
-      contactNote: '條款或授權洽詢：hello@oddknack.com',
+      contactNote: '條款或授權洽詢：support@oddknack.com',
     },
   },
   gameLegal: {
@@ -208,22 +208,22 @@ export const zhTwPages: SubpagePack = {
           {
             num: '05',
             heading: '兒童隱私',
-            paragraphs: ['如果家長或監護人認為我們處理了依法須經其同意的兒童個人資訊，請聯絡 hello@oddknack.com。我們會查證並依適用法律處理。'],
+            paragraphs: ['如果家長或監護人認為我們處理了依法須經其同意的兒童個人資訊，請聯絡 support@oddknack.com。我們會查證並依適用法律處理。'],
           },
           {
             num: '06',
             heading: '存取、更正及刪除請求',
             paragraphs: [
-              '你可以來信 hello@oddknack.com，請求存取、更正或刪除與你有關的資訊。若某項處理以同意為依據，你也可請求撤回同意。為找出遊戲資料並驗證請求，我們可能請你提供安裝識別碼或大致遊玩日期。請勿傳送密碼、付款卡資訊或完整收據。',
+              '你可以來信 support@oddknack.com，請求存取、更正或刪除與你有關的資訊。若某項處理以同意為依據，你也可請求撤回同意。為找出遊戲資料並驗證請求，我們可能請你提供安裝識別碼或大致遊玩日期。請勿傳送密碼、付款卡資訊或完整收據。',
             ],
           },
           {
             num: '07',
             heading: '政策更新與聯絡方式',
-            paragraphs: ['我們會在本頁公布政策更新及更新日期。隱私問題請聯絡 hello@oddknack.com。'],
+            paragraphs: ['我們會在本頁公布政策更新及更新日期。隱私問題請聯絡 support@oddknack.com。'],
           },
         ],
-        contactNote: '隱私諮詢或刪除請求請聯繫：hello@oddknack.com',
+        contactNote: '隱私諮詢或刪除請求請聯繫：support@oddknack.com',
       },
       terms: {
         metaTitle: '使用者條款 — Cheeky Roll',
@@ -290,11 +290,11 @@ export const zhTwPages: SubpagePack = {
             num: '08',
             heading: '條款變更與聯絡我們',
             paragraphs: [
-              '我們可能視營運與法規需要修訂本條款並更新日期。任何條款或授權問題，歡迎來信 hello@oddknack.com。',
+              '我們可能視營運與法規需要修訂本條款並更新日期。任何條款或授權問題，歡迎來信 support@oddknack.com。',
             ],
           },
         ],
-        contactNote: '條款或授權洽詢：hello@oddknack.com',
+        contactNote: '條款或授權洽詢：support@oddknack.com',
       },
     },
   },

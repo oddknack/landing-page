@@ -1,21 +1,28 @@
 ---
 import { GAME_NAMES, getSubpageContent, LOCALE_LIST, localePath, type GameSlug, type Locale, type SiteContent, type SubPage } from '../i18n';
 import Icon from './Icon.astro';
+import { STUDIO_EMAIL } from '../lib/contact';
 
 interface Props {
   locale: Locale;
   content: SiteContent;
   pagePath?: SubPage;
   game?: GameSlug;
+  contactEmail?: string;
 }
 
-const { locale, content, pagePath = '', game } = Astro.props;
+const { locale, content, pagePath = '', game, contactEmail = STUDIO_EMAIL } = Astro.props;
 const { footer, runtime } = content;
 const { navLabels } = getSubpageContent(locale);
 const gamePath = game ?? 'cheeky-roll';
 const gameLabel = game ? GAME_NAMES[game] : navLabels.cheekyRoll;
 const privacyPath = game ? `${game}/privacy` as const : 'privacy';
 const termsPath = game ? `${game}/terms` as const : 'terms';
+const subscriptionGameIds: Record<GameSlug, string> = {
+  'cheeky-roll': '383a92a6-db81-44a6-9a6c-fd2cc1ab17eb',
+};
+const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL
+  ?? 'https://game-admn.oddknack.com/api/v1/public/game-subscriptions';
 ---
 
 <footer id="signal" class="footer-section">
@@ -30,12 +37,20 @@ const termsPath = game ? `${game}/terms` as const : 'terms';
             {footer.leadBefore}<strong>{footer.leadStrong}</strong>{footer.leadAfter}
           </p>
 
-          <form class="signal-form" id="signal-form" novalidate>
+          <form
+            class="signal-form"
+            id="signal-form"
+            method="post"
+            data-endpoint={subscriptionEndpoint}
+            data-game-id={subscriptionGameIds[gamePath]}
+            novalidate
+          >
             <label for="signal-email" class="sr-only">{footer.emailLabel}</label>
             <input
               id="signal-email"
               type="email"
               autocomplete="email"
+              maxlength="254"
               required
               placeholder={footer.emailPlaceholder}
               class="signal-input"
@@ -43,6 +58,7 @@ const termsPath = game ? `${game}/terms` as const : 'terms';
             <button type="submit" class="btn-tactile btn-tactile--yellow">
               <span>{footer.submitBtn}</span>
             </button>
+            <div class="signal-challenge" id="signal-challenge"></div>
           </form>
           <p class="signal-feedback" id="signal-feedback" role="status" aria-live="polite"></p>
         </div>
@@ -66,7 +82,7 @@ const termsPath = game ? `${game}/terms` as const : 'terms';
                 <Icon name="sparkles" />
                 <span>{footer.presskitBtn}</span>
               </button>
-              <a href="mailto:hello@oddknack.com" class="mail-pill">hello@oddknack.com</a>
+              <a href={`mailto:${contactEmail}`} class="mail-pill">{contactEmail}</a>
             </div>
           </div>
         </div>
@@ -79,6 +95,7 @@ const termsPath = game ? `${game}/terms` as const : 'terms';
             <a
               href={localePath(item.slug, pagePath)}
               hreflang={item.hreflang}
+              data-language-choice={item.slug}
               class={`footer-lang-pill ${item.slug === locale ? 'is-current' : ''}`}
               aria-current={item.slug === locale ? 'page' : undefined}
             >
@@ -171,6 +188,7 @@ const termsPath = game ? `${game}/terms` as const : 'terms';
   import { wireDialog } from '../lib/dialog';
   import { fmt, getClientRuntime } from '../lib/i18n-client';
   import { sfx } from '../lib/sfx';
+  import { renderSubscriptionChallenge } from '../lib/subscription-challenge';
 
   const rt = getClientRuntime();
 
@@ -191,26 +209,103 @@ const termsPath = game ? `${game}/terms` as const : 'terms';
   const form = document.getElementById('signal-form') as HTMLFormElement | null;
   const emailInput = document.getElementById('signal-email') as HTMLInputElement | null;
   const feedback = document.getElementById('signal-feedback');
+  const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const challengeContainer = document.getElementById('signal-challenge');
+  let challenge: Promise<() => void> | undefined;
+  let turnstileToken = '';
 
-  form?.addEventListener('submit', (e) => {
+  function showSubscriptionFeedback(message: string, state: 'ok' | 'error') {
+    if (feedback) {
+      feedback.textContent = message;
+      feedback.dataset.state = state;
+    }
+  }
+
+  function startChallenge() {
+    const endpoint = form?.dataset.endpoint;
+    if (challenge || !challengeContainer || !endpoint) return;
+    challenge = renderSubscriptionChallenge(
+      challengeContainer,
+      endpoint,
+      (token) => {
+        turnstileToken = token;
+        if (feedback?.textContent === rt.emailVerify) feedback.textContent = '';
+      },
+      () => { turnstileToken = ''; },
+      () => {
+        turnstileToken = '';
+        showSubscriptionFeedback(rt.emailVerify, 'error');
+      },
+    );
+    void challenge.catch(() => {
+      challenge = undefined;
+      showSubscriptionFeedback(rt.emailFailed, 'error');
+    });
+  }
+
+  emailInput?.addEventListener('focus', startChallenge);
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!emailInput || !emailInput.checkValidity()) {
-      emailInput?.focus();
-      if (feedback) {
-        feedback.textContent = rt.emailInvalid;
-        feedback.dataset.state = 'error';
-      }
+    if (!emailInput || !submitButton || submitButton.disabled) return;
+    if (!emailInput.checkValidity()) {
+      emailInput.focus();
+      showSubscriptionFeedback(rt.emailInvalid, 'error');
       sfx.playChomp();
       return;
     }
 
-    sfx.playStamp();
-    sfx.recordInteraction();
-    if (feedback) {
-      feedback.textContent = fmt(rt.emailStamped, { email: emailInput.value });
-      feedback.dataset.state = 'ok';
+    const email = emailInput.value.trim();
+    const { endpoint, gameId } = form.dataset;
+    if (!endpoint || !gameId) {
+      showSubscriptionFeedback(rt.emailFailed, 'error');
+      return;
     }
-    emailInput.value = '';
+    if (!turnstileToken) {
+      showSubscriptionFeedback(rt.emailVerify, 'error');
+      startChallenge();
+      return;
+    }
+
+    submitButton.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    if (feedback) feedback.textContent = '';
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'omit',
+        body: JSON.stringify({ email, game_id: gameId, turnstile_token: turnstileToken }),
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (response.status === 429) {
+        showSubscriptionFeedback(rt.emailRateLimited, 'error');
+        return;
+      }
+      if (response.status === 400) {
+        showSubscriptionFeedback(rt.emailInvalid, 'error');
+        return;
+      }
+      if (response.status === 403) {
+        showSubscriptionFeedback(rt.emailVerify, 'error');
+        return;
+      }
+      if (!response.ok || (await response.json()).data?.subscribed !== true) {
+        throw new Error('Subscription was not saved');
+      }
+      sfx.playStamp();
+      sfx.recordInteraction();
+      showSubscriptionFeedback(fmt(rt.emailStamped, { email }), 'ok');
+      if (emailInput.value.trim() === email) emailInput.value = '';
+    } catch {
+      showSubscriptionFeedback(rt.emailFailed, 'error');
+    } finally {
+      form.removeAttribute('aria-busy');
+      submitButton.disabled = false;
+      turnstileToken = '';
+      const reset = await challenge;
+      reset?.();
+    }
   });
 
   const pkDialog = document.getElementById('presskit-dialog') as HTMLDialogElement | null;
@@ -240,6 +335,9 @@ const termsPath = game ? `${game}/terms` as const : 'terms';
 </script>
 
 <style>
+  .signal-challenge {
+    flex-basis: 100%;
+  }
   .footer-section {
     padding-top: 1.5rem;
     padding-bottom: 3.5rem;
