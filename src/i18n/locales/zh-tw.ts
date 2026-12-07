@@ -130,7 +130,7 @@ export const zhTw: SiteContent = {
       { label: '正式發售', state: 'next' },
     ],
     openBriefBtn: '查看 Cheeky Roll 檔案',
-    followBtn: '訂閱開發與試玩動態 →',
+    followBtn: '訂閱開發與試玩動態',
     brief: {
       kicker: 'GAME #01 // DEBUT BRIEF',
       title: 'Cheeky Roll — 專案速覽',
@@ -147,7 +147,7 @@ export const zhTw: SiteContent = {
         '鮮明個性：延續 Oddknack 調皮、俐落、高辨識度的視覺與音效節奏。',
         '誠實打磨：作為工作室從頭開始的第一款作品，寧願把體量做精，也不做灌水內容。',
       ],
-      cta: '留下信箱，Demo 上線通知我 →',
+      cta: '留下信箱，Demo 上線通知我',
     },
   },
   manifesto: {
@@ -230,7 +230,7 @@ export const zhTw: SiteContent = {
     leadAfter: ' 或重大里程碑時響鈴。',
     emailLabel: '你的電子信箱',
     emailPlaceholder: 'player@example.com',
-    submitBtn: '投遞暗號 →',
+    submitBtn: '投遞暗號',
     channelsHead: 'STUDIO CHANNELS // 聯絡頻道',
     channels: [
       { label: 'itch.io 工作室主頁', href: '#signal', badge: 'SOON' },

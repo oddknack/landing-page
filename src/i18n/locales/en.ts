@@ -130,7 +130,7 @@ export const en: SiteContent = {
       { label: 'Launch', state: 'next' },
     ],
     openBriefBtn: 'Open Cheeky Roll Brief',
-    followBtn: 'Follow Progress & Demo →',
+    followBtn: 'Follow Progress & Demo',
     brief: {
       kicker: 'GAME #01 // DEBUT BRIEF',
       title: 'Cheeky Roll — Project Snapshot',
@@ -147,7 +147,7 @@ export const en: SiteContent = {
         'Unmistakable charm: bold, expressive art and snappy audio matching Oddknack’s cheeky DNA.',
         'Honest scope: as our first game built from scratch, we choose sharp polish over padded filler.',
       ],
-      cta: 'Notify me when the Demo drops →',
+      cta: 'Notify me when the Demo drops',
     },
   },
   manifesto: {
@@ -230,7 +230,7 @@ export const en: SiteContent = {
     leadAfter: ', or hits a big studio milestone.',
     emailLabel: 'Your email address',
     emailPlaceholder: 'player@example.com',
-    submitBtn: 'Send Signal →',
+    submitBtn: 'Send Signal',
     channelsHead: 'STUDIO CHANNELS',
     channels: [
       { label: 'itch.io Studio Page', href: '#signal', badge: 'SOON' },

@@ -23,6 +23,21 @@ const gallery = [
   { file: 'gameplay-en.webp', alt: game.galleryAlt.gameplay },
   { file: 'journey-map-en.webp', alt: game.galleryAlt.journeyMap },
 ];
+
+const carouselCopy: Record<
+  Locale,
+  { prev: string; next: string; choose: string; slideOf: (n: number, total: number) => string }
+> = {
+  'zh-cn': { prev: '上一张', next: '下一张', choose: '选择实机画面', slideOf: (n, t) => `第 ${n} / ${t} 张` },
+  'zh-tw': { prev: '上一張', next: '下一張', choose: '選擇實機畫面', slideOf: (n, t) => `第 ${n} / ${t} 張` },
+  en: { prev: 'Previous slide', next: 'Next slide', choose: 'Choose a screenshot', slideOf: (n, t) => `${n} of ${t}` },
+  ja: { prev: '前へ', next: '次へ', choose: 'スクリーンショットを選択', slideOf: (n, t) => `${n} / ${t}` },
+  ko: { prev: '이전 화면', next: '다음 화면', choose: '스크린샷 선택', slideOf: (n, t) => `${n} / ${t}` },
+  fr: { prev: 'Diapositive précédente', next: 'Diapositive suivante', choose: 'Choisir une capture', slideOf: (n, t) => `${n} sur ${t}` },
+  es: { prev: 'Anterior', next: 'Siguiente', choose: 'Elegir captura', slideOf: (n, t) => `${n} de ${t}` },
+};
+const carouselUi = carouselCopy[locale];
+const totalSlides = gallery.length + 1;
 ---
 
 <BaseLayout
@@ -38,7 +53,10 @@ const gallery = [
     <div class="container">
       <!-- Top Breadcrumb -->
       <div class="crumb-row">
-        <a href={homeHref} class="crumb-back">{game.backToStudio}</a>
+        <a href={homeHref} class="crumb-back">
+          <Icon name="arrow-left" />
+          <span>{game.backToStudio}</span>
+        </a>
         <span class="crumb-status">{game.statusPill}</span>
       </div>
 
@@ -59,6 +77,7 @@ const gallery = [
             <div class="game-cta-row">
               <a href="#signal" class="btn-tactile btn-tactile--yellow">
                 <span>{game.ctaFollow}</span>
+                <Icon name="arrow-right" />
               </a>
               <a href="mailto:hello@oddknack.com" class="btn-tactile btn-tactile--paper">
                 <Icon name="mail" />
@@ -111,32 +130,71 @@ const gallery = [
           <h2 class="sub-h2">{game.galleryHeading}</h2>
           <p class="gallery-sub">{game.gallerySub}</p>
         </div>
-        <div class="gallery-grid">
-          <video
-            class="shot-card gameplay-video sticker-card"
-            aria-label={game.galleryVideoLabel}
-            controls
-            muted
-            playsinline
-            preload="none"
-            width="540"
-            height="1174"
-            poster={`${cheekyRollMediaBase}/gameplay-demo-en.webp`}
-          >
-            <source src={gameplayVideoUrl} type="video/mp4" />
-            <a href={gameplayVideoUrl}>{game.galleryVideoLabel}</a>
-          </video>
-          {gallery.map(({ file, alt }) => (
-            <img
-              class="shot-card sticker-card"
-              src={`${cheekyRollMediaBase}/${file}`}
-              alt={alt}
-              width="390"
-              height="844"
-              loading="lazy"
-              decoding="async"
-            />
-          ))}
+        <div class="gallery-carousel" role="region" aria-roledescription="carousel" aria-label={game.galleryHeading}>
+          <div class="gallery-grid" id="cr-gallery-track" tabindex="0" role="group" aria-label={game.galleryHeading}>
+            <div
+              class="gallery-slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={carouselUi.slideOf(1, totalSlides)}
+              data-slide-label={carouselUi.slideOf(1, totalSlides)}
+            >
+              <video
+                class="shot-card gameplay-video sticker-card"
+                aria-label={game.galleryVideoLabel}
+                controls
+                muted
+                playsinline
+                preload="none"
+                width="540"
+                height="1174"
+                poster={`${cheekyRollMediaBase}/gameplay-demo-en.webp`}
+              >
+                <source src={gameplayVideoUrl} type="video/mp4" />
+                <a href={gameplayVideoUrl}>{game.galleryVideoLabel}</a>
+              </video>
+            </div>
+            {gallery.map(({ file, alt }, idx) => (
+              <div
+                class="gallery-slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={carouselUi.slideOf(idx + 2, totalSlides)}
+                data-slide-label={carouselUi.slideOf(idx + 2, totalSlides)}
+              >
+                <img
+                  class="shot-card sticker-card"
+                  src={`${cheekyRollMediaBase}/${file}`}
+                  alt={alt}
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div class="gallery-mobile-bar">
+            <button type="button" class="gal-nav-btn" data-gal-dir="prev" aria-label={carouselUi.prev} disabled>
+              <Icon name="arrow-left" size="16px" />
+            </button>
+            <div class="gal-dots" role="group" aria-label={carouselUi.choose}>
+              {Array.from({ length: totalSlides }, (_, idx) => (
+                <button
+                  type="button"
+                  class="gal-dot"
+                  data-gal-dot={idx}
+                  aria-label={carouselUi.slideOf(idx + 1, totalSlides)}
+                  aria-current={idx === 0 ? 'true' : undefined}
+                />
+              ))}
+            </div>
+            <button type="button" class="gal-nav-btn" data-gal-dir="next" aria-label={carouselUi.next}>
+              <Icon name="arrow-right" size="16px" />
+            </button>
+          </div>
+          <p class="sr-only" id="cr-gallery-status" role="status" aria-live="polite"></p>
         </div>
       </section>
 
@@ -147,7 +205,9 @@ const gallery = [
           <ol class="rm-list">
             {debut.roadmapSteps.map((st, idx) => (
               <li class={`rm-item rm-item--${st.state}`}>
-                <span class="rm-circle">{st.state === 'done' ? '✓' : idx + 1}</span>
+                <span class="rm-circle">
+                  {st.state === 'done' ? <Icon name="check" size="15px" /> : idx + 1}
+                </span>
                 <span>{st.label}</span>
               </li>
             ))}
@@ -236,6 +296,97 @@ const gallery = [
     }, { threshold: [0, playThreshold] });
     visibility.observe(preview);
   }
+
+  // Accessible mobile scroll-snap gallery controls (Modern Web Guidance carousel pattern)
+  const track = document.getElementById('cr-gallery-track');
+  const slides = track ? Array.from(track.querySelectorAll<HTMLElement>('.gallery-slide')) : [];
+  const prevBtn = document.querySelector<HTMLButtonElement>('[data-gal-dir="prev"]');
+  const nextBtn = document.querySelector<HTMLButtonElement>('[data-gal-dir="next"]');
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gal-dot]'));
+  const statusEl = document.getElementById('cr-gallery-status');
+
+  if (track && slides.length > 0 && prevBtn && nextBtn) {
+    let activeIdx = 0;
+    let lastSettled = 0;
+    let rafId = 0;
+    let scrollTimer = 0;
+    const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const nearestIndex = () => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (maxScroll > 0 && track.scrollLeft >= maxScroll - 8) return slides.length - 1;
+      const trackLeft = track.getBoundingClientRect().left;
+      let best = 0;
+      let bestDist = Infinity;
+      slides.forEach((slide, i) => {
+        const d = Math.abs(slide.getBoundingClientRect().left - trackLeft);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      });
+      return best;
+    };
+
+    const syncDotsAndButtons = (idx: number) => {
+      activeIdx = idx;
+      dots.forEach((dot, i) => {
+        if (i === idx) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      const prevWasFocused = document.activeElement === prevBtn;
+      const nextWasFocused = document.activeElement === nextBtn;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+      if (prevWasFocused && prevBtn.disabled) nextBtn.focus();
+      if (nextWasFocused && nextBtn.disabled) prevBtn.focus();
+    };
+
+    const goToSlide = (idx: number) => {
+      const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+      const target = slides[clamped];
+      if (!target) return;
+      const left = Math.max(0, target.offsetLeft - slides[0].offsetLeft);
+      syncDotsAndButtons(clamped);
+      track.scrollTo({ left, behavior: prefersReduced() ? 'instant' : 'smooth' });
+      sfx.playClick(620);
+    };
+
+    const onSettled = () => {
+      const idx = nearestIndex();
+      syncDotsAndButtons(idx);
+      if (idx !== lastSettled) {
+        lastSettled = idx;
+        const label = slides[idx]?.dataset.slideLabel ?? '';
+        if (statusEl && label) statusEl.textContent = label;
+      }
+    };
+
+    prevBtn.addEventListener('click', () => goToSlide(activeIdx - 1));
+    nextBtn.addEventListener('click', () => goToSlide(activeIdx + 1));
+    dots.forEach((dot, idx) => dot.addEventListener('click', () => goToSlide(idx)));
+
+    const hasScrollEnd = 'onscrollend' in window;
+    track.addEventListener('scroll', () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          const idx = nearestIndex();
+          if (idx !== activeIdx) syncDotsAndButtons(idx);
+        });
+      }
+      if (!hasScrollEnd) {
+        globalThis.clearTimeout(scrollTimer);
+        scrollTimer = globalThis.setTimeout(onSettled, 130);
+      }
+    }, { passive: true });
+
+    if (hasScrollEnd) {
+      track.addEventListener('scrollend', onSettled);
+    }
+
+    syncDotsAndButtons(0);
+  }
 </script>
 
 <style>
@@ -254,6 +405,9 @@ const gallery = [
   }
 
   .crumb-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-family: var(--font-mono);
     font-size: 0.84rem;
     font-weight: 800;
@@ -471,6 +625,14 @@ const gallery = [
     gap: 1.25rem;
   }
 
+  .gallery-slide {
+    min-inline-size: 0;
+  }
+
+  .gallery-mobile-bar {
+    display: none;
+  }
+
   .shot-card {
     width: 100%;
     height: auto;
@@ -602,10 +764,206 @@ const gallery = [
     }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
+    .game-main {
+      padding-top: 0.9rem;
+    }
+
+    .crumb-row {
+      margin-bottom: 0.95rem;
+    }
+
+    .crumb-back {
+      min-block-size: 42px;
+      padding: 0.4rem 0.78rem;
+      font-size: 0.8rem;
+    }
+
+    .crumb-status {
+      font-size: 0.7rem;
+      padding: 0.34rem 0.7rem;
+    }
+
+    .game-hero-grid {
+      padding: 1.2rem 1.05rem;
+      gap: 1.25rem;
+    }
+
+    .game-h1 {
+      font-size: clamp(2rem, 9vw, 2.75rem);
+    }
+
+    .game-subtitle {
+      margin: 0.65rem 0 0.85rem;
+      font-size: 0.98rem;
+    }
+
+    .game-overview {
+      font-size: 0.91rem;
+      line-height: 1.66;
+    }
+
+    .game-cta-row {
+      margin-top: 1.2rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.65rem;
+    }
+
+    .game-cta-row .btn-tactile {
+      width: 100%;
+    }
+
+    .cr-poster {
+      border-radius: 16px;
+      box-shadow: 5px 5px 0 var(--cobalt);
+    }
+
+    .fact-cell {
+      padding: 0.75rem 0.85rem;
+    }
+
+    .sub-section {
+      margin-top: 2.2rem;
+    }
+
+    .sub-h2 {
+      font-size: clamp(1.42rem, 6vw, 1.75rem);
+      margin-bottom: 0.9rem;
+    }
+
+    .cr-pillars {
+      gap: 0.9rem;
+    }
+
+    .cr-pillar {
+      padding: 1.15rem 1.05rem;
+    }
+
+    .cr-num {
+      width: 36px;
+      height: 36px;
+      font-size: 0.9rem;
+    }
+
     .gallery-grid {
-      grid-template-columns: minmax(0, 390px);
+      display: flex;
+      gap: 0.9rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 0.45rem;
+      overscroll-behavior-x: contain;
+      padding: 0.25rem 0.45rem 0.7rem;
+      margin-inline: -0.45rem;
+      scrollbar-width: none;
+      touch-action: manipulation;
+    }
+
+    .gallery-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .gallery-grid {
+        scroll-behavior: smooth;
+      }
+    }
+
+    .gallery-slide {
+      flex: 0 0 78%;
+      max-inline-size: 276px;
+      scroll-snap-align: start;
+    }
+
+    .gallery-mobile-bar {
+      display: flex;
+      align-items: center;
       justify-content: center;
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .gal-nav-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0;
+      border-radius: 12px;
+      border: 2.5px solid var(--border-ink);
+      background: var(--bg-elevated);
+      color: var(--fg);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--hard-shadow);
+      touch-action: manipulation;
+      transition: transform 110ms ease, opacity 120ms ease, box-shadow 110ms ease;
+    }
+
+    .gal-nav-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--hard-shadow);
+    }
+
+    .gal-nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .gal-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .gal-dot {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .gal-dot::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 2px solid var(--border-ink);
+      background: var(--bg-elevated);
+      transition: width 160ms ease, background-color 140ms ease;
+    }
+
+    .gal-dot[aria-current="true"]::before {
+      width: 22px;
+      background: var(--cobalt);
+      border-color: var(--ink);
+    }
+
+    .cr-roadmap {
+      padding: 1rem 1.05rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .rm-list {
+      gap: 0.65rem 0.5rem;
+    }
+
+    .rm-item {
+      font-size: 0.84rem;
+    }
+
+    .faq-q {
+      font-size: 0.96rem;
+      line-height: 1.4;
+    }
+
+    .faq-a {
+      padding: 0.1rem 1rem 1rem 1.05rem;
     }
   }
 </style>

@@ -108,6 +108,64 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
           </span>
           <span class="theme-icon-light sr-only">{nav.switchToLight}</span>
         </button>
+
+        <!-- Tactile Mobile Navigation Popover (<= 1040px) -->
+        <button
+          type="button"
+          class="ctrl-btn ctrl-btn--icon ctrl-btn--menu"
+          popovertarget="mobile-nav-popover"
+          popovertargetaction="toggle"
+          aria-controls="mobile-nav-popover"
+          aria-label={nav.ariaLabel}
+          title={nav.ariaLabel}
+        >
+          <Icon name="menu" size="18px" />
+        </button>
+
+        <div id="mobile-nav-popover" popover="auto" class="mobile-nav-popover" aria-label={nav.ariaLabel}>
+          <ul class="mobile-nav-list">
+            <li>
+              <a href={sectionHref('#about')} class="mobile-nav-link" data-mobile-nav-link style="--tab-acc:#4A65E8; --tab-fg:#F8F7F4;">
+                <span class="mobile-nav-badge">01</span>
+                <span class="mobile-nav-text">{nav.about}</span>
+                <Icon name="arrow-right" size="15px" class="mobile-nav-arrow" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={cheekyHref}
+                class={`mobile-nav-link mobile-nav-link--featured ${pagePath === 'cheeky-roll' ? 'is-active' : ''}`}
+                data-mobile-nav-link
+                aria-current={pagePath === 'cheeky-roll' ? 'page' : undefined}
+              >
+                <img class="game-nav-portrait" src="/brand/cheeky-roll-nav.webp" alt="" width="28" height="28" />
+                <span class="mobile-nav-text">{nav.game}</span>
+                <Icon name="arrow-right" size="15px" class="mobile-nav-arrow" />
+              </a>
+            </li>
+            <li>
+              <a href={sectionHref('#knack')} class="mobile-nav-link" data-mobile-nav-link style="--tab-acc:#D6F34B; --tab-fg:#161820;">
+                <span class="mobile-nav-badge">03</span>
+                <span class="mobile-nav-text">{nav.knack}</span>
+                <Icon name="arrow-right" size="15px" class="mobile-nav-arrow" />
+              </a>
+            </li>
+            <li>
+              <a href={sectionHref('#notes')} class="mobile-nav-link" data-mobile-nav-link style="--tab-acc:#FF6B4A; --tab-fg:#161820;">
+                <span class="mobile-nav-badge">04</span>
+                <span class="mobile-nav-text">{nav.notes}</span>
+                <Icon name="arrow-right" size="15px" class="mobile-nav-arrow" />
+              </a>
+            </li>
+            <li>
+              <a href={sectionHref('#signal')} class="mobile-nav-link" data-mobile-nav-link style="--tab-acc:#161820; --tab-fg:#F8F7F4;">
+                <span class="mobile-nav-badge">05</span>
+                <span class="mobile-nav-text">{nav.contact}</span>
+                <Icon name="arrow-right" size="15px" class="mobile-nav-arrow" />
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </nav>
   </div>
@@ -133,7 +191,8 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
         scrollQueued = false;
         const scroll = Math.max(0, window.scrollY);
         const distance = scroll - previousScroll;
-        if (scroll <= header.offsetHeight || header.querySelector(':focus-visible')) {
+        const hasOpenPopover = Boolean(header.querySelector(':popover-open'));
+        if (scroll <= header.offsetHeight || hasOpenPopover || header.querySelector(':focus-visible')) {
           showHeader();
           previousScroll = scroll;
         } else if (Math.abs(distance) >= 8) {
@@ -165,14 +224,25 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
       }
     });
   });
+
+  // Close mobile nav popover cleanly when tapping an in-page jump link
+  const mobileNavPopover = document.getElementById('mobile-nav-popover') as (HTMLElement & { hidePopover?: () => void }) | null;
+  document.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener('click', () => {
+      sfx.playClick(620);
+      try {
+        mobileNavPopover?.hidePopover?.();
+      } catch {}
+    });
+  });
 </script>
 
 <style>
   .top-rail-wrap {
     position: sticky;
-    top: 0.75rem;
+    top: max(0.55rem, env(safe-area-inset-top, 0px));
     z-index: 50;
-    padding-top: 0.75rem;
+    padding-top: 0.6rem;
     pointer-events: none;
     opacity: 1;
     translate: 0 0;
@@ -185,17 +255,17 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
         opacity 210ms ease;
     }
 
-    .top-rail-wrap[data-scroll-hidden]:not(:has(:focus-visible)) {
+    .top-rail-wrap[data-scroll-hidden]:not(:has(:focus-visible)):not(:has(:popover-open)) {
       transition-duration: 150ms, 125ms;
     }
   }
 
-  .top-rail-wrap[data-scroll-hidden]:not(:has(:focus-visible)) {
+  .top-rail-wrap[data-scroll-hidden]:not(:has(:focus-visible)):not(:has(:popover-open)) {
     opacity: 0;
     translate: 0 calc(-100% - 1.5rem);
   }
 
-  .top-rail-wrap[data-scroll-hidden]:not(:has(:focus-visible)) .top-rail {
+  .top-rail-wrap[data-scroll-hidden]:not(:has(:focus-visible)):not(:has(:popover-open)) .top-rail {
     pointer-events: none;
   }
 
@@ -415,6 +485,85 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
     padding: 0;
   }
 
+  .ctrl-btn--menu {
+    display: none;
+    background: var(--bg-elevated);
+  }
+
+  /* Mobile Navigation Popover List */
+  .mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.68rem;
+    min-block-size: 46px;
+    padding: 0.48rem 0.72rem;
+    border-radius: 12px;
+    border: 2.5px solid var(--border-ink);
+    background: var(--bg);
+    color: var(--fg);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 800;
+    box-shadow: 2.5px 2.5px 0 var(--hard-shadow);
+    transition: transform 110ms ease, background-color 120ms ease, box-shadow 110ms ease;
+  }
+
+  .mobile-nav-link:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0.5px 0.5px 0 var(--hard-shadow);
+  }
+
+  .mobile-nav-link--featured {
+    background: var(--yellow);
+    color: var(--ink);
+    border-color: var(--ink);
+    box-shadow: 2.5px 2.5px 0 var(--ink);
+  }
+
+  .mobile-nav-link--featured.is-active {
+    outline: 2.5px solid var(--cobalt);
+    outline-offset: -5px;
+  }
+
+  .mobile-nav-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 26px;
+    padding-inline: 0.3rem;
+    border-radius: 8px;
+    border: 2px solid var(--ink);
+    background: var(--tab-acc);
+    color: var(--tab-fg);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 1.5px 1.5px 0 var(--ink);
+    transform: rotate(-3deg);
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-text {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .mobile-nav-arrow {
+    opacity: 0.55;
+    flex-shrink: 0;
+  }
+
   /* Language Popover List */
   .lang-list {
     list-style: none;
@@ -430,6 +579,7 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    min-block-size: 40px;
     padding: 0.48rem 0.7rem;
     border-radius: 10px;
     border: 2px solid transparent;
@@ -461,15 +611,22 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
     .nav-tabs .tab-pill:not(.tab-pill--featured) {
       display: none;
     }
+
+    .ctrl-btn--menu {
+      display: inline-flex;
+    }
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 640px) {
     .top-rail {
-      gap: 0.35rem;
-      padding-inline: 0.4rem;
+      gap: 0.4rem;
+      padding: 0.38rem 0.45rem;
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 var(--hard-shadow);
     }
 
     .brand-chip {
+      min-block-size: 40px;
       padding-inline: 0.1rem;
     }
 
@@ -477,23 +634,51 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
       display: none;
     }
 
+    .nav-tabs {
+      padding: 0;
+    }
+
     .tab-pill--featured,
     .tab-pill--featured:hover,
     .tab-pill--featured.is-active {
+      height: 40px;
       gap: 0.35rem;
-      padding-inline: 0.3rem 0.5rem;
-      font-size: 0.94rem;
+      padding-inline: 0.32rem 0.56rem;
+      font-size: 0.92rem;
+    }
+
+    .game-nav-portrait {
+      width: 26px;
+      height: 26px;
+    }
+
+    .rail-controls {
+      gap: 0.34rem;
+    }
+
+    .ctrl-btn {
+      height: 40px;
+      padding: 0 0.56rem;
+    }
+
+    .ctrl-btn--icon {
+      width: 40px;
+      padding: 0;
+    }
+
+    .lang-option {
+      min-block-size: 44px;
     }
   }
 
-  @media (max-width: 375px) {
+  @media (max-width: 410px) {
     .ctrl-btn--lang {
-      width: 36px;
+      width: 40px;
       padding: 0;
     }
 
     .ctrl-btn--lang span,
-    .ctrl-btn--lang .lang-caret {
+    .ctrl-btn--lang :global(.lang-caret) {
       display: none;
     }
   }

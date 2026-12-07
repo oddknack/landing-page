@@ -130,7 +130,7 @@ export const ja: SiteContent = {
       { label: '正式リリース', state: 'next' },
     ],
     openBriefBtn: 'Cheeky Roll の概要を見る',
-    followBtn: '進捗・体験版のお知らせを受け取る →',
+    followBtn: '進捗・体験版のお知らせを受け取る',
     brief: {
       kicker: 'GAME #01 // DEBUT BRIEF',
       title: 'Cheeky Roll — プロジェクト概要',
@@ -147,7 +147,7 @@ export const ja: SiteContent = {
         'ひと目で覚える個性：Oddknack らしい太い主線とテンポのいい音・演出。',
         '正直なスケール感：最初の1本だからこそ、水増しせず密度と手触りを最優先。',
       ],
-      cta: '体験版公開の通知を受け取る →',
+      cta: '体験版公開の通知を受け取る',
     },
   },
   manifesto: {
@@ -230,7 +230,7 @@ export const ja: SiteContent = {
     leadAfter: ' など大きな節目にだけお知らせします。',
     emailLabel: 'メールアドレス',
     emailPlaceholder: 'player@example.com',
-    submitBtn: '合図を送る →',
+    submitBtn: '合図を送る',
     channelsHead: 'STUDIO CHANNELS',
     channels: [
       { label: 'itch.io スタジオページ', href: '#signal', badge: 'SOON' },

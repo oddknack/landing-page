@@ -130,7 +130,7 @@ export const es: SiteContent = {
       { label: 'Lanzamiento', state: 'next' },
     ],
     openBriefBtn: 'Ficha de Cheeky Roll',
-    followBtn: 'Seguir progreso y Demo →',
+    followBtn: 'Seguir progreso y Demo',
     brief: {
       kicker: 'JUEGO #01 // FICHA DEBUT',
       title: 'Cheeky Roll — Resumen del proyecto',
@@ -147,7 +147,7 @@ export const es: SiteContent = {
         'Personalidad clara: trazos gruesos, color directo y audio con chispa fieles a Oddknack.',
         'Alcance honesto: al ser nuestro primer juego desde cero, preferimos pulido real a relleno.',
       ],
-      cta: 'Avísame cuando salga la Demo →',
+      cta: 'Avísame cuando salga la Demo',
     },
   },
   manifesto: {
@@ -230,7 +230,7 @@ export const es: SiteContent = {
     leadAfter: ' o marque un hito importante.',
     emailLabel: 'Tu correo electrónico',
     emailPlaceholder: 'jugador@ejemplo.com',
-    submitBtn: 'Enviar señal →',
+    submitBtn: 'Enviar señal',
     channelsHead: 'CANALES DEL ESTUDIO',
     channels: [
       { label: 'Estudio en itch.io', href: '#signal', badge: 'SOON' },

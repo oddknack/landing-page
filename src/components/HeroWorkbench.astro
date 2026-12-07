@@ -148,7 +148,9 @@ const { hero } = Astro.props.content;
       <div class="workbench-foot">
         {hero.specs.map((sp) => (
           <div>
-            <strong>{sp.key}</strong> · {sp.text}
+            <strong>{sp.key}</strong>
+            <span class="spec-sep" aria-hidden="true">·</span>
+            <span class="spec-text">{sp.text}</span>
           </div>
         ))}
       </div>
@@ -567,7 +569,8 @@ const { hero } = Astro.props.content;
   }
 
   @media (max-width: 1020px) {
-    .desk-sticker {
+    .desk-sticker,
+    #hero-reset-stickers {
       display: none;
     }
 
@@ -585,9 +588,103 @@ const { hero } = Astro.props.content;
     }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
+    .hero-section {
+      padding-top: 0.85rem;
+      padding-bottom: 1.35rem;
+    }
+
+    .workbench {
+      border-radius: 22px;
+      box-shadow: 5px 5px 0 var(--hard-shadow);
+    }
+
+    .workbench-bar {
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+      padding: 0.56rem 0.9rem;
+      font-size: 0.67rem;
+      letter-spacing: 0.04em;
+    }
+
+    .bar-left,
+    .bar-right {
+      gap: 0.45rem;
+    }
+
+    .bar-right {
+      margin-left: auto;
+    }
+
+    .workbench-canvas {
+      padding: 1.65rem 1rem 1.7rem;
+      background-size: 28px 28px;
+    }
+
+    .logo-stage {
+      margin-bottom: 1.05rem;
+    }
+
+    .living-logo-trigger {
+      padding: 0.15rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.5rem, 6.4vw, 2rem);
+      line-height: 1.28;
+    }
+
+    .highlight-odd {
+      padding: 0.02em 0.24em;
+      border-width: 2.5px;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .hero-sub {
+      margin-top: 0.8rem;
+      font-size: 0.92rem;
+      line-height: 1.64;
+    }
+
     .br-desktop {
       display: none;
+    }
+
+    .hero-actions {
+      margin-top: 1.25rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.65rem;
+    }
+
+    .hero-actions .btn-tactile {
+      width: 100%;
+    }
+
+    .workbench-foot {
+      font-size: 0.73rem;
+    }
+
+    .workbench-foot > div {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 0.2rem;
+      padding: 0.72rem 0.82rem;
+      text-align: left;
+    }
+
+    .spec-sep {
+      display: none;
+    }
+
+    .spec-text {
+      color: var(--fg-muted);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.35;
     }
   }
 </style>

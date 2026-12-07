@@ -7,12 +7,12 @@ export const zhCnPages: SubpagePack = {
     privacy: '隐私政策',
     terms: '用户协议',
     legalHeading: '协议与条款',
-    viewGamePage: '进入 Cheeky Roll 详情页 →',
+    viewGamePage: '进入 Cheeky Roll 详情页',
   },
   cheekyRoll: {
     metaTitle: 'Cheeky Roll — Oddknack 首款独立游戏',
     metaDescription: '《鼓腮滚滚》是一款竖屏路线解谜游戏。选好取货顺序，捡两颗零食变成球，把零食送到图案相同的小屋，试试一杆连送两家。',
-    backToStudio: '← 返回 Oddknack 首页',
+    backToStudio: '返回 Oddknack 首页',
     eyebrow: 'ODDKNACK // DEBUT GAME #01',
     statusPill: '● 研发中 · IN DEVELOPMENT',
     subtitle: '两单零食，你能一杆送完吗？',
@@ -20,7 +20,7 @@ export const zhCnPages: SubpagePack = {
       '你是一只仓鼠快递员。点按逐格走，捡到第二颗零食就鼓成球。朝目标方向一划，滚过再多格也只算一步。',
       '第二颗零食的位置就是起滚点。挑一个能沿途经过两间小屋的起点，试试一杆连送。后面的关卡还能用蜂蜜垫急停、弹跳菇转向，或者直接撞碎木箱。',
     ],
-    ctaFollow: '订阅 Demo 与开发动态 →',
+    ctaFollow: '订阅 Demo 与开发动态',
     ctaPress: '媒体 / 合作联系',
     facts: [
       { k: '开发工作室', v: 'Oddknack（独立自研）' },
