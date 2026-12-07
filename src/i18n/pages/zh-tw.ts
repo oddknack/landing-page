@@ -50,7 +50,7 @@ export const zhTwPages: SubpagePack = {
       },
     ],
     galleryHeading: '研發畫面與美術預覽',
-    gallerySub: '看第 1 關怎麼一滾連送兩家，第 2 關怎麼變回瘦身後轉彎送貨。影片預設靜音，可以開啟聲音聽遊戲音樂和音效。',
+    gallerySub: '看第 1 關怎麼一滾連送兩家，第 2 關怎麼變回小倉鼠再轉彎送貨。影片預設靜音，可以開啟聲音聽遊戲音樂和音效。',
     galleryVideoLabel: '播放第 1–2 關實機錄影',
     galleryAlt: {
       home: '《鼓腮滾滾》遊戲首頁，戴皇冠的倉鼠站在草地上',

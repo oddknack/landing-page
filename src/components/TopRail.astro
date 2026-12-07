@@ -123,7 +123,6 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
 
   if (header) {
     let previousScroll = Math.max(0, window.scrollY);
-    let idleTimer = 0;
     let scrollQueued = false;
     const showHeader = () => header.removeAttribute('data-scroll-hidden');
 
@@ -134,15 +133,14 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
         scrollQueued = false;
         const scroll = Math.max(0, window.scrollY);
         const distance = scroll - previousScroll;
-        previousScroll = scroll;
-
-        if (scroll <= header.offsetHeight || distance < 0 || header.querySelector(':focus-visible')) {
+        if (scroll <= header.offsetHeight || header.querySelector(':focus-visible')) {
           showHeader();
-        } else if (distance > 0) {
-          header.setAttribute('data-scroll-hidden', '');
+          previousScroll = scroll;
+        } else if (Math.abs(distance) >= 8) {
+          if (distance < 0) showHeader();
+          else header.setAttribute('data-scroll-hidden', '');
+          previousScroll = scroll;
         }
-        window.clearTimeout(idleTimer);
-        idleTimer = window.setTimeout(showHeader, 180);
       });
     }, { passive: true });
   }

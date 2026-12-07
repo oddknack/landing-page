@@ -50,7 +50,7 @@ export const frPages: SubpagePack = {
       },
     ],
     galleryHeading: 'Captures du jeu et illustrations',
-    gallerySub: 'Au niveau 1, le hamster livre deux maisons en une seule roulade. Au niveau 2, il reprend sa taille normale pour tourner à un coin. La vidéo démarre sans son. Active-le pour entendre la musique et les bruitages du jeu.',
+    gallerySub: 'Au niveau 1, le hamster fait deux livraisons en une seule roulade. Au niveau 2, il reprend sa taille normale pour tourner à un coin. La vidéo démarre sans son. Active-le pour entendre la musique et les bruitages du jeu.',
     galleryVideoLabel: 'Lire la vidéo des niveaux 1 et 2',
     galleryAlt: {
       home: 'Écran titre de Cheeky Roll avec le hamster couronné sur l’herbe',
