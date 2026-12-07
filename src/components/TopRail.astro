@@ -16,7 +16,7 @@ const cheekyHref = localePath(locale, 'cheeky-roll');
 const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${hash}`);
 ---
 
-<header class="top-rail-wrap">
+<header class="top-rail-wrap" id="site-header">
   <div class="container">
     <nav class="top-rail" aria-label={nav.ariaLabel}>
       <a href={pagePath === '' ? '#top' : homeHref} class="brand-chip" id="rail-brand-chip" aria-label={nav.homeAria}>
@@ -49,9 +49,9 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
           href={cheekyHref}
           class={`tab-pill tab-pill--featured ${pagePath === 'cheeky-roll' ? 'is-active' : ''}`}
           aria-current={pagePath === 'cheeky-roll' ? 'page' : undefined}
-          style="--tab-acc:#FFD84D; --tab-fg:#161820;"
         >
-          <span class="tab-badge">02</span><span>{nav.game}</span>
+          <img class="game-nav-portrait" src="/brand/cheeky-roll-nav.webp" alt="" width="28" height="28" />
+          <span>{nav.game}</span>
         </a>
         <a href={sectionHref('#knack')} class="tab-pill" style="--tab-acc:#D6F34B; --tab-fg:#161820;">
           <span class="tab-badge">03</span><span>{nav.knack}</span>
@@ -84,6 +84,7 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
                 <a
                   href={localePath(item.slug, pagePath)}
                   hreflang={item.hreflang}
+                  data-language-choice={item.slug}
                   data-lang-link
                   class={`lang-option ${item.slug === locale ? 'is-current' : ''}`}
                   aria-current={item.slug === locale ? 'page' : undefined}
@@ -117,6 +118,33 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
 
   const lampBtn = document.getElementById('lamp-toggle');
   const brandChip = document.getElementById('rail-brand-chip');
+  const header = document.getElementById('site-header');
+
+  if (header) {
+    let previousScroll = Math.max(0, window.scrollY);
+    let idleTimer = 0;
+    let scrollQueued = false;
+    const showHeader = () => header.removeAttribute('data-scroll-hidden');
+
+    window.addEventListener('scroll', () => {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(() => {
+        scrollQueued = false;
+        const scroll = Math.max(0, window.scrollY);
+        const distance = scroll - previousScroll;
+        previousScroll = scroll;
+
+        if (scroll <= header.offsetHeight || distance < 0 || header.querySelector(':focus-visible')) {
+          showHeader();
+        } else if (distance > 0) {
+          header.setAttribute('data-scroll-hidden', '');
+        }
+        window.clearTimeout(idleTimer);
+        idleTimer = window.setTimeout(showHeader, 180);
+      });
+    }, { passive: true });
+  }
 
   lampBtn?.addEventListener('click', () => {
     toggleColorScheme();
@@ -146,6 +174,20 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
     top: 0.75rem;
     z-index: 50;
     padding-top: 0.75rem;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .top-rail-wrap {
+      transition: translate 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+  }
+
+  .top-rail-wrap[data-scroll-hidden]:not(:has(:focus-visible)) {
+    translate: 0 calc(-100% - 1.5rem);
+  }
+
+  .top-rail-wrap[data-scroll-hidden]:not(:has(:focus-visible)) .top-rail {
     pointer-events: none;
   }
 
@@ -261,12 +303,6 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
     transform: rotate(4deg);
   }
 
-  .tab-pill--featured .tab-badge {
-    background: var(--yellow);
-    color: var(--ink);
-    border-color: var(--ink);
-  }
-
   .tab-pill:hover,
   .tab-pill.is-active {
     background: var(--bg-muted);
@@ -287,6 +323,33 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
   .tab-pill:active {
     transform: translate(1.5px, 1.5px);
     box-shadow: 0.5px 0.5px 0 var(--hard-shadow);
+  }
+
+  .tab-pill--featured,
+  .tab-pill--featured:hover,
+  .tab-pill--featured.is-active {
+    height: 40px;
+    background: var(--yellow);
+    color: var(--ink);
+    border-color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: -0.035em;
+  }
+
+  .tab-pill--featured:hover {
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .game-nav-portrait {
+    display: block;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    object-fit: cover;
   }
 
   .rail-controls {
@@ -387,8 +450,31 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
   }
 
   @media (max-width: 1040px) {
-    .nav-tabs {
+    .nav-tabs .tab-pill:not(.tab-pill--featured) {
       display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .top-rail {
+      gap: 0.35rem;
+      padding-inline: 0.4rem;
+    }
+
+    .brand-chip {
+      padding-inline: 0.1rem;
+    }
+
+    .brand-label {
+      display: none;
+    }
+
+    .tab-pill--featured,
+    .tab-pill--featured:hover,
+    .tab-pill--featured.is-active {
+      gap: 0.35rem;
+      padding-inline: 0.3rem 0.5rem;
+      font-size: 0.94rem;
     }
   }
 </style>

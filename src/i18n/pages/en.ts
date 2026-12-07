@@ -93,8 +93,8 @@ export const enPages: SubpagePack = {
           heading: 'Information we handle',
           paragraphs: [],
           bullets: [
-            'The site saves theme and sound preferences in your browser. Hosting services may process IP addresses, browser details and request logs to serve and secure the site and investigate faults. The site loads typefaces from Google Fonts, which receives font requests.',
-            'If you email us, we receive your email address and the contents of your message. The current footer form displays feedback on the page without sending your address to us.',
+            'The site saves language, theme and sound preferences in your browser. Hosting services may process IP addresses, browser details and request logs to serve and secure the site and investigate faults. The site loads typefaces from Google Fonts, which receives font requests.',
+            'If you email us, we receive your address and the contents of your message. If you subscribe through the footer form, we store your email address, the game you subscribed to and the signup time so we can send updates and release announcements for that game. To unsubscribe, email hello@oddknack.com.',
           ],
         },
         {

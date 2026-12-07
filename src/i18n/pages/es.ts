@@ -93,8 +93,8 @@ export const esPages: SubpagePack = {
           heading: 'Información que tratamos',
           paragraphs: [],
           bullets: [
-            'El sitio guarda tus preferencias de tema y sonido en el navegador. Los servicios de alojamiento pueden tratar direcciones IP, datos del navegador y registros de solicitudes para servir y proteger el sitio e investigar fallos. El sitio usa Google Fonts, que recibe las solicitudes de fuentes.',
-            'Si nos escribes por correo electrónico, recibimos tu dirección y el contenido de tu mensaje. El formulario actual del pie de página muestra una respuesta en la página sin enviarnos tu dirección.',
+            'El sitio guarda tus preferencias de idioma, tema y sonido en el navegador. Los servicios de alojamiento pueden tratar direcciones IP, datos del navegador y registros de solicitudes para servir y proteger el sitio e investigar fallos. El sitio usa Google Fonts, que recibe las solicitudes de fuentes.',
+            'Si nos escribes por correo electrónico, recibimos tu dirección y el contenido de tu mensaje. Si te suscribes mediante el formulario del pie de página, guardamos tu dirección, el juego elegido y la fecha de registro para enviarte novedades y avisos de lanzamiento de ese juego. Para cancelar la suscripción, escribe a hello@oddknack.com.',
           ],
         },
         {

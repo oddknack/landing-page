@@ -443,6 +443,28 @@ const gallery = [
     object-fit: contain;
   }
 
+  @media (any-hover: hover) and (any-pointer: fine) {
+    .shot-card:hover {
+      position: relative;
+      z-index: 1;
+      outline: 3px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+  }
+
+  @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .shot-card {
+      transition:
+        translate 160ms cubic-bezier(0.23, 1, 0.32, 1),
+        scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .shot-card:hover {
+      translate: 0 -10px;
+      scale: 1.025;
+    }
+  }
+
   .cr-roadmap {
     padding: 1.3rem 1.5rem;
     margin-bottom: 2.5rem;

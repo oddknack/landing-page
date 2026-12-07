@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { getLocaleMeta, LOCALE_LIST, localePath, type Locale, type SiteContent, type SubPage } from '../i18n';
+import { DEFAULT_LOCALE, getLocaleMeta, LOCALE_LIST, localePath, type Locale, type SiteContent, type SubPage } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -16,6 +16,8 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://oddknac
 const currentPath = localePath(locale, pagePath);
 const finalTitle = pageTitle ?? content.meta.title;
 const finalDescription = pageDescription ?? content.meta.description;
+const languagePaths = Object.fromEntries(LOCALE_LIST.map(({ slug }) => [slug, localePath(slug, pagePath)]));
+const detectLanguage = locale === DEFAULT_LOCALE;
 const clientPayload = JSON.stringify({
   locale,
   runtime: content.runtime,
@@ -28,6 +30,46 @@ const clientPayload = JSON.stringify({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <script define:vars={{ languagePaths, detectLanguage, defaultLocale: DEFAULT_LOCALE }}>
+      const languageCookie = 'oddknack-language=';
+      const { hostname, protocol, search, hash } = window.location;
+      const sharedDomain = ['oddknack.com', 'www.oddknack.com'].includes(hostname)
+        ? '; Domain=oddknack.com'
+        : '';
+      const secure = protocol === 'https:' ? '; Secure' : '';
+
+      document.addEventListener('click', (event) => {
+        const link = event.target instanceof Element
+          ? event.target.closest('a[data-language-choice]')
+          : null;
+        const choice = link?.dataset.languageChoice;
+        if (choice && Object.hasOwn(languagePaths, choice)) {
+          document.cookie = `${languageCookie}${choice}; Path=/; Max-Age=31536000; SameSite=Lax${sharedDomain}${secure}`;
+        }
+      }, { capture: true });
+
+      if (detectLanguage) {
+        const saved = document.cookie.split(';')
+          .map((entry) => entry.trim())
+          .find((entry) => entry.startsWith(languageCookie))
+          ?.slice(languageCookie.length);
+
+        const browserLocale = (tag) => {
+          const parts = tag.toLowerCase().split('-');
+          if (parts[0] !== 'zh') return parts[0];
+          if (parts[1] === 'hans') return 'zh-cn';
+          if (parts[1] === 'hant' || ['tw', 'hk', 'mo'].includes(parts[1])) return 'zh-tw';
+          return 'zh-cn';
+        };
+
+        const locale = saved && Object.hasOwn(languagePaths, saved)
+          ? saved
+          : (navigator.languages.length ? navigator.languages : [navigator.language])
+            .map(browserLocale)
+            .find((candidate) => Object.hasOwn(languagePaths, candidate)) ?? 'en';
+        if (locale !== defaultLocale) window.location.replace(languagePaths[locale] + search + hash);
+      }
+    </script>
     <script is:inline>
       try {
         var saved = localStorage.getItem('color-scheme');

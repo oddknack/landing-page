@@ -13,7 +13,9 @@ pnpm dev
 
 `pnpm check` 检查 Astro 和 TypeScript，`pnpm build` 生成 `dist/`，`pnpm preview` 可预览构建结果。
 
-游戏海报、截图和视频由 Cloudflare R2 上的 [素材域名](https://media.oddknack.com) 提供。素材防盗链规则允许来自 `oddknack.com` 及其子域名的 HTTPS 网页请求。本地地址可用于检查页面和构建，游戏素材需从获准的域名预览。
+线上游戏海报、截图和视频由 Cloudflare R2 上的 [素材域名](https://media.oddknack.com) 提供。素材域名允许来自 `oddknack.com` 及其子域名的 HTTPS 网页请求。
+
+本地开发使用 `public/local-media/cheeky-roll/` 中的素材副本。若目录为空，从 R2 的 `oddknack-landing-media` 存储桶下载 `cheeky-roll/` 下的原始文件并放到该目录。`pnpm dev` 会读取本地副本。预览静态构建时运行 `PUBLIC_LOCAL_MEDIA=1 pnpm build`，再运行 `pnpm preview`。
 
 ## CI、部署与版本
 

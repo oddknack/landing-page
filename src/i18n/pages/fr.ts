@@ -93,8 +93,8 @@ export const frPages: SubpagePack = {
           heading: 'Informations traitées',
           paragraphs: [],
           bullets: [
-            'Le site enregistre vos préférences de thème et de son dans votre navigateur. Les services d’hébergement peuvent traiter les adresses IP, des informations sur le navigateur et les journaux de requêtes pour fournir et sécuriser le site et diagnostiquer les incidents. Le site utilise Google Fonts, qui reçoit les requêtes de polices.',
-            'Si vous nous contactez par e-mail, nous recevons votre adresse et le contenu de votre message. Le formulaire actuel en bas de page affiche un message sur place sans nous transmettre l’adresse saisie.',
+            'Le site enregistre vos préférences de langue, de thème et de son dans votre navigateur. Les services d’hébergement peuvent traiter les adresses IP, des informations sur le navigateur et les journaux de requêtes pour fournir et sécuriser le site et diagnostiquer les incidents. Le site utilise Google Fonts, qui reçoit les requêtes de polices.',
+            'Si vous nous contactez par e-mail, nous recevons votre adresse et le contenu de votre message. Si vous vous inscrivez via le formulaire en bas de page, nous conservons votre adresse, le jeu choisi et la date d’inscription pour vous envoyer les nouvelles et annonces de sortie de ce jeu. Pour vous désinscrire, écrivez à hello@oddknack.com.',
           ],
         },
         {

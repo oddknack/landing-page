@@ -62,6 +62,9 @@ export interface RuntimeStrings {
   chompCount: string; // {n}
   comicWords: string[];
   emailInvalid: string;
+  emailFailed: string;
+  emailRateLimited: string;
+  emailVerify: string;
   emailStamped: string; // {email}
   swatchCopied: string; // {hex}
   swatchFallback: string; // {hex}
