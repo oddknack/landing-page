@@ -260,6 +260,8 @@ export const ko: SiteContent = {
     emailFailed: '이메일을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.',
     emailRateLimited: '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',
     emailVerify: '먼저 사람인지 확인하는 절차를 완료해 주세요.',
+    emailVerifyUnavailable: '사람인지 확인하는 절차를 불러오지 못했습니다. 다시 시도해 주세요.',
+    emailPreviewUnavailable: '이 미리 보기에서는 이메일을 구독할 수 없어요.',
     emailStamped: 'STAMPED ✓ {email} 등록 완료! Cheeky Roll 새 소식으로 찾아뵐게요.',
     swatchCopied: '{hex} 복사 완료 ✓',
     swatchFallback: '컬러: {hex}',

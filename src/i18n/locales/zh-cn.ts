@@ -260,6 +260,8 @@ export const zhCn: SiteContent = {
     emailFailed: '暂时无法登记邮箱，请稍后再试。',
     emailRateLimited: '提交过于频繁，请稍后再试。',
     emailVerify: '请先完成人机验证。',
+    emailVerifyUnavailable: '人机验证暂时无法加载，请稍后再试。',
+    emailPreviewUnavailable: '当前预览未连接邮箱登记服务。',
     emailStamped: 'STAMPED ✓ 已登记 {email}，Cheeky Roll 新消息上线见！',
     swatchCopied: '已复制色值 {hex} ✓',
     swatchFallback: '色值：{hex}',

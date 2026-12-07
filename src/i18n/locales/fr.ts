@@ -260,6 +260,8 @@ export const fr: SiteContent = {
     emailFailed: 'Impossible d’enregistrer votre adresse. Réessayez dans un moment.',
     emailRateLimited: 'Trop de tentatives. Réessayez dans un moment.',
     emailVerify: 'Veuillez terminer la vérification humaine.',
+    emailVerifyUnavailable: 'La vérification humaine n’a pas pu se charger. Réessayez.',
+    emailPreviewUnavailable: 'L’inscription par e-mail est indisponible dans cet aperçu.',
     emailStamped: 'TAMPONNÉ ✓ {email} inscrit — à bientôt pour Cheeky Roll !',
     swatchCopied: '{hex} copié ✓',
     swatchFallback: 'Couleur : {hex}',

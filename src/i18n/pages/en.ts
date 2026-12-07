@@ -11,14 +11,14 @@ export const enPages: SubpagePack = {
   },
   cheekyRoll: {
     metaTitle: 'Cheeky Roll — Debut Game by Oddknack',
-    metaDescription: 'Cheeky Roll is a portrait-mode route puzzle. Tap to walk the hamster one tile at a time. Pick up two snacks to puff into a ball, then swipe to roll across several tiles in one move and deliver each snack to the cottage with its matching symbol.',
+    metaDescription: 'Cheeky Roll is a portrait route puzzle. Pick up two snacks to puff into a ball, then roll past matching cottages to see if you can make both deliveries in one move.',
     backToStudio: '← Back to Oddknack',
     eyebrow: 'ODDKNACK // DEBUT GAME #01',
     statusPill: '● IN DEVELOPMENT',
-    subtitle: 'Pick up snacks, puff into a ball and roll through town to make your deliveries.',
+    subtitle: 'Can you make two deliveries in one roll?',
     overview: [
-      'Cheeky Roll is a portrait-mode route puzzle. Tap to walk the hamster one tile at a time. Pick up two snacks to puff into a ball, then swipe to roll across several tiles in one move and deliver each snack to the cottage with its matching symbol.',
-      'To finish in fewer moves, choose which snack to pick up second and where to start your roll. Later levels bring mushrooms that change your direction, honey pads that stop your roll, and puzzles where the goal is to smash crates.',
+      'You’re a hamster courier. Tap to walk one tile at a time. Pick up a second snack and you puff into a ball. One swipe can take you across several tiles, all in a single move.',
+      'Your second pickup decides where the roll starts. Find a line through two matching cottages for a double delivery. Later, use honey to stop, mushrooms to change direction, or a good roll to smash crates.',
     ],
     ctaFollow: 'Follow Demo & Dev Updates →',
     ctaPress: 'Press & Inquiries',
@@ -50,7 +50,7 @@ export const enPages: SubpagePack = {
       },
     ],
     galleryHeading: 'Gameplay screenshots and game art',
-    gallerySub: 'Watch two deliveries in one roll in level 1, then see the hamster slim down and turn a corner in level 2. Recorded with in-game music and sound effects.',
+    gallerySub: 'Watch one roll deliver to two cottages in level 1, then see the hamster slim down and walk around a corner in level 2. The video starts muted. Turn sound on to hear the game music and effects.',
     galleryVideoLabel: 'Play the level 1 and 2 gameplay video',
     galleryAlt: {
       home: 'Cheeky Roll title screen with the hamster wearing a crown on a grassy stage',

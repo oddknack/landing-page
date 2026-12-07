@@ -116,6 +116,7 @@ const gallery = [
             class="shot-card gameplay-video sticker-card"
             aria-label={game.galleryVideoLabel}
             controls
+            muted
             playsinline
             preload="none"
             width="540"
@@ -195,6 +196,46 @@ const gallery = [
       triggerSpin();
     }
   });
+
+  const preview = document.querySelector<HTMLVideoElement>('.gameplay-video');
+  if (preview && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const playThreshold = 0.45;
+    let autoPlayback = true;
+    let pausedByPage = false;
+    let visibleEnough = false;
+
+    const playPreview = () => {
+      if (autoPlayback && preview.paused && preview.muted && !preview.ended && !document.hidden) {
+        void preview.play().catch(() => {});
+      }
+    };
+
+    const pausePreview = () => {
+      if (preview.paused) return;
+      pausedByPage = true;
+      preview.pause();
+    };
+
+    preview.addEventListener('pause', () => {
+      if (!pausedByPage && !preview.ended) autoPlayback = false;
+      pausedByPage = false;
+    });
+    preview.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') playPreview();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pausePreview();
+      else if (visibleEnough) playPreview();
+    });
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
+      visibleEnough = entry.intersectionRatio >= playThreshold;
+      if (visibleEnough) playPreview();
+      if (!entry.isIntersecting) pausePreview();
+    }, { threshold: [0, playThreshold] });
+    visibility.observe(preview);
+  }
 </script>
 
 <style>

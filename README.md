@@ -17,6 +17,8 @@ pnpm dev
 
 本地开发使用 `public/local-media/cheeky-roll/` 中的素材副本。若目录为空，从 R2 的 `oddknack-landing-media` 存储桶下载 `cheeky-roll/` 下的原始文件并放到该目录。`pnpm dev` 会读取本地副本。预览静态构建时运行 `PUBLIC_LOCAL_MEDIA=1 pnpm build`，再运行 `pnpm preview`。
 
+本地联调邮件订阅时，用 `PUBLIC_SUBSCRIPTION_API_URL` 指定开发环境接口，例如 `http://localhost:4000/api/v1/public/game-subscriptions`。
+
 ## CI、部署与版本
 
 - 通过 PR 将改动合入 `main`。GitHub Actions 对 PR 和 `main` 的更新运行类型检查和静态构建。

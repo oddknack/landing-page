@@ -260,6 +260,8 @@ export const ja: SiteContent = {
     emailFailed: 'メールアドレスを登録できませんでした。しばらくしてからお試しください。',
     emailRateLimited: '送信回数の上限に達しました。しばらくしてからお試しください。',
     emailVerify: '先に本人確認を完了してください。',
+    emailVerifyUnavailable: '認証を読み込めませんでした。もう一度お試しください。',
+    emailPreviewUnavailable: 'このプレビューではメール登録を利用できません。',
     emailStamped: 'STAMPED ✓ {email} を登録しました！Cheeky Roll 続報をお楽しみに！',
     swatchCopied: '{hex} をコピーしました ✓',
     swatchFallback: 'カラー：{hex}',
