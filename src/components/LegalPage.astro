@@ -129,6 +129,27 @@ const termsHref = localePath(locale, game ? `${game}/terms` : 'terms');
 
   :global(html[data-from='app'] #signal .footer-cobalt-band) {
     border-top: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: auto;
+    min-height: 0;
+    gap: 0.6rem;
+    padding: 1.15rem 1.25rem;
+  }
+
+  :global(html[data-from='app'] #signal .footer-logo-img) {
+    width: min(190px, 56%);
+    height: auto;
+    margin-inline: auto;
+  }
+
+  :global(html[data-from='app'] #signal .footer-meta) {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0;
   }
 
   .legal-container {
