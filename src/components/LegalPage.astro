@@ -106,6 +106,30 @@ const termsHref = localePath(locale, game ? `${game}/terms` : 'terms');
     padding-bottom: 1.5rem;
   }
 
+  :global(html[data-from='app'] #site-header),
+  :global(html[data-from='app']) .doc-nav-row,
+  :global(html[data-from='app'] #signal .signal-grid),
+  :global(html[data-from='app'] #signal .footer-lang-bar) {
+    display: none;
+  }
+
+  :global(html[data-from='app']) .legal-main {
+    padding-top: max(1rem, env(safe-area-inset-top, 0px));
+    padding-bottom: 1rem;
+  }
+
+  :global(html[data-from='app'] #signal) {
+    padding-top: 0;
+  }
+
+  :global(html[data-from='app'] #signal .container) {
+    max-width: 920px;
+  }
+
+  :global(html[data-from='app'] #signal .footer-cobalt-band) {
+    border-top: 0;
+  }
+
   .legal-container {
     max-width: 920px;
   }

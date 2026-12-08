@@ -33,6 +33,10 @@ const clientPayload = JSON.stringify({
     <script define:vars={{ languagePaths, detectLanguage, defaultLocale: DEFAULT_LOCALE }}>
       const languageCookie = 'oddknack-language=';
       const { hostname, protocol, search, hash } = window.location;
+      const isAppMode = new URLSearchParams(search).get('from') === 'app';
+      if (isAppMode) {
+        document.documentElement.dataset.from = 'app';
+      }
       const sharedDomain = ['oddknack.com', 'www.oddknack.com'].includes(hostname)
         ? '; Domain=oddknack.com'
         : '';
@@ -48,7 +52,7 @@ const clientPayload = JSON.stringify({
         }
       }, { capture: true });
 
-      if (detectLanguage) {
+      if (detectLanguage && !isAppMode) {
         const saved = document.cookie.split(';')
           .map((entry) => entry.trim())
           .find((entry) => entry.startsWith(languageCookie))
