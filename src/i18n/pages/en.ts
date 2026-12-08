@@ -185,7 +185,7 @@ export const enPages: SubpagePack = {
         kicker: 'LEGAL // PRIVACY POLICY',
         title: 'Cheeky Roll — Privacy Policy',
         updatedLabel: 'Effective & Last Updated',
-        updatedDate: '2026-12-07',
+        updatedDate: '2026-12-08',
         intro:
           'This policy explains how Oddknack (we, us) handles information when you play Cheeky Roll.',
         sections: [
@@ -194,7 +194,8 @@ export const enPages: SubpagePack = {
             heading: 'Information we handle',
             paragraphs: [
               'If you email us, we receive your email address and the contents of your message.',
-              'Cheeky Roll telemetry may include randomly generated installation and session identifiers, a game identifier, app version, platform, event times, and gameplay events such as launches, level attempts and outcomes, retries and item use. Game telemetry excludes your Apple Account and advertising identifier.',
+              'When game analytics is enabled, we record randomly generated identifiers for the installation, play sessions, and gameplay attempts, along with the game identifier, app version, platform, and event times. Events may include first launch, level attempts and outcomes, retries, hints and items used, ad requests and display results, and rewards claimed.',
+              'The installation identifier is reused across launches to group events from the same installation. Our game analytics does not include your Apple Account or advertising identifier.',
             ],
           },
           {
@@ -209,7 +210,10 @@ export const enPages: SubpagePack = {
             heading: 'Service providers, ads and stores',
             paragraphs: [
               'We use Google Cloud to run the game data API and store related data. When you download or buy through the App Store, Apple handles store activity under its privacy policy.',
-              'In versions with rewarded video enabled, players can choose to watch an ad. Google AdMob may process device or network information and ad interactions to deliver and measure ads and prevent fraud. If in-app purchases are enabled, Apple handles payment and we may process product and transaction identifiers, amount and currency to record the purchase. The store handles payment card information.',
+              'In iOS versions with ads enabled, rewarded videos are optional. Interstitial ads may appear when an eligible level ends or you retry it. We request non-personalized ads through Google AdMob.',
+              'To deliver and measure ads, diagnose issues, and prevent fraud, Google AdMob may process network information such as IP addresses (which can indicate an approximate location), device or app-scoped identifiers, ad impressions and interactions, and crash and performance information.',
+              'If Ad Privacy Choices appears in the game settings, you can use it to review or change your ad privacy choices.',
+              'If in-app purchases are enabled, Apple handles payment and we may process product and transaction identifiers, amount and currency to record the purchase. The store handles payment card information.',
             ],
           },
           {

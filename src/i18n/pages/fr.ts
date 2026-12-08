@@ -185,7 +185,7 @@ export const frPages: SubpagePack = {
         kicker: 'LEGAL // POLITIQUE DE CONFIDENTIALITÉ',
         title: 'Cheeky Roll — Politique de confidentialité',
         updatedLabel: 'En vigueur / Dernière mise à jour',
-        updatedDate: '2026-12-07',
+        updatedDate: '2026-12-08',
         intro:
           'Cette politique explique comment Oddknack (« nous ») traite vos informations lorsque vous jouez à Cheeky Roll.',
         sections: [
@@ -194,7 +194,8 @@ export const frPages: SubpagePack = {
             heading: 'Informations traitées',
             paragraphs: [
               'Si vous nous contactez par e-mail, nous recevons votre adresse et le contenu de votre message.',
-              'Les données d’utilisation de Cheeky Roll peuvent inclure des identifiants aléatoires d’installation et de session, un identifiant de jeu, la version de l’application, la plateforme, l’heure des événements et des actions telles que le lancement du jeu, les tentatives et résultats de niveaux, les nouveaux essais et l’utilisation d’objets. Ces données de jeu n’incluent ni votre compte Apple ni votre identifiant publicitaire.',
+              'Lorsque l’analyse du jeu est activée, nous enregistrons des identifiants aléatoires d’installation, de session et de tentative, ainsi que l’identifiant du jeu, la version de l’application, la plateforme et l’heure des événements. Ces événements peuvent inclure le premier lancement, les tentatives et leurs résultats, les nouveaux essais, l’utilisation d’indices et d’objets, les demandes et les résultats d’affichage d’annonces, ainsi que les récompenses récupérées.',
+              'Le même identifiant d’installation est réutilisé à chaque lancement pour regrouper les événements issus d’une même installation. Nos données d’analyse du jeu ne contiennent ni votre compte Apple ni votre identifiant publicitaire.',
             ],
           },
           {
@@ -209,7 +210,10 @@ export const frPages: SubpagePack = {
             heading: 'Prestataires, publicité et boutiques',
             paragraphs: [
               'Nous utilisons Google Cloud pour exploiter l’API de données de jeu et stocker les données associées. Lors d’un téléchargement ou d’un achat sur l’App Store, Apple traite les activités de la boutique conformément à sa politique de confidentialité.',
-              'Dans les versions qui proposent des vidéos publicitaires avec récompense, leur visionnage est facultatif. Google AdMob peut traiter des données sur l’appareil ou le réseau et les interactions avec les publicités pour diffuser et mesurer les annonces et prévenir la fraude. Si les achats intégrés sont activés, Apple traite le paiement et nous pouvons enregistrer les identifiants du produit et de la transaction, le montant et la devise. La boutique traite les informations de carte de paiement.',
+              'Dans les versions iOS avec publicité, le visionnage de vidéos avec récompense est facultatif. Des annonces interstitielles peuvent s’afficher à la fin d’un niveau admissible ou lors d’une nouvelle tentative. Nous demandons à Google AdMob de diffuser des annonces non personnalisées.',
+              'Pour diffuser et mesurer les annonces, diagnostiquer les problèmes et prévenir la fraude, Google AdMob peut traiter des données réseau comme l’adresse IP (qui peut indiquer une position approximative), des identifiants d’appareil ou liés à l’application, les affichages et interactions publicitaires, ainsi que des données sur les plantages et les performances.',
+              'Si les réglages du jeu affichent une option de confidentialité des annonces, vous pouvez y consulter ou modifier vos choix relatifs aux annonces.',
+              'Si les achats intégrés sont activés, Apple traite le paiement et nous pouvons enregistrer les identifiants du produit et de la transaction, le montant et la devise. La boutique traite les informations de carte de paiement.',
             ],
           },
           {
