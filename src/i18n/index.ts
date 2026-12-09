@@ -18,8 +18,8 @@ import { esPages } from './pages/es';
 export const DEFAULT_LOCALE: Locale = 'zh-cn';
 
 export const LOCALE_LIST: LocaleMeta[] = [
-  { slug: 'zh-cn', htmlLang: 'zh-CN', hreflang: 'zh-Hans', nativeName: '简体中文', shortLabel: '简中', path: '/' },
   { slug: 'en', htmlLang: 'en', hreflang: 'en', nativeName: 'English', shortLabel: 'EN', path: '/en/' },
+  { slug: 'zh-cn', htmlLang: 'zh-CN', hreflang: 'zh-Hans', nativeName: '简体中文', shortLabel: '简中', path: '/' },
   { slug: 'zh-tw', htmlLang: 'zh-TW', hreflang: 'zh-Hant', nativeName: '繁體中文', shortLabel: '繁中', path: '/zh-tw/' },
   { slug: 'ja', htmlLang: 'ja', hreflang: 'ja', nativeName: '日本語', shortLabel: 'JP', path: '/ja/' },
   { slug: 'ko', htmlLang: 'ko', hreflang: 'ko', nativeName: '한국어', shortLabel: 'KR', path: '/ko/' },
@@ -48,7 +48,11 @@ const SUBPAGE_MAP: Record<Locale, SubpagePack> = {
 };
 
 export function getLocaleMeta(locale: Locale): LocaleMeta {
-  return LOCALE_LIST.find((l) => l.slug === locale) ?? LOCALE_LIST[0];
+  return (
+    LOCALE_LIST.find((l) => l.slug === locale) ??
+    LOCALE_LIST.find((l) => l.slug === DEFAULT_LOCALE) ??
+    LOCALE_LIST[0]
+  );
 }
 
 export function getSiteContent(locale: Locale): SiteContent {
