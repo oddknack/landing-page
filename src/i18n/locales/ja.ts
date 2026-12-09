@@ -233,7 +233,7 @@ export const ja: SiteContent = {
     submitBtn: '合図を送る',
     channelsHead: 'STUDIO CHANNELS',
     channels: [
-      { label: 'itch.io スタジオページ', href: '#signal', badge: 'SOON' },
+      { label: 'itch.io スタジオページ', href: 'https://oddknack.itch.io', badge: 'LIVE ↗' },
       { label: 'GitHub', href: '#signal', badge: 'SOON' },
       { label: 'X / Bluesky', href: '#signal', badge: 'SOON' },
     ],

@@ -233,7 +233,7 @@ export const es: SiteContent = {
     submitBtn: 'Enviar señal',
     channelsHead: 'CANALES DEL ESTUDIO',
     channels: [
-      { label: 'Estudio en itch.io', href: '#signal', badge: 'SOON' },
+      { label: 'Estudio en itch.io', href: 'https://oddknack.itch.io', badge: 'LIVE ↗' },
       { label: 'GitHub', href: '#signal', badge: 'SOON' },
       { label: 'X / Bluesky', href: '#signal', badge: 'SOON' },
     ],

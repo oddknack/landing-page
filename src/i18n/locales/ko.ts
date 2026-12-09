@@ -233,7 +233,7 @@ export const ko: SiteContent = {
     submitBtn: '신호 보내기',
     channelsHead: 'STUDIO CHANNELS',
     channels: [
-      { label: 'itch.io 스튜디오 페이지', href: '#signal', badge: 'SOON' },
+      { label: 'itch.io 스튜디오 페이지', href: 'https://oddknack.itch.io', badge: 'LIVE ↗' },
       { label: 'GitHub', href: '#signal', badge: 'SOON' },
       { label: 'X / Bluesky', href: '#signal', badge: 'SOON' },
     ],
