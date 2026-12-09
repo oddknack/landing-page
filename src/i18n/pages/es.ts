@@ -185,7 +185,7 @@ export const esPages: SubpagePack = {
         kicker: 'LEGAL // POLÍTICA DE PRIVACIDAD',
         title: 'Cheeky Roll — Política de Privacidad',
         updatedLabel: 'Entrada en vigor / Última actualización',
-        updatedDate: '2026-12-08',
+        updatedDate: '2026-12-09',
         intro:
           'Esta política explica cómo Oddknack («nosotros») trata tu información cuando juegas a Cheeky Roll.',
         sections: [
@@ -196,6 +196,7 @@ export const esPages: SubpagePack = {
               'Si nos escribes por correo electrónico, recibimos tu dirección y el contenido de tu mensaje.',
               'Cuando está activado el análisis del juego, registramos identificadores aleatorios de instalación, sesión e intento de juego, junto con el identificador del juego, la versión de la aplicación, la plataforma y la hora de los eventos. Los eventos pueden incluir el primer inicio, los intentos de nivel y sus resultados, los reintentos, el uso de pistas y objetos, las solicitudes y los resultados de visualización de anuncios y las recompensas reclamadas.',
               'Reutilizamos el identificador de instalación entre inicios para agrupar los eventos de una misma instalación. Nuestros datos de análisis del juego no incluyen tu cuenta de Apple ni tu identificador publicitario.',
+              'Tu progreso de niveles, los artículos desbloqueados y los ajustes se guardan localmente en tu dispositivo. En iOS, solo si decides guardar un póster de victoria o de perfil, la app solicita permiso de solo adición a Fotos para guardar esa imagen; nunca lee, consulta ni sube fotos existentes de tu fototeca.',
             ],
           },
           {
@@ -214,6 +215,10 @@ export const esPages: SubpagePack = {
               'Para publicar y medir anuncios, diagnosticar problemas y prevenir fraudes, Google AdMob puede tratar información de red como la dirección IP (que puede indicar una ubicación aproximada), identificadores del dispositivo o de la aplicación, impresiones e interacciones con anuncios y datos sobre fallos y rendimiento.',
               'Si los ajustes del juego muestran una opción de privacidad de anuncios, puedes usarla para consultar o cambiar tus preferencias de privacidad publicitaria.',
               'Si se habilitan las compras dentro de la aplicación, Apple procesa el pago y nosotros podemos tratar los identificadores del producto y la transacción, el importe y la moneda para registrar la compra. La tienda trata los datos de las tarjetas de pago.',
+            ],
+            links: [
+              { label: 'Política de Privacidad de Google', href: 'https://policies.google.com/privacy' },
+              { label: 'Política de Privacidad de Apple', href: 'https://www.apple.com/legal/privacy/' },
             ],
           },
           {

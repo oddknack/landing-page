@@ -185,7 +185,7 @@ export const enPages: SubpagePack = {
         kicker: 'LEGAL // PRIVACY POLICY',
         title: 'Cheeky Roll — Privacy Policy',
         updatedLabel: 'Effective & Last Updated',
-        updatedDate: '2026-12-08',
+        updatedDate: '2026-12-09',
         intro:
           'This policy explains how Oddknack (we, us) handles information when you play Cheeky Roll.',
         sections: [
@@ -196,6 +196,7 @@ export const enPages: SubpagePack = {
               'If you email us, we receive your email address and the contents of your message.',
               'When game analytics is enabled, we record randomly generated identifiers for the installation, play sessions, and gameplay attempts, along with the game identifier, app version, platform, and event times. Events may include first launch, level attempts and outcomes, retries, hints and items used, ad requests and display results, and rewards claimed.',
               'The installation identifier is reused across launches to group events from the same installation. Our game analytics does not include your Apple Account or advertising identifier.',
+              'Your level progress, unlocked items, and settings are saved locally on your device. If you choose to save a victory or profile poster on iOS, the app requests add-only Photos permission solely to save the image; it never reads, accesses, or uploads existing photos from your library.',
             ],
           },
           {
@@ -214,6 +215,10 @@ export const enPages: SubpagePack = {
               'To deliver and measure ads, diagnose issues, and prevent fraud, Google AdMob may process network information such as IP addresses (which can indicate an approximate location), device or app-scoped identifiers, ad impressions and interactions, and crash and performance information.',
               'If Ad Privacy Choices appears in the game settings, you can use it to review or change your ad privacy choices.',
               'If in-app purchases are enabled, Apple handles payment and we may process product and transaction identifiers, amount and currency to record the purchase. The store handles payment card information.',
+            ],
+            links: [
+              { label: 'Google Privacy Policy', href: 'https://policies.google.com/privacy' },
+              { label: 'Apple Privacy Policy', href: 'https://www.apple.com/legal/privacy/' },
             ],
           },
           {

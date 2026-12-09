@@ -236,11 +236,17 @@ export interface CheekyRollPageContent {
   faqs: { q: string; a: string }[];
 }
 
+export interface LegalLink {
+  label: string;
+  href: string;
+}
+
 export interface LegalSection {
   num: string;
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  links?: LegalLink[];
 }
 
 export interface LegalDocContent {

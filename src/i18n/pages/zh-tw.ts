@@ -173,7 +173,7 @@ export const zhTwPages: SubpagePack = {
         kicker: 'LEGAL // PRIVACY POLICY',
         title: 'Cheeky Roll — 隱私權政策',
         updatedLabel: '生效與最後更新日期',
-        updatedDate: '2026-12-08',
+        updatedDate: '2026-12-09',
         intro:
           '本政策說明 Oddknack（下稱「我們」）在營運《Cheeky Roll》時如何處理你的資訊。',
         sections: [
@@ -184,6 +184,7 @@ export const zhTwPages: SubpagePack = {
               '你透過電子郵件與我們聯絡時，我們會收到你的電子郵件地址及來信內容。',
               '啟用遊戲統計時，我們會記錄隨機產生的安裝、工作階段及遊玩嘗試識別碼，以及遊戲識別碼、應用程式版本、平台與事件時間。事件可能包括首次開啟、關卡嘗試與結果、重試、使用提示及道具，以及廣告請求、顯示結果和獎勵領取。',
               '同一次安裝會在多次啟動時沿用相同的安裝識別碼，讓我們彙整該次安裝的遊玩事件。這些遊戲統計資料不包含 Apple 帳號或廣告識別碼。',
+              '你的關卡進度、已解鎖裝扮與偏好設定皆儲存在裝置本機。若你在 iOS 版主動點擊儲存戰績或名片海報，應用程式只會請求「僅加入照片」系統權限以儲存該圖片，絕不讀取、存取或上傳你相簿中的任何現有照片。',
             ],
           },
           {
@@ -202,6 +203,10 @@ export const zhTwPages: SubpagePack = {
               '為了投放廣告、評估成效、排查故障及防止詐欺，Google AdMob 可能處理 IP 位址等網路資訊（可能用於推估大致位置）、裝置或應用程式識別碼、廣告曝光與互動紀錄，以及當機和效能資訊。',
               '如果遊戲設定顯示「廣告隱私權選項」，你可以在那裡查看或變更廣告隱私權選擇。',
               '若提供應用程式內購買，Apple 負責處理付款，我們可能處理商品和交易識別碼、金額及幣別以記錄購買。付款卡資訊由商店處理。',
+            ],
+            links: [
+              { label: 'Google 隱私權政策', href: 'https://policies.google.com/privacy' },
+              { label: 'Apple 隱私權政策', href: 'https://www.apple.com/legal/privacy/' },
             ],
           },
           {

@@ -81,6 +81,16 @@ const termsHref = localePath(locale, game ? `${game}/terms` : 'terms');
                     ))}
                   </ul>
                 )}
+                {sec.links && sec.links.length > 0 && (
+                  <div class="clause-links">
+                    {sec.links.map((link) => (
+                      <a href={link.href} target="_blank" rel="noopener noreferrer" class="clause-ext-link">
+                        <span>{link.label}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </section>
           ))}
@@ -329,6 +339,34 @@ const termsHref = localePath(locale, game ? `${game}/terms` : 'terms');
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
+  }
+
+  .clause-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
+  }
+
+  .clause-ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--fg);
+    padding: 0.32rem 0.68rem;
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 2px solid var(--border-ink);
+    box-shadow: 2px 2px 0 var(--hard-shadow);
+  }
+
+  .clause-ext-link:hover {
+    background: var(--yellow);
+    color: var(--ink);
   }
 
   .legal-contact-box {
