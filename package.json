@@ -1,7 +1,7 @@
 {
   "name": "oddknack-website",
   "type": "module",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "packageManager": "pnpm@11.5.1",
   "private": true,
   "scripts": {
