@@ -1,7 +1,9 @@
 ---
 import { getSubpageContent, localePath, type Locale, type SiteContent } from '../i18n';
 import CheekyPosterArt from './CheekyPosterArt.astro';
+import AppStoreDownloadDock from './AppStoreDownloadDock.astro';
 import Icon from './Icon.astro';
+import { CHEEKY_STORE_INFO } from '../lib/cheeky-store';
 
 interface Props {
   locale: Locale;
@@ -12,6 +14,7 @@ const { locale, content } = Astro.props;
 const { debut } = content;
 const { navLabels } = getSubpageContent(locale);
 const gamePageHref = localePath(locale, 'cheeky-roll');
+const store = CHEEKY_STORE_INFO[locale];
 ---
 
 <section id="debut" class="section-block">
@@ -78,6 +81,8 @@ const gamePageHref = localePath(locale, 'cheeky-roll');
           </ol>
         </div>
 
+        <AppStoreDownloadDock locale={locale} variant="compact" />
+
         <div class="debut-actions">
           <a href={gamePageHref} class="btn-tactile">
             <span>{navLabels.viewGamePage}</span>
@@ -136,6 +141,10 @@ const gamePageHref = localePath(locale, 'cheeky-roll');
       </div>
 
       <div class="brief-foot">
+        <a href={store.iosUrl} target="_blank" rel="noopener noreferrer" class="btn-tactile">
+          <span>{store.iosCta}</span>
+          <Icon name="arrow-right" />
+        </a>
         <a href="#signal" class="btn-tactile btn-tactile--yellow" data-dialog-close>
           <span>{debut.brief.cta}</span>
           <Icon name="arrow-right" />
@@ -194,7 +203,7 @@ const gamePageHref = localePath(locale, 'cheeky-roll');
     font-weight: 800;
     padding: 0.45rem 0.9rem;
     border-radius: 999px;
-    background: var(--coral);
+    background: var(--lime);
     color: var(--ink);
     border: 3px solid var(--ink);
     box-shadow: 4px 4px 0 var(--hard-shadow);
@@ -401,7 +410,7 @@ const gamePageHref = localePath(locale, 'cheeky-roll');
 
   .rm-step--active .rm-dot {
     background: var(--cobalt);
-    color: var(--paper);
+    color: #ffffff;
   }
 
   .rm-step--next {
@@ -515,6 +524,8 @@ const gamePageHref = localePath(locale, 'cheeky-roll');
     padding-top: 0.8rem;
     border-top: 2px dashed var(--border-subtle);
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
     justify-content: flex-end;
   }
 
