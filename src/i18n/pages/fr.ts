@@ -14,19 +14,19 @@ export const frPages: SubpagePack = {
     metaDescription: 'Cheeky Roll est un jeu de parcours en écran vertical. Ramasse deux friandises pour te transformer en boule, puis roule vers les maisons qui portent le même symbole.',
     backToStudio: 'Retour chez Oddknack',
     eyebrow: 'ODDKNACK // PREMIER JEU #01',
-    statusPill: '● EN DÉVELOPPEMENT',
+    statusPill: '● DISPO SUR iOS · ANDROID BIENTÔT',
     subtitle: 'Deux livraisons en une seule roulade ?',
     overview: [
-      'Tu es un hamster livreur. Tape pour avancer case par case. En ramassant une deuxième friandise, tu te changes en boule. Fais glisser ton doigt pour traverser plusieurs cases en un seul coup.',
-      'La deuxième friandise détermine ton point de départ. Trouve une trajectoire qui passe devant les deux maisons correspondantes pour les livrer en une seule roulade. Plus tard, le miel te freine, les champignons te dévient et tu peux fracasser des caisses.',
+      'Tu es un hamster livreur tout rond. Tape pour marcher case par case, mange une deuxième friandise pour te changer en boule, puis glisse le doigt pour rouler sur plusieurs cases en un seul coup.',
+      'La deuxième friandise fixe ton point de départ : aligne les deux maisons correspondantes pour un doublé, fracasse des caisses, rebondis sur les champignons et explore 8 mondes avec 120 niveaux jouables hors ligne !',
     ],
-    ctaFollow: 'Suivre le dev & la Démo',
-    ctaPress: 'Presse & Contact',
+    ctaFollow: 'Être prévenu pour Android',
+    ctaPress: 'Support & Presse (support@oddknack.com)',
     facts: [
-      { k: 'Studio', v: 'Oddknack (100% Indé)' },
-      { k: 'Statut', v: 'Prototype & Feeling en cours' },
-      { k: 'Plateformes', v: 'Mobile' },
-      { k: 'Langues', v: 'FR / EN / ZH / JA / KO / ES' },
+      { k: 'Statut', v: 'Dispo sur iOS · Android bientôt' },
+      { k: 'Contenu', v: '8 mondes · 120 niveaux + Défi' },
+      { k: 'Plateformes', v: 'iOS (Dispo) · Android (Bientôt)' },
+      { k: 'Langues', v: 'EN / 简中 / 繁中 / JA / KO' },
     ],
     pillarsHeading: 'Comment jouer',
     pillars: [
@@ -60,20 +60,20 @@ export const frPages: SubpagePack = {
     faqHeading: 'Questions fréquentes — Cheeky Roll',
     faqs: [
       {
-        q: 'Quand sortira la démo jouable de Cheeky Roll ?',
-        a: 'Nous peaufinons d’abord le feeling de base et les premiers niveaux. Dès que la démo publique sera prête, les inscrits à notre signal seront prévenus en priorité.',
+        q: 'Où puis-je télécharger Cheeky Roll dès maintenant ?',
+        a: 'Cheeky Roll est disponible sur l’App Store iOS ! Scanne le QR code ci-dessus avec ton iPhone ou clique sur « Télécharger sur l’App Store ». Les 120 niveaux se jouent 100 % hors ligne, sans chrono ni énergie.',
       },
       {
-        q: 'Sur quelles plateformes le jeu est-il prévu ?',
-        a: 'La première sortie est prévue sur iOS. Nous publierons ici les nouvelles concernant les autres plateformes mobiles.',
+        q: 'Quand sortira la version Android ?',
+        a: 'La version Android est en dernière ligne droite et arrive très bientôt ! Laisse ton e-mail en bas de page pour être prévenu dès sa sortie.',
       },
       {
         q: 'Puis-je streamer ou monétiser des vidéos sur Cheeky Roll ?',
         a: 'Oui, avec grand plaisir ! Tant que nos conditions d’utilisation sont respectées, vous pouvez streamer, publier et monétiser vos vidéos sur YouTube, Twitch, etc.',
       },
       {
-        q: 'Comment contacter le studio pour la presse ou un retour ?',
-        a: 'Écrivez-nous directement à hello@oddknack.com — nous lisons et répondons personnellement à chaque message.',
+        q: 'Comment contacter le studio pour le support ou la presse ?',
+        a: 'Écrivez-nous directement à support@oddknack.com — nous lisons et répondons personnellement à chaque message.',
       },
     ],
   },
@@ -185,7 +185,7 @@ export const frPages: SubpagePack = {
         kicker: 'LEGAL // POLITIQUE DE CONFIDENTIALITÉ',
         title: 'Cheeky Roll — Politique de confidentialité',
         updatedLabel: 'En vigueur / Dernière mise à jour',
-        updatedDate: '2026-12-08',
+        updatedDate: '2026-12-09',
         intro:
           'Cette politique explique comment Oddknack (« nous ») traite vos informations lorsque vous jouez à Cheeky Roll.',
         sections: [
@@ -196,6 +196,7 @@ export const frPages: SubpagePack = {
               'Si vous nous contactez par e-mail, nous recevons votre adresse et le contenu de votre message.',
               'Lorsque l’analyse du jeu est activée, nous enregistrons des identifiants aléatoires d’installation, de session et de tentative, ainsi que l’identifiant du jeu, la version de l’application, la plateforme et l’heure des événements. Ces événements peuvent inclure le premier lancement, les tentatives et leurs résultats, les nouveaux essais, l’utilisation d’indices et d’objets, les demandes et les résultats d’affichage d’annonces, ainsi que les récompenses récupérées.',
               'Le même identifiant d’installation est réutilisé à chaque lancement pour regrouper les événements issus d’une même installation. Nos données d’analyse du jeu ne contiennent ni votre compte Apple ni votre identifiant publicitaire.',
+              'Votre progression, vos objets débloqués et vos réglages sont enregistrés localement sur votre appareil. Sur iOS, si vous choisissez d’enregistrer une affiche de victoire ou de profil, l’application demande uniquement l’autorisation d’ajout à Photos afin de sauvegarder l’image ; elle ne lit, ne consulte ni ne téléverse jamais les photos existantes de votre photothèque.',
             ],
           },
           {
@@ -214,6 +215,10 @@ export const frPages: SubpagePack = {
               'Pour diffuser et mesurer les annonces, diagnostiquer les problèmes et prévenir la fraude, Google AdMob peut traiter des données réseau comme l’adresse IP (qui peut indiquer une position approximative), des identifiants d’appareil ou liés à l’application, les affichages et interactions publicitaires, ainsi que des données sur les plantages et les performances.',
               'Si les réglages du jeu affichent une option de confidentialité des annonces, vous pouvez y consulter ou modifier vos choix relatifs aux annonces.',
               'Si les achats intégrés sont activés, Apple traite le paiement et nous pouvons enregistrer les identifiants du produit et de la transaction, le montant et la devise. La boutique traite les informations de carte de paiement.',
+            ],
+            links: [
+              { label: 'Politique de confidentialité de Google', href: 'https://policies.google.com/privacy' },
+              { label: 'Engagement de confidentialité d’Apple', href: 'https://www.apple.com/legal/privacy/' },
             ],
           },
           {

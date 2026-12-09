@@ -14,19 +14,19 @@ export const zhCnPages: SubpagePack = {
     metaDescription: '《鼓腮滚滚》是一款竖屏路线解谜游戏。选好取货顺序，捡两颗零食变成球，把零食送到图案相同的小屋，试试一杆连送两家。',
     backToStudio: '返回 Oddknack 首页',
     eyebrow: 'ODDKNACK // DEBUT GAME #01',
-    statusPill: '● 研发中 · IN DEVELOPMENT',
+    statusPill: '● iOS 已上线 · Android 即将发布',
     subtitle: '两单零食，你能一杆送完吗？',
     overview: [
-      '你是一只仓鼠快递员。点按逐格走，捡到第二颗零食就鼓成球。朝目标方向一划，滚过再多格也只算一步。',
-      '第二颗零食的位置就是起滚点。挑一个能沿途经过两间小屋的起点，试试一杆连送。后面的关卡还能用蜂蜜垫急停、弹跳菇转向，或者直接撞碎木箱。',
+      '你是一只圆滚滚的仓鼠快递员。点按逐格走，吃满两颗零食就鼓成 Q 弹圆球——朝目标方向一划，滚过再多格也只算一步。',
+      '第二颗零食的位置就是起滚点。挑一条经过两间对应小屋的路线一杆连送，撞碎木箱、借蘑菇弹板折射、用蜂蜜垫急停，畅玩 8 大主题世界 120 道全离线巧关！',
     ],
-    ctaFollow: '订阅 Demo 与开发动态',
-    ctaPress: '媒体 / 合作联系',
+    ctaFollow: '预约 Android 上线通知',
+    ctaPress: '玩家支持与合作联系（support@oddknack.com）',
     facts: [
-      { k: '开发工作室', v: 'Oddknack（独立自研）' },
-      { k: '当前状态', v: '核心原型与手感打磨中' },
-      { k: '计划平台', v: '移动端' },
-      { k: '支持语言', v: '简中 / 英 / 繁中 / 日 / 韩 / 法 / 西' },
+      { k: '发布状态', v: 'iOS 已上线 · Android 即将发布' },
+      { k: '游戏体量', v: '8 大世界 · 120 关 + 每日挑战' },
+      { k: '支持平台', v: 'iOS（已上线）/ Android（即将发布）' },
+      { k: '支持语言', v: '简中 / 繁中 / 英 / 日 / 韩' },
     ],
     pillarsHeading: '怎么玩',
     pillars: [
@@ -49,7 +49,7 @@ export const zhCnPages: SubpagePack = {
         accent: '#D6F34B',
       },
     ],
-    galleryHeading: '研发画面与美术预览',
+    galleryHeading: '实机画面与玩法预览',
     gallerySub: '看第 1 关怎么一杆连送两家，第 2 关怎么变回小仓鼠再拐弯送货。视频默认静音，可以打开声音听游戏音乐和音效。',
     galleryVideoLabel: '播放第 1–2 关实机录屏',
     galleryAlt: {
@@ -60,20 +60,20 @@ export const zhCnPages: SubpagePack = {
     faqHeading: '关于 Cheeky Roll 的常见问题',
     faqs: [
       {
-        q: 'Cheeky Roll 什么时候能玩到试玩版（Demo）？',
-        a: '目前我们正在集中打磨核心玩法与早期关卡，首个公开试玩版筹备完成后会第一时间通过官网暗号邮件和社交频道通知大家。',
+        q: 'Cheeky Roll 现在在哪里可以下载游玩？',
+        a: 'iOS 版现已正式登陆 App Store！直接用 iPhone 相机扫描上方二维码，或点击「前往 App Store 下载」即可免费安装。全 120 关主线支持离线免登录畅玩，无体力限制、无倒计时。',
       },
       {
-        q: '游戏计划登陆哪些平台？',
-        a: '优先推出 iOS 版。其他移动平台的发布计划会在这里更新。',
+        q: 'Android 版本什么时候发布？',
+        a: 'Android 版本正在做最后的适配与打包，即将发布！欢迎在页面底部留下邮箱，Android 上线当天我们会第一时间通知你。',
       },
       {
-        q: '未来发布后，是否允许视频创作者实况、直播或二次创作？',
+        q: '是否允许视频创作者实况、直播或二次创作？',
         a: '非常欢迎！只要遵守我们的用户协议（不盗用分发游戏本体、不用于违法内容），个人与媒体均可自由直播、录播并在平台开启收益。',
       },
       {
-        q: '我想反馈建议或洽谈媒体/合作，怎么联系？',
-        a: '直接发邮件至 hello@oddknack.com 即可，每一封来信我们都会亲自阅读回复。',
+        q: '我想反馈建议、寻求支持或洽谈合作，怎么联系？',
+        a: '直接发邮件至 support@oddknack.com 即可，每一封来信我们都会亲自阅读回复。',
       },
     ],
   },
@@ -173,7 +173,7 @@ export const zhCnPages: SubpagePack = {
         kicker: 'LEGAL // PRIVACY POLICY',
         title: 'Cheeky Roll — 隐私政策',
         updatedLabel: '生效与最后更新日期',
-        updatedDate: '2026-12-08',
+        updatedDate: '2026-12-09',
         intro:
           '本政策说明 Oddknack（下称「我们」）在运营《Cheeky Roll》时如何处理你的信息。',
         sections: [
@@ -184,6 +184,7 @@ export const zhCnPages: SubpagePack = {
               '你通过电子邮件联系我们时，我们会收到你的邮箱地址和来信内容。',
               '启用游戏埋点时，我们会记录随机生成的安装、会话和游玩尝试标识，以及游戏标识、应用版本、平台和事件时间。事件可能包括首次打开、关卡尝试与结果、重试、使用提示和道具，以及广告请求、展示结果和奖励领取。',
               '同一安装会在多次启动时沿用同一个安装标识，用来归集该次安装的游玩事件。这些游戏埋点不包含 Apple 账号或广告标识符。',
+              '你的关卡进度、已解锁装扮与偏好设置保存在设备本地。若你在 iOS 版主动点击保存战绩或名片海报，应用仅会请求「仅添加照片」系统权限用于保存该图片，绝不读取、访问或上传你相册中的任何现有照片。',
             ],
           },
           {
@@ -202,6 +203,10 @@ export const zhCnPages: SubpagePack = {
               '为投放广告、衡量效果、排查故障和防止欺诈，Google AdMob 可能处理 IP 地址等网络信息（可能用于推断大致位置）、设备或应用标识符、广告展示和互动记录，以及崩溃和性能信息。',
               '如果游戏设置显示「广告隐私选项」，你可以在那里查看或更改广告隐私选择。',
               '若启用内购，Apple 负责处理支付，我们可能处理商品和交易标识、金额及币种，以记录购买。支付卡信息由商店处理。',
+            ],
+            links: [
+              { label: 'Google 隐私政策', href: 'https://policies.google.com/privacy' },
+              { label: 'Apple 隐私政策', href: 'https://www.apple.com/legal/privacy/' },
             ],
           },
           {

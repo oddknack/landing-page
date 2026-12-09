@@ -14,19 +14,19 @@ export const enPages: SubpagePack = {
     metaDescription: 'Cheeky Roll is a portrait route puzzle. Pick up two snacks to puff into a ball, then roll past matching cottages to see if you can make both deliveries in one move.',
     backToStudio: 'Back to Oddknack',
     eyebrow: 'ODDKNACK // DEBUT GAME #01',
-    statusPill: '● IN DEVELOPMENT',
+    statusPill: '● LIVE ON iOS · ANDROID SOON',
     subtitle: 'Can you make two deliveries in one roll?',
     overview: [
-      'You’re a hamster courier. Tap to walk one tile at a time. Pick up a second snack and you puff into a ball. One swipe can take you across several tiles, all in a single move.',
-      'Your second pickup decides where the roll starts. Find a line through two matching cottages for a double delivery. Later, use honey to stop, mushrooms to change direction, or a good roll to smash crates.',
+      'You’re a chubby hamster courier. Tap to walk one tile at a time. Eat a second snack and you puff into a bouncy ball—one swipe rolls you across several tiles in a single move.',
+      'Your second pickup decides where the roll starts. Line up two matching cottages for a double delivery, smash wooden crates, bounce off mushroom bumpers, stop on honey pads, and explore 8 cozy worlds with 120 handcrafted offline puzzles.',
     ],
-    ctaFollow: 'Follow Demo & Dev Updates',
-    ctaPress: 'Press & Inquiries',
+    ctaFollow: 'Notify Me for Android',
+    ctaPress: 'Support & Press (support@oddknack.com)',
     facts: [
-      { k: 'Developer', v: 'Oddknack (100% Indie)' },
-      { k: 'Status', v: 'Core Feel & Prototype' },
-      { k: 'Platforms', v: 'Mobile' },
-      { k: 'Languages', v: 'EN / ZH / JA / KO / FR / ES' },
+      { k: 'Status', v: 'Live on iOS · Android Soon' },
+      { k: 'Content', v: '8 Worlds · 120 Levels + Daily' },
+      { k: 'Platforms', v: 'iOS (Live) · Android (Coming Soon)' },
+      { k: 'Languages', v: 'EN / 简中 / 繁中 / JA / KO' },
     ],
     pillarsHeading: 'How to play',
     pillars: [
@@ -60,20 +60,20 @@ export const enPages: SubpagePack = {
     faqHeading: 'Cheeky Roll — Quick FAQ',
     faqs: [
       {
-        q: 'When will a playable demo of Cheeky Roll be ready?',
-        a: 'We are focused on nailing the core game feel and early stages first. As soon as our first public demo is ready, newsletter subscribers and social channels will hear first.',
+        q: 'Where can I download Cheeky Roll right now?',
+        a: 'Cheeky Roll is out now on the iOS App Store! Scan the QR code above with your iPhone camera or tap “Download on App Store.” It is free to download, and the full 120-level campaign plays 100% offline with zero timers or energy locks.',
       },
       {
-        q: 'Which platforms are planned?',
-        a: 'iOS is the first planned release. We’ll share news about other mobile platforms here.',
+        q: 'When will the Android version be released?',
+        a: 'The Android version is in final preparation and launching very soon. Leave your email in the newsletter box below to get notified the moment Android goes live.',
       },
       {
         q: 'Can creators stream or make monetized videos of Cheeky Roll?',
-        a: 'Absolutely! Once demos or full builds release, creators and press are welcome to stream, record, and monetize coverage on YouTube, Twitch, Bilibili, and similar platforms.',
+        a: 'Absolutely! Creators and press are welcome to stream, record, and monetize Cheeky Roll coverage on YouTube, Twitch, Bilibili, and similar platforms under our Terms of Service.',
       },
       {
-        q: 'How can I reach Oddknack for press or feedback?',
-        a: 'Email us anytime at hello@oddknack.com—every message goes straight to the team.',
+        q: 'How can I reach Oddknack for support, feedback, or press?',
+        a: 'Email us anytime at support@oddknack.com—every message goes straight to the team.',
       },
     ],
   },
@@ -185,7 +185,7 @@ export const enPages: SubpagePack = {
         kicker: 'LEGAL // PRIVACY POLICY',
         title: 'Cheeky Roll — Privacy Policy',
         updatedLabel: 'Effective & Last Updated',
-        updatedDate: '2026-12-08',
+        updatedDate: '2026-12-09',
         intro:
           'This policy explains how Oddknack (we, us) handles information when you play Cheeky Roll.',
         sections: [
@@ -196,6 +196,7 @@ export const enPages: SubpagePack = {
               'If you email us, we receive your email address and the contents of your message.',
               'When game analytics is enabled, we record randomly generated identifiers for the installation, play sessions, and gameplay attempts, along with the game identifier, app version, platform, and event times. Events may include first launch, level attempts and outcomes, retries, hints and items used, ad requests and display results, and rewards claimed.',
               'The installation identifier is reused across launches to group events from the same installation. Our game analytics does not include your Apple Account or advertising identifier.',
+              'Your level progress, unlocked items, and settings are saved locally on your device. If you choose to save a victory or profile poster on iOS, the app requests add-only Photos permission solely to save the image; it never reads, accesses, or uploads existing photos from your library.',
             ],
           },
           {
@@ -214,6 +215,10 @@ export const enPages: SubpagePack = {
               'To deliver and measure ads, diagnose issues, and prevent fraud, Google AdMob may process network information such as IP addresses (which can indicate an approximate location), device or app-scoped identifiers, ad impressions and interactions, and crash and performance information.',
               'If Ad Privacy Choices appears in the game settings, you can use it to review or change your ad privacy choices.',
               'If in-app purchases are enabled, Apple handles payment and we may process product and transaction identifiers, amount and currency to record the purchase. The store handles payment card information.',
+            ],
+            links: [
+              { label: 'Google Privacy Policy', href: 'https://policies.google.com/privacy' },
+              { label: 'Apple Privacy Policy', href: 'https://www.apple.com/legal/privacy/' },
             ],
           },
           {
