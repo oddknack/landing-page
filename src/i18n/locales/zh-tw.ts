@@ -233,7 +233,7 @@ export const zhTw: SiteContent = {
     submitBtn: '投遞暗號',
     channelsHead: 'STUDIO CHANNELS // 聯絡頻道',
     channels: [
-      { label: 'itch.io 工作室主頁', href: '#signal', badge: 'SOON' },
+      { label: 'itch.io 工作室主頁', href: 'https://oddknack.itch.io', badge: 'LIVE ↗' },
       { label: 'GitHub', href: '#signal', badge: 'SOON' },
       { label: 'X / Bluesky', href: '#signal', badge: 'SOON' },
     ],

@@ -68,14 +68,22 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
           <div class="channel-card">
             <span class="channel-head">{footer.channelsHead}</span>
             <ul class="channel-list">
-              {footer.channels.map((item) => (
-                <li>
-                  <a href={item.href} class="channel-link">
-                    <span>{item.label}</span>
-                    <span class="channel-badge">{item.badge}</span>
-                  </a>
-                </li>
-              ))}
+              {footer.channels.map((item) => {
+                const isExternal = /^https?:\/\//.test(item.href);
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      class="channel-link"
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                    >
+                      <span>{item.label}</span>
+                      <span class={`channel-badge ${isExternal ? 'channel-badge--live' : ''}`}>{item.badge}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
             <div class="press-row">
               <button type="button" class="btn-tactile btn-tactile--paper press-btn" id="open-presskit-btn">
@@ -495,6 +503,12 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     padding: 0.14rem 0.45rem;
     border-radius: 6px;
     border: 1.5px solid currentColor;
+  }
+
+  .channel-badge--live {
+    background: var(--lime);
+    color: var(--ink);
+    border-color: var(--ink);
   }
 
   .press-row {
