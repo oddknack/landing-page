@@ -10,8 +10,8 @@ export const enPages: SubpagePack = {
     viewGamePage: 'Explore Cheeky Roll Page',
   },
   cheekyRoll: {
-    metaTitle: 'Cheeky Roll — Debut Game by Oddknack',
-    metaDescription: 'Cheeky Roll is a portrait route puzzle. Pick up two snacks to puff into a ball, then roll past matching cottages to see if you can make both deliveries in one move.',
+    metaTitle: 'Cheeky Roll — Cozy Offline Hamster Puzzle Game for iOS | Oddknack',
+    metaDescription: 'Play Cheeky Roll on iOS—a cozy offline hamster route puzzle game with 8 worlds, 120 handcrafted levels, and daily challenges. No timers, no energy, no login required.',
     backToStudio: 'Back to Oddknack',
     eyebrow: 'ODDKNACK // DEBUT GAME #01',
     statusPill: '● LIVE ON iOS · ANDROID SOON',

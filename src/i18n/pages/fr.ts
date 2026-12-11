@@ -10,8 +10,8 @@ export const frPages: SubpagePack = {
     viewGamePage: 'Voir la page Cheeky Roll',
   },
   cheekyRoll: {
-    metaTitle: 'Cheeky Roll — Premier jeu du studio Oddknack',
-    metaDescription: 'Cheeky Roll est un jeu de parcours en écran vertical. Ramasse deux friandises pour te transformer en boule, puis roule vers les maisons qui portent le même symbole.',
+    metaTitle: 'Cheeky Roll — Jeu de puzzle hamster hors ligne sur iOS | Oddknack',
+    metaDescription: 'Jouez à Cheeky Roll sur iOS : un jeu de puzzle hamster cosy jouable 100 % hors ligne, sans chrono ni énergie. 8 mondes, 120 niveaux de parcours faits main et défis quotidiens.',
     backToStudio: 'Retour chez Oddknack',
     eyebrow: 'ODDKNACK // PREMIER JEU #01',
     statusPill: '● DISPO SUR iOS · ANDROID BIENTÔT',

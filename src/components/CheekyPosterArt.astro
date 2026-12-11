@@ -11,7 +11,16 @@ const loading = home ? 'lazy' : 'eager';
 ---
 
 <div class="poster-scene" aria-hidden="true">
-  <img class="poster-backdrop" src={`${cheekyRollMediaBase}/meadow-poster.webp`} alt="" width="720" height="540" loading={loading} decoding="async" />
+  <img
+    class="poster-backdrop"
+    src={`${cheekyRollMediaBase}/meadow-poster.webp`}
+    alt=""
+    width="720"
+    height="540"
+    loading={loading}
+    fetchpriority={home ? undefined : 'high'}
+    decoding="async"
+  />
   <img class="poster-stage" src={`${cheekyRollMediaBase}/home-stage.webp`} alt="" width="760" height="337" loading={loading} decoding="async" />
   <div class="poster-character" id={home ? 'cheeky-roller-parallax' : undefined}>
     <img

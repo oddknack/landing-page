@@ -2,8 +2,8 @@ import type { SiteContent } from '../types';
 
 export const zhTw: SiteContent = {
   meta: {
-    title: 'Oddknack — 從零開始的獨立遊戲工作室',
-    description: 'Oddknack 是一家從頭起步的獨立遊戲工作室。我們正全力打造首款原創作品 Cheeky Roll，把怪趣點子與極致手感做成真正好玩的遊戲。',
+    title: 'Oddknack — 獨立休閒解謎手遊工作室 | 鼓腮滾滾 Cheeky Roll',
+    description: 'Oddknack 是一家專注療癒系離線單機解謎手遊的獨立遊戲工作室。首款 iOS 倉鼠路線解謎遊戲《鼓腮滾滾》(Cheeky Roll) 現已上架，120 道手工關卡、無體力、無倒數計時。',
     skipToMain: '跳至主要內容',
   },
   nav: {

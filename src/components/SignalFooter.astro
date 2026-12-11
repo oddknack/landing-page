@@ -153,14 +153,32 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     <div class="pk-body">
       <div class="pk-preview-row">
         <div class="pk-asset-box">
-          <img src="/brand/oddknack-logo.svg" alt={footer.pkLogoAlt} class="pk-logo-thumb" />
+          <img
+            src="/brand/oddknack-logo.svg"
+            alt={footer.pkLogoAlt}
+            width="240"
+            height="67"
+            loading="lazy"
+            fetchpriority="low"
+            decoding="async"
+            class="pk-logo-thumb"
+          />
           <div class="pk-dl-row">
             <a href="/brand/oddknack-logo.svg" download class="pk-dl">{footer.pkDlLogoSvg}</a>
             <a href="/brand/oddknack-logo.png" download class="pk-dl">{footer.pkDlLogoPng}</a>
           </div>
         </div>
         <div class="pk-asset-box">
-          <img src="/brand/github-avatar.svg" alt={footer.pkAvatarAlt} class="pk-avatar-thumb" />
+          <img
+            src="/brand/github-avatar.svg"
+            alt={footer.pkAvatarAlt}
+            width="78"
+            height="78"
+            loading="lazy"
+            fetchpriority="low"
+            decoding="async"
+            class="pk-avatar-thumb"
+          />
           <div class="pk-dl-row">
             <a href="/brand/github-avatar.svg" download class="pk-dl">{footer.pkDlAvatarSvg}</a>
             <a href="/brand/github-avatar.png" download class="pk-dl">{footer.pkDlAvatarPng}</a>

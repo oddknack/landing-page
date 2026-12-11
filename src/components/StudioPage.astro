@@ -8,6 +8,12 @@ import WhoWeAre from './WhoWeAre.astro';
 import DebutGame from './DebutGame.astro';
 import KnackManifesto from './KnackManifesto.astro';
 import SignalFooter from './SignalFooter.astro';
+import {
+  buildStudioJsonLd,
+  CHEEKY_ROLL_APPLE_APP_ID,
+  STUDIO_KEYWORDS,
+  STUDIO_OG_ALT,
+} from '../lib/seo';
 
 interface Props {
   locale: Locale;
@@ -15,9 +21,19 @@ interface Props {
 
 const { locale } = Astro.props;
 const content = getSiteContent(locale);
+const studioJsonLd = buildStudioJsonLd(locale, content);
 ---
 
-<BaseLayout locale={locale} content={content} pagePath="">
+<BaseLayout
+  locale={locale}
+  content={content}
+  pagePath=""
+  pageKeywords={STUDIO_KEYWORDS[locale]}
+  ogImage="/og/studio-og.png"
+  ogImageAlt={STUDIO_OG_ALT[locale]}
+  appleAppId={CHEEKY_ROLL_APPLE_APP_ID}
+  jsonLd={studioJsonLd}
+>
   <TopRail locale={locale} content={content} pagePath="" />
   <main id="main-content">
     <HeroWorkbench content={content} />

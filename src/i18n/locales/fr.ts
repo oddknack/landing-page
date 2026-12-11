@@ -2,8 +2,8 @@ import type { SiteContent } from '../types';
 
 export const fr: SiteContent = {
   meta: {
-    title: 'Oddknack — Studio de jeux indés parti de zéro',
-    description: 'Oddknack est un tout nouveau studio indépendant qui démarre de zéro. Découvrez notre premier jeu, Cheeky Roll, mêlant idées décalées et sensations tactiles.',
+    title: 'Oddknack — Studio de jeux de puzzle mobiles indés | Cheeky Roll',
+    description: 'Oddknack est un studio de jeux mobiles indépendant dédié aux puzzles cosy et hors ligne. Jouez à Cheeky Roll sur iOS : 120 niveaux de puzzle hamster faits main, sans chrono ni énergie.',
     skipToMain: 'Aller au contenu principal',
   },
   nav: {

@@ -2,8 +2,8 @@ import type { SiteContent } from '../types';
 
 export const ja: SiteContent = {
   meta: {
-    title: 'Oddknack — ゼロから始めるインディーゲームスタジオ',
-    description: 'Oddknack はゼロから立ち上げたインディーゲームスタジオです。初タイトル「Cheeky Roll」を全力で開発中。ユニークな発想と気持ちいい手触りを届けます。',
+    title: 'Oddknack — インディーパズルゲームスタジオ | ほっぺころころ Cheeky Roll',
+    description: 'Oddknack は癒やし系オフラインパズルゲームを手がけるインディーゲームスタジオです。初タイトルのハムスター・ルートパズル「Cheeky Roll（ほっぺころころ）」iOS 版配信中。',
     skipToMain: 'メインコンテンツへスキップ',
   },
   nav: {

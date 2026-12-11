@@ -2,8 +2,8 @@ import type { SiteContent } from '../types';
 
 export const ko: SiteContent = {
   meta: {
-    title: 'Oddknack — 제로에서 시작하는 인디 게임 스튜디오',
-    description: 'Oddknack은 맨바닥에서 출발한 독립 게임 스튜디오입니다. 첫 번째 오리지널 작품 Cheeky Roll을 개발하며 엉뚱한 아이디어와 짜릿한 손맛을 빚어냅니다.',
+    title: 'Oddknack — 인디 모바일 퍼즐 게임 스튜디오 | 볼빵빵 굴러요 Cheeky Roll',
+    description: 'Oddknack은 힐링 오프라인 모바일 퍼즐 게임을 만드는 인디 게임 스튜디오입니다. 첫 작품 햄스터 경로 퍼즐 Cheeky Roll(볼빵빵 굴러요) iOS 출시—120개 수제 스테이지, 시간 제한 없음.',
     skipToMain: '본문으로 건너뛰기',
   },
   nav: {

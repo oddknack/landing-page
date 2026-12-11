@@ -10,8 +10,8 @@ export const zhTwPages: SubpagePack = {
     viewGamePage: '進入 Cheeky Roll 介紹頁',
   },
   cheekyRoll: {
-    metaTitle: 'Cheeky Roll — Oddknack 首款原創獨立遊戲',
-    metaDescription: '《鼓腮滾滾》是一款直向路線解謎遊戲。選好取貨順序，撿兩顆零食變成球，把零食送到圖案相同的小屋，試試一滾連送兩家。',
+    metaTitle: '鼓腮滾滾 (Cheeky Roll) — 療癒系倉鼠路線解謎 iOS 離線手遊 | Oddknack',
+    metaDescription: '《鼓腮滾滾》(Cheeky Roll) 是一款無體力、無倒數計時的 iOS 離線倉鼠路線解謎手遊。撿滿兩顆點心變圓球一桿連送兩家小屋，暢玩 8 大世界 120 關與每日挑戰。',
     backToStudio: '返回 Oddknack 首頁',
     eyebrow: 'ODDKNACK // DEBUT GAME #01',
     statusPill: '● iOS 已上架 · Android 即將推出',

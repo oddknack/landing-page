@@ -8,6 +8,12 @@ import AppStoreDownloadDock from './AppStoreDownloadDock.astro';
 import Icon from './Icon.astro';
 import { cheekyRollMediaBase } from '../lib/cheeky-media';
 import { CHEEKY_STORE_INFO } from '../lib/cheeky-store';
+import {
+  buildCheekyRollJsonLd,
+  CHEEKY_ROLL_APPLE_APP_ID,
+  CHEEKY_ROLL_KEYWORDS,
+  CHEEKY_ROLL_OG_ALT,
+} from '../lib/seo';
 
 interface Props {
   locale: Locale;
@@ -41,6 +47,16 @@ const carouselCopy: Record<
 const carouselUi = carouselCopy[locale];
 const totalSlides = gallery.length + 1;
 const store = CHEEKY_STORE_INFO[locale];
+const breadcrumbLabel: Record<Locale, string> = {
+  'zh-cn': '面包屑导航',
+  'zh-tw': '麵包屑導覽',
+  en: 'Breadcrumb',
+  ja: 'パンくずリスト',
+  ko: '현재 위치',
+  fr: 'Fil d’Ariane',
+  es: 'Ruta de navegación',
+};
+const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
 ---
 
 <BaseLayout
@@ -49,19 +65,24 @@ const store = CHEEKY_STORE_INFO[locale];
   pagePath="cheeky-roll"
   pageTitle={game.metaTitle}
   pageDescription={game.metaDescription}
+  pageKeywords={CHEEKY_ROLL_KEYWORDS[locale]}
+  ogImage="/og/cheeky-roll-og.png"
+  ogImageAlt={CHEEKY_ROLL_OG_ALT[locale]}
+  appleAppId={CHEEKY_ROLL_APPLE_APP_ID}
+  jsonLd={gameJsonLd}
 >
   <TopRail locale={locale} content={content} pagePath="cheeky-roll" />
 
   <main id="main-content" class="game-main">
     <div class="container">
       <!-- Top Breadcrumb -->
-      <div class="crumb-row">
+      <nav class="crumb-row" aria-label={breadcrumbLabel[locale]}>
         <a href={homeHref} class="crumb-back">
           <Icon name="arrow-left" />
           <span>{game.backToStudio}</span>
         </a>
         <span class="crumb-status">{game.statusPill}</span>
-      </div>
+      </nav>
 
       <!-- Hero Game Sheet -->
       <section class="game-hero sticker-card">
@@ -71,7 +92,7 @@ const store = CHEEKY_STORE_INFO[locale];
             <div class="game-title-lockup">
               <img
                 src="/games/cheeky-roll/app-icon.webp"
-                alt="Cheeky Roll app icon"
+                alt={CHEEKY_ROLL_OG_ALT[locale]}
                 class="game-app-icon"
                 width="68"
                 height="68"
