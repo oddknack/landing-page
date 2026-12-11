@@ -2,8 +2,8 @@ import type { SiteContent } from '../types';
 
 export const es: SiteContent = {
   meta: {
-    title: 'Oddknack — Estudio de videojuegos indie desde cero',
-    description: 'Oddknack es un estudio indie que empieza desde cero. Conoce nuestro primer juego, Cheeky Roll: ideas traviesas y sensaciones táctiles hechas a mano.',
+    title: 'Oddknack — Estudio indie de juegos de puzles móviles | Cheeky Roll',
+    description: 'Oddknack es un estudio independiente de juegos móviles de puzles acogedores sin conexión. Juega a Cheeky Roll en iOS: 120 puzles de rutas de hámster hechos a mano, sin reloj ni energía.',
     skipToMain: 'Ir al contenido principal',
   },
   nav: {

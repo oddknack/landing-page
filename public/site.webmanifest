@@ -1,0 +1,26 @@
+{
+  "name": "Oddknack Studio",
+  "short_name": "Oddknack",
+  "description": "Independent mobile puzzle game studio crafting playful, cozy offline games including Cheeky Roll.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F6F4EC",
+  "theme_color": "#4A65E8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/github-avatar.png",
+      "sizes": "500x500",
+      "type": "image/png"
+    }
+  ]
+}

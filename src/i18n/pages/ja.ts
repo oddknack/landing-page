@@ -10,8 +10,8 @@ export const jaPages: SubpagePack = {
     viewGamePage: 'Cheeky Roll 詳細ページへ',
   },
   cheekyRoll: {
-    metaTitle: 'Cheeky Roll — Oddknack デビュー作品',
-    metaDescription: 'Cheeky Rollは縦画面のルートパズルです。おやつを2つ拾ってボールになり、同じマークの家へ配達しましょう。一度に2軒へ届けられるルートもあります。',
+    metaTitle: 'Cheeky Roll（ほっぺころころ）— オフライン対応ハムスターパズル iOS ゲーム | Oddknack',
+    metaDescription: 'Cheeky Roll（ほっぺころころ）は時間制限・スタミナなしの iOS オフライン対応ハムスター・ルートパズル。おやつを2つ拾ってボールになり、全8ワールド120ステージを攻略！',
     backToStudio: 'Oddknack トップへ',
     eyebrow: 'ODDKNACK // DEBUT GAME #01',
     statusPill: '● iOS 配信中 · Android まもなく',

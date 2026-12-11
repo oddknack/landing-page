@@ -10,8 +10,8 @@ export const esPages: SubpagePack = {
     viewGamePage: 'Ver página de Cheeky Roll',
   },
   cheekyRoll: {
-    metaTitle: 'Cheeky Roll — Primer juego del estudio Oddknack',
-    metaDescription: 'Cheeky Roll es un puzle de rutas en pantalla vertical. Recoge dos aperitivos para convertirte en bola, rueda hasta las casas con el símbolo correspondiente e intenta hacer dos entregas en un solo movimiento.',
+    metaTitle: 'Cheeky Roll — Juego de puzles de hámster sin conexión iOS | Oddknack',
+    metaDescription: 'Juega a Cheeky Roll en iOS: un acogedor puzle de rutas de hámster 100 % sin conexión, sin reloj ni energía. Recoge dos snacks, conviértete en bola y supera 120 niveles y retos diarios.',
     backToStudio: 'Volver a Oddknack',
     eyebrow: 'ODDKNACK // JUEGO DEBUT #01',
     statusPill: '● YA EN iOS · ANDROID MUY PRONTO',

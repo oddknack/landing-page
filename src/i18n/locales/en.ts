@@ -2,8 +2,8 @@ import type { SiteContent } from '../types';
 
 export const en: SiteContent = {
   meta: {
-    title: 'Oddknack — An Indie Game Studio Built From Scratch',
-    description: 'Oddknack is a brand-new independent game studio starting from square one. Meet our debut title, Cheeky Roll, and follow our journey from zero to one.',
+    title: 'Oddknack — Indie Mobile Puzzle Game Studio | Cheeky Roll',
+    description: 'Oddknack is an independent mobile game studio crafting cozy offline puzzle games with playful characters. Play Cheeky Roll on iOS—120 handcrafted hamster route puzzles with no timers or energy.',
     skipToMain: 'Skip to main content',
   },
   nav: {

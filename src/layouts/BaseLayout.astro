@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { DEFAULT_LOCALE, getLocaleMeta, LOCALE_LIST, localePath, type Locale, type SiteContent, type SubPage } from '../i18n';
+import { OG_LOCALE_MAP, STUDIO_KEYWORDS, STUDIO_OG_ALT } from '../lib/seo';
 
 interface Props {
   locale: Locale;
@@ -8,16 +9,51 @@ interface Props {
   pagePath?: SubPage;
   pageTitle?: string;
   pageDescription?: string;
+  pageKeywords?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+  appleAppId?: string;
+  robots?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
-const { locale, content, pagePath = '', pageTitle, pageDescription } = Astro.props;
+const {
+  locale,
+  content,
+  pagePath = '',
+  pageTitle,
+  pageDescription,
+  pageKeywords,
+  ogType = 'website',
+  ogImage = '/og/studio-og.png',
+  ogImageAlt,
+  appleAppId,
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  jsonLd,
+} = Astro.props;
 const meta = getLocaleMeta(locale);
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://oddknack.com';
 const currentPath = localePath(locale, pagePath);
+const canonicalUrl = `${siteOrigin}${currentPath}`;
 const finalTitle = pageTitle ?? content.meta.title;
 const finalDescription = pageDescription ?? content.meta.description;
+const finalKeywords = pageKeywords ?? STUDIO_KEYWORDS[locale];
+const finalOgImage = /^https?:\/\//.test(ogImage) ? ogImage : `${siteOrigin}${ogImage}`;
+const finalOgImageAlt = ogImageAlt ?? STUDIO_OG_ALT[locale];
+const ogLocale = OG_LOCALE_MAP[locale];
+const alternateOgLocales = LOCALE_LIST.filter((item) => item.slug !== locale).map((item) => OG_LOCALE_MAP[item.slug]);
+const safeJsonLd = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 const languagePaths = Object.fromEntries(LOCALE_LIST.map(({ slug }) => [slug, localePath(slug, pagePath)]));
-const detectLanguage = locale === DEFAULT_LOCALE;
+const languagePrompts: Record<Locale, { htmlLang: string; hreflang: string; prompt: string; cta: string; close: string }> = {
+  en: { htmlLang: 'en', hreflang: 'en', prompt: 'Prefer English?', cta: 'View in English', close: 'Dismiss language suggestion' },
+  'zh-cn': { htmlLang: 'zh-CN', hreflang: 'zh-Hans', prompt: '浏览简体中文版？', cta: '切换至简体中文', close: '关闭语言提示' },
+  'zh-tw': { htmlLang: 'zh-TW', hreflang: 'zh-Hant', prompt: '瀏覽繁體中文版？', cta: '切換至繁體中文', close: '關閉語言提示' },
+  ja: { htmlLang: 'ja', hreflang: 'ja', prompt: '日本語で表示しますか？', cta: '日本語に切り替える', close: '言語の案内を閉じる' },
+  ko: { htmlLang: 'ko', hreflang: 'ko', prompt: '한국어로 보시겠어요?', cta: '한국어로 전환', close: '언어 안내 닫기' },
+  fr: { htmlLang: 'fr', hreflang: 'fr', prompt: 'Voir en français ?', cta: 'Passer en français', close: 'Fermer la suggestion de langue' },
+  es: { htmlLang: 'es', hreflang: 'es', prompt: '¿Ver en español?', cta: 'Cambiar a español', close: 'Cerrar sugerencia de idioma' },
+};
 const clientPayload = JSON.stringify({
   locale,
   runtime: content.runtime,
@@ -30,8 +66,9 @@ const clientPayload = JSON.stringify({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <script define:vars={{ languagePaths, detectLanguage, defaultLocale: DEFAULT_LOCALE }}>
+    <script define:vars={{ languagePaths, languagePrompts, currentLocale: locale, defaultLocale: DEFAULT_LOCALE }}>
       const languageCookie = 'oddknack-language=';
+      const dismissKey = 'oddknack-lang-nudge-dismissed';
       const { hostname, protocol, search, hash } = window.location;
       const isAppMode = new URLSearchParams(search).get('from') === 'app';
       if (isAppMode) {
@@ -52,11 +89,18 @@ const clientPayload = JSON.stringify({
         }
       }, { capture: true });
 
-      if (detectLanguage && !isAppMode) {
-        const saved = document.cookie.split(';')
+      // SEO-safe language suggestion: never auto-redirect canonical pages; offer a 1-click zero-CLS switch bar for visitors.
+      if (!isAppMode) {
+        const readCookie = (prefix) => document.cookie.split(';')
           .map((entry) => entry.trim())
-          .find((entry) => entry.startsWith(languageCookie))
-          ?.slice(languageCookie.length);
+          .find((entry) => entry.startsWith(prefix))
+          ?.slice(prefix.length);
+
+        const saved = readCookie(languageCookie);
+        let dismissed = false;
+        try {
+          dismissed = sessionStorage.getItem(dismissKey) === '1';
+        } catch (e) {}
 
         const browserLocale = (tag) => {
           const parts = tag.toLowerCase().split('-');
@@ -66,12 +110,40 @@ const clientPayload = JSON.stringify({
           return 'zh-cn';
         };
 
-        const locale = saved && Object.hasOwn(languagePaths, saved)
-          ? saved
-          : (navigator.languages.length ? navigator.languages : [navigator.language])
+        if (!saved && !dismissed) {
+          const preferred = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
+            .filter(Boolean)
             .map(browserLocale)
-            .find((candidate) => Object.hasOwn(languagePaths, candidate)) ?? 'en';
-        if (locale !== defaultLocale) window.location.replace(languagePaths[locale] + search + hash);
+            .find((candidate) => Object.hasOwn(languagePaths, candidate))
+            ?? (currentLocale === defaultLocale ? 'en' : undefined);
+
+          if (preferred && preferred !== currentLocale && Object.hasOwn(languagePrompts, preferred)) {
+            window.addEventListener('DOMContentLoaded', () => {
+              const bar = document.getElementById('oddknack-lang-nudge');
+              const promptEl = document.getElementById('oddknack-lang-nudge-text');
+              const linkEl = document.getElementById('oddknack-lang-nudge-link');
+              const closeBtn = document.getElementById('oddknack-lang-nudge-close');
+              if (!bar || !promptEl || !linkEl || !closeBtn) return;
+
+              const copy = languagePrompts[preferred];
+              bar.lang = copy.htmlLang;
+              promptEl.textContent = copy.prompt;
+              linkEl.textContent = `${copy.cta} →`;
+              linkEl.setAttribute('href', languagePaths[preferred] + search + hash);
+              linkEl.setAttribute('hreflang', copy.hreflang);
+              linkEl.setAttribute('data-language-choice', preferred);
+              closeBtn.setAttribute('aria-label', copy.close);
+              bar.hidden = false;
+
+              closeBtn.addEventListener('click', () => {
+                bar.hidden = true;
+                try {
+                  sessionStorage.setItem(dismissKey, '1');
+                } catch (e) {}
+              });
+            }, { once: true });
+          }
+        }
       }
     </script>
     <script is:inline>
@@ -83,12 +155,47 @@ const clientPayload = JSON.stringify({
     </script>
     <title>{finalTitle}</title>
     <meta name="description" content={finalDescription} />
-    <link rel="canonical" href={`${siteOrigin}${currentPath}`} />
+    <meta name="keywords" content={finalKeywords} />
+    <meta name="robots" content={robots} />
+    <meta name="author" content="Oddknack Studio" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4EC" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14161F" />
+    {appleAppId && <meta name="apple-itunes-app" content={`app-id=${appleAppId}`} />}
+    <link rel="canonical" href={canonicalUrl} />
     {LOCALE_LIST.map((item) => (
       <link rel="alternate" hreflang={item.hreflang} href={`${siteOrigin}${localePath(item.slug, pagePath)}`} />
     ))}
     <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${localePath('en', pagePath)}`} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Oddknack Studio" />
+    <meta property="og:title" content={finalTitle} />
+    <meta property="og:description" content={finalDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    {alternateOgLocales.map((altLoc) => (
+      <meta property="og:locale:alternate" content={altLoc} />
+    ))}
+    <meta property="og:image" content={finalOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={finalOgImageAlt} />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={finalTitle} />
+    <meta name="twitter:description" content={finalDescription} />
+    <meta name="twitter:image" content={finalOgImage} />
+    <meta name="twitter:image:alt" content={finalOgImageAlt} />
+
+    <!-- Icons & Web App Manifest -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    {safeJsonLd && <script type="application/ld+json" set:html={safeJsonLd} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -99,6 +206,12 @@ const clientPayload = JSON.stringify({
   <body>
     <a class="skip-link" href="#main-content">{content.meta.skipToMain}</a>
     <slot />
+
+    <aside id="oddknack-lang-nudge" class="lang-nudge" aria-label="Language suggestion" hidden>
+      <span id="oddknack-lang-nudge-text" class="lang-nudge-text"></span>
+      <a id="oddknack-lang-nudge-link" class="lang-nudge-cta" href="/en/"></a>
+      <button type="button" id="oddknack-lang-nudge-close" class="lang-nudge-close" aria-label="Close">×</button>
+    </aside>
 
     <script id="oddknack-locale-data" type="application/json" set:html={clientPayload}></script>
 
@@ -130,5 +243,81 @@ const clientPayload = JSON.stringify({
 
   .skip-link:focus {
     top: 1rem;
+  }
+
+  .lang-nudge {
+    position: fixed;
+    inset-block-end: max(1rem, env(safe-area-inset-bottom, 0px));
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    z-index: 950;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    max-width: calc(100vw - 1.5rem);
+    padding: 0.55rem 0.65rem 0.55rem 0.95rem;
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    color: var(--fg);
+    border: 2.5px solid var(--border-ink);
+    box-shadow: 5px 5px 0 var(--hard-shadow);
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .lang-nudge[hidden],
+  :global(html[data-from='app']) .lang-nudge {
+    display: none;
+  }
+
+  .lang-nudge-text {
+    white-space: nowrap;
+  }
+
+  .lang-nudge-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.34rem 0.72rem;
+    border-radius: 9px;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    text-decoration: none;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .lang-nudge-cta:hover {
+    transform: translate(-1px, -1px);
+  }
+
+  .lang-nudge-close {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 8px;
+    border: 2px solid var(--border-ink);
+    background: var(--bg-muted);
+    color: var(--fg);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 520px) {
+    .lang-nudge {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0.6rem 0.75rem;
+      gap: 0.45rem 0.55rem;
+      font-size: 0.82rem;
+    }
   }
 </style>

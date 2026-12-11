@@ -25,7 +25,7 @@ const qrSize = variant === 'hero' ? 112 : 84;
       alt={store.qrAlt}
       width={qrSize}
       height={qrSize}
-      loading="eager"
+      loading={variant === 'hero' ? 'eager' : 'lazy'}
       decoding="async"
     />
   </a>

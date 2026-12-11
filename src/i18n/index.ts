@@ -66,7 +66,7 @@ export function getSubpageContent(locale: Locale): SubpagePack {
 export function localePath(locale: Locale, subpage: SubPage = ''): string {
   const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`;
   if (!subpage) return prefix ? `${prefix}/` : '/';
-  return `${prefix}/${subpage}`;
+  return `${prefix}/${subpage}/`;
 }
 
 export function isValidLocale(value: string | undefined): value is Locale {

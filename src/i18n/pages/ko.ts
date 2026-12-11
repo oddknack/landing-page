@@ -10,8 +10,8 @@ export const koPages: SubpagePack = {
     viewGamePage: 'Cheeky Roll 상세 보기',
   },
   cheekyRoll: {
-    metaTitle: 'Cheeky Roll — Oddknack 첫 번째 오리지널 게임',
-    metaDescription: 'Cheeky Roll은 세로 화면으로 즐기는 경로 퍼즐입니다. 간식 두 개를 주워 공으로 변한 뒤, 같은 그림이 있는 집에 한 번에 두 건을 배달해 보세요.',
+    metaTitle: 'Cheeky Roll (볼빵빵 굴러요) — 오프라인 햄스터 경로 퍼즐 iOS 게임 | Oddknack',
+    metaDescription: 'Cheeky Roll(볼빵빵 굴러요)은 시간 제한과 하트 없는 iOS 오프라인 햄스터 경로 퍼즐 게임입니다. 간식 두 개로 공이 되어 8개 월드 120개 스테이지와 데일리 퍼즐에 도전하세요.',
     backToStudio: 'Oddknack 홈으로',
     eyebrow: 'ODDKNACK // DEBUT GAME #01',
     statusPill: '● iOS 출시 · Android 곧 출시',

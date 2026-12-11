@@ -5,6 +5,13 @@ import TopRail from './TopRail.astro';
 import SignalFooter from './SignalFooter.astro';
 import Icon from './Icon.astro';
 import { SUPPORT_EMAIL } from '../lib/contact';
+import {
+  buildLegalJsonLd,
+  CHEEKY_ROLL_KEYWORDS,
+  CHEEKY_ROLL_OG_ALT,
+  STUDIO_KEYWORDS,
+  STUDIO_OG_ALT,
+} from '../lib/seo';
 
 interface Props {
   locale: Locale;
@@ -21,6 +28,10 @@ const backHref = localePath(locale, game);
 const backLabel = game ? GAME_NAMES[game] : sub.navLabels.backHome;
 const privacyHref = localePath(locale, game ? `${game}/privacy` : 'privacy');
 const termsHref = localePath(locale, game ? `${game}/terms` : 'terms');
+const legalKeywords = game === 'cheeky-roll'
+  ? `${doc.title}, ${CHEEKY_ROLL_KEYWORDS[locale]}`
+  : `${doc.title}, ${STUDIO_KEYWORDS[locale]}`;
+const legalJsonLd = buildLegalJsonLd(locale, doc, pagePath, docType, 'Oddknack', game);
 ---
 
 <BaseLayout
@@ -29,6 +40,11 @@ const termsHref = localePath(locale, game ? `${game}/terms` : 'terms');
   pagePath={pagePath}
   pageTitle={doc.metaTitle}
   pageDescription={doc.metaDescription}
+  pageKeywords={legalKeywords}
+  ogType="article"
+  ogImage={game === 'cheeky-roll' ? '/og/cheeky-roll-og.png' : '/og/studio-og.png'}
+  ogImageAlt={game === 'cheeky-roll' ? CHEEKY_ROLL_OG_ALT[locale] : STUDIO_OG_ALT[locale]}
+  jsonLd={legalJsonLd}
 >
   <TopRail locale={locale} content={content} pagePath={pagePath} />
 
