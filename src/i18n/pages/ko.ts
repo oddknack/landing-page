@@ -81,7 +81,7 @@ export const koPages: SubpagePack = {
       kicker: 'LEGAL // PRIVACY POLICY',
       title: '개인정보처리방침',
       updatedLabel: '시행 및 최종 수정일',
-      updatedDate: '2026-12-07',
+      updatedDate: '2026-12-14',
       intro:
         '이 방침은 Oddknack이 oddknack.com 방문 및 문의 관련 정보를 어떻게 처리하는지 설명합니다.',
       sections: [
@@ -91,6 +91,7 @@ export const koPages: SubpagePack = {
           paragraphs: [],
           bullets: [
             '웹사이트는 언어, 테마 및 효과음 설정을 브라우저에 저장합니다. 호스팅 서비스는 페이지 제공, 장애 조사, 보안을 위해 IP 주소, 브라우저 정보 및 요청 로그를 처리할 수 있습니다. 웹사이트는 Google Fonts를 사용하며 글꼴 요청은 Google에 전송됩니다.',
+            'Cloudflare Web Analytics로 전체 트래픽과 성능을 확인합니다. 동의한 경우에만 홈 및 게임 소개 페이지에서 Google Analytics 4를 불러옵니다. Google은 쿠키를 통해 방문, 유입 경로, 기기, 스크롤, 영상, 체험판, 스토어 클릭, 구독 완료를 측정합니다. 구독 이메일 주소는 Google Analytics로 전송하지 않습니다. 선택은 이 브라우저에 저장되며 홈 또는 게임 소개 페이지 하단의 분석 설정에서 언제든 변경할 수 있습니다.',
             '이메일로 문의하면 이메일 주소와 메시지 내용을 받습니다. 하단 양식으로 구독하면 해당 게임의 소식과 출시 안내를 보내기 위해 이메일 주소, 구독한 게임, 등록 시각을 저장합니다. 구독을 취소하려면 support@oddknack.com으로 연락해 주세요.',
           ],
         },

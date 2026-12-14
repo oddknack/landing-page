@@ -81,7 +81,7 @@ export const frPages: SubpagePack = {
       kicker: 'LEGAL // POLITIQUE DE CONFIDENTIALITÉ',
       title: 'Politique de confidentialité',
       updatedLabel: 'En vigueur / Dernière mise à jour',
-      updatedDate: '2026-12-07',
+      updatedDate: '2026-12-14',
       intro:
         'Cette politique explique comment Oddknack traite les données de visite et de contact sur oddknack.com.',
       sections: [
@@ -91,6 +91,7 @@ export const frPages: SubpagePack = {
           paragraphs: [],
           bullets: [
             'Le site enregistre vos préférences de langue, de thème et de son dans votre navigateur. Les services d’hébergement peuvent traiter les adresses IP, des informations sur le navigateur et les journaux de requêtes pour fournir et sécuriser le site et diagnostiquer les incidents. Le site utilise Google Fonts, qui reçoit les requêtes de polices.',
+            'Cloudflare Web Analytics mesure le trafic global et les performances. Avec votre accord, les pages d’accueil et de présentation du jeu chargent Google Analytics 4. Google utilise des cookies pour mesurer les visites, sources, appareils, défilements, vidéos, démos, clics vers la boutique et abonnements confirmés. Nous ne transmettons pas votre adresse e-mail à Google Analytics. Votre choix est enregistré dans ce navigateur et modifiable à tout moment dans « Préférences de mesure » en bas de ces pages.',
             'Si vous nous contactez par e-mail, nous recevons votre adresse et le contenu de votre message. Si vous vous inscrivez via le formulaire en bas de page, nous conservons votre adresse, le jeu choisi et la date d’inscription pour vous envoyer les nouvelles et annonces de sortie de ce jeu. Pour vous désinscrire, écrivez à support@oddknack.com.',
           ],
         },

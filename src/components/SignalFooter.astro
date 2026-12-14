@@ -1,4 +1,6 @@
 ---
+import SiteAnalytics from './SiteAnalytics.astro';
+import { consent } from '../i18n/analytics';
 import { GAME_NAMES, getSubpageContent, LOCALE_LIST, localePath, type GameSlug, type Locale, type SiteContent, type SubPage } from '../i18n';
 import { studioCopy } from '../i18n/studio';
 import { STUDIO_CHANNELS, SUPPORT_EMAIL } from '../lib/contact';
@@ -22,6 +24,7 @@ interface Props {
 
 const { locale, content, pagePath = '', game } = Astro.props;
 const { footer, runtime } = content;
+const measure = pagePath === '' || pagePath === 'cheeky-roll';
 const studioFooter = pagePath === '' || pagePath === 'cheeky-roll' || game === 'cheeky-roll';
 const studio = studioCopy[locale];
 const { navLabels } = getSubpageContent(locale);
@@ -115,6 +118,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
           ))}
         </div>
         <nav class="footer-legal-links" aria-label={navLabels.legalHeading}>
+          {measure && <button type="button" id="analytics-settings" hidden>{consent[locale][3]}</button>}
           {studioFooter && <a href={`mailto:${SUPPORT_EMAIL}`}>{studio.support}</a>}
           <a href={localePath(locale, gamePath)} class:list={{ 'is-current': pagePath === gamePath }} aria-current={pagePath === gamePath ? 'page' : undefined}>{gameLabel}</a>
           <span aria-hidden="true">·</span>
@@ -142,6 +146,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     </div>
   </div>
 </footer>
+{measure && <SiteAnalytics locale={locale} page={pagePath} />}
 
 <script>
   import { fmt, getClientRuntime } from '../lib/i18n-client';
@@ -270,6 +275,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
       if (!response.ok || (await response.json()).data?.subscribed !== true) {
         throw new Error('Subscription was not saved');
       }
+      document.dispatchEvent(new Event('oddknack:subscribed'));
       sfx.playStamp();
       sfx.recordInteraction();
       showSubscriptionFeedback(fmt(rt.emailStamped, { email }), 'ok');
@@ -288,6 +294,16 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
 </script>
 
 <style>
+  #analytics-settings {
+    cursor: pointer;
+    font: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    text-decoration: underline;
+  }
+
   .signal-challenge {
     flex-basis: 100%;
   }

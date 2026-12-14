@@ -81,7 +81,7 @@ export const jaPages: SubpagePack = {
       kicker: 'LEGAL // PRIVACY POLICY',
       title: 'プライバシーポリシー',
       updatedLabel: '施行・最終更新日',
-      updatedDate: '2026-12-07',
+      updatedDate: '2026-12-14',
       intro:
         '本ポリシーは、Oddknack が oddknack.com の閲覧やお問い合わせに関する情報をどのように取り扱うかを説明します。',
       sections: [
@@ -91,6 +91,7 @@ export const jaPages: SubpagePack = {
           paragraphs: [],
           bullets: [
             'サイトは言語、テーマ、効果音の設定をブラウザに保存します。ホスティングサービスは、ページの提供、障害調査およびセキュリティ確保のため、IP アドレス、ブラウザ情報、リクエストログを処理する場合があります。サイトは Google Fonts を使用し、フォントのリクエストを Google に送信します。',
+            'サイトの利用状況と性能の集計に Cloudflare Web Analytics を使用します。同意がある場合に限り、ホームとゲーム紹介ページで Google Analytics 4 を読み込みます。Google は Cookie を使い、訪問、流入元、端末、スクロール、動画、体験版、ストアへのクリック、購読完了を計測します。購読用メールアドレスは Google Analytics に送りません。選択はこのブラウザに保存され、ホームまたはゲーム紹介ページ下部の「解析設定」でいつでも変更できます。',
             'メールでお問い合わせいただくと、メールアドレスと本文を受け取ります。フッターのフォームから登録すると、対象ゲームの開発情報やリリースのお知らせをお届けするため、メールアドレス、登録したゲーム、登録日時を保存します。配信停止は support@oddknack.com までご連絡ください。',
           ],
         },

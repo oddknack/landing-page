@@ -81,7 +81,7 @@ export const enPages: SubpagePack = {
       kicker: 'LEGAL // PRIVACY POLICY',
       title: 'Privacy Policy',
       updatedLabel: 'Effective & Last Updated',
-      updatedDate: '2026-12-07',
+      updatedDate: '2026-12-14',
       intro:
         'This policy explains how Oddknack handles visitor and contact information on oddknack.com.',
       sections: [
@@ -91,6 +91,7 @@ export const enPages: SubpagePack = {
           paragraphs: [],
           bullets: [
             'The site saves language, theme and sound preferences in your browser. Hosting services may process IP addresses, browser details and request logs to serve and secure the site and investigate faults. The site loads typefaces from Google Fonts, which receives font requests.',
+            'We use Cloudflare Web Analytics for overall traffic and performance. Only with your permission do the home and game pages load Google Analytics 4. Google uses cookies to measure visits, sources, devices, scrolling, videos, demos, store clicks and successful subscriptions. We do not send subscription email addresses to Google Analytics. We store your choice in this browser. Change it any time in Analytics settings at the bottom of the home or game page.',
             'If you email us, we receive your address and the contents of your message. If you subscribe through the footer form, we store your email address, the game you subscribed to and the signup time so we can send updates and release announcements for that game. To unsubscribe, email support@oddknack.com.',
           ],
         },
