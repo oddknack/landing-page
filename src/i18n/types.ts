@@ -15,45 +15,6 @@ export interface LocaleMeta {
   path: string;
 }
 
-export interface HeroSticker {
-  id: string;
-  label: string;
-  sub?: string;
-  bg: string;
-  fg: string;
-  shape: 'pill' | 'tag' | 'ticket';
-  x: string;
-  y: string;
-  rot: number;
-}
-
-export interface ManifestoPillar {
-  index: string;
-  en: string;
-  title: string;
-  body: string;
-  stamp: string;
-  accent: string;
-  tilt: string;
-}
-
-export interface StudioNote {
-  id: string;
-  date: string;
-  metric: string;
-  title: string;
-  summary: string;
-  details: string[];
-}
-
-export interface StudioMilestone {
-  step: string;
-  tag: string;
-  title: string;
-  desc: string;
-  state: 'done' | 'active' | 'next';
-}
-
 export interface RuntimeStrings {
   sfxOn: string;
   sfxOff: string;
@@ -98,92 +59,7 @@ export interface SiteContent {
     langButtonTitle: string;
     langPanelAria: string;
   };
-  hero: {
-    barLeft: string;
-    barStudio: string;
-    logoAria: string;
-    stickerAriaPrefix: string;
-    headlineBefore: string;
-    headlineHighlight: string;
-    headlineAfter: string;
-    subLine1: string;
-    subLine2Lead: string;
-    subLine2Strong: string;
-    ctaGame: string;
-    ctaAbout: string;
-    ctaResetStickers: string;
-    specs: [
-      { key: string; text: string },
-      { key: string; text: string },
-      { key: string; text: string },
-      { key: string; text: string },
-    ];
-    stickers: HeroSticker[];
-  };
-  marquee: {
-    ariaLabel: string;
-    items: string[];
-  };
-  about: {
-    kicker: string;
-    title: string;
-    lead: string;
-    storyTitle: string;
-    storyParagraphs: string[];
-    equationOdd: string;
-    equationOddDesc: string;
-    equationKnack: string;
-    equationKnackDesc: string;
-    facts: { k: string; v: string }[];
-    journeyTitle: string;
-    journeyBadge: string;
-    milestones: StudioMilestone[];
-  };
-  debut: {
-    kicker: string;
-    title: string;
-    lead: string;
-    badgeDebut: string;
-    statusPill: string;
-    posterTag: string;
-    posterSub: string;
-    posterNote: string;
-    gameName: string;
-    tagline: string;
-    description: string;
-    cheekyLabel: string;
-    cheekyText: string;
-    rollLabel: string;
-    rollText: string;
-    roadmapLabel: string;
-    roadmapSteps: { label: string; state: 'done' | 'active' | 'next' }[];
-    openBriefBtn: string;
-    followBtn: string;
-    brief: {
-      kicker: string;
-      title: string;
-      closeAria: string;
-      metaRoleLabel: string;
-      metaRoleValue: string;
-      metaStatusLabel: string;
-      metaStatusValue: string;
-      metaPlatformLabel: string;
-      metaPlatformValue: string;
-      highlightsTitle: string;
-      highlights: string[];
-      cta: string;
-    };
-  };
-  manifesto: {
-    kicker: string;
-    title: string;
-    lead: string;
-    pillars: ManifestoPillar[];
-    notesKicker: string;
-    notesTitle: string;
-    notesSerial: string;
-    notes: StudioNote[];
-  };
+  debut: { description: string };
   footer: {
     kicker: string;
     title: string;
@@ -227,7 +103,7 @@ export interface CheekyRollPageContent {
   ctaPress: string;
   facts: { k: string; v: string }[];
   pillarsHeading: string;
-  pillars: { num: string; title: string; body: string; accent: string }[];
+  pillars: { num: string; title: string; body: string }[];
   galleryHeading: string;
   gallerySub: string;
   galleryVideoLabel: string;
