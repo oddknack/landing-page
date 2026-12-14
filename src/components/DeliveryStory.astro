@@ -7,7 +7,7 @@ const { locale } = Astro.props;
 const rules = guide[locale];
 const steps = [[rules.walk, rules.tap], [rules.roll, rules.swipe], [sceneLabels[locale][2], rules.delivery]];
 ---
-<section id="story" aria-labelledby="story-title">
+<section id="story" tabindex="-1" aria-labelledby="story-title">
   <div class="stage" style={{backgroundImage:'url('+studioMedia+'/bg-meadow.webp)'}}>
     <h2 id="story-title">{rules.heading}</h2>
     <div class="track" aria-hidden="true">

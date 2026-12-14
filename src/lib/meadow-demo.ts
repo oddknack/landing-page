@@ -40,14 +40,17 @@ if (game) {
     if (active !== index) return;
     busy = true;
     const board = boards[index];
-    const duration = reduced.matches ? 90 : index === 2 ? 1350 : 800;
+    const duration = reduced.matches ? 90 : [1000, 1080, 1400][index];
     board.style.setProperty('--play-time', duration + 'ms');
     board.classList.add('playing');
-    if (index === 2) {
-      cue('sfx-roll');
-      if (!reduced.matches) timers.push(window.setTimeout(() => cue('sfx-deliver'), duration * 0.59));
-    } else {
-      cue('sfx-pickup', index ? 1.13 : 1);
+    if (!reduced.matches) {
+      if (index === 1) cue('sfx-roll');
+      if (index === 0) {
+        timers.push(window.setTimeout(() => cue('sfx-pickup'), duration * 0.38));
+        timers.push(window.setTimeout(() => cue('sfx-pickup', 1.13), duration * 0.78));
+      } else {
+        timers.push(window.setTimeout(() => cue('sfx-deliver'), duration * (index === 1 ? 0.55 : 0.87)));
+      }
     }
     timers.push(
       window.setTimeout(() => {
@@ -78,39 +81,37 @@ if (game) {
       run(i);
     });
     board.addEventListener('click', (e) => {
-      if (i === 2 && e.detail > 0 && invalidSwipe) return;
-      if (i < 2 && e.detail > 0) {
-        const rect = board.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) * 420) / rect.width;
-        const y = ((e.clientY - rect.top) * 210) / rect.height;
-        if (Math.hypot(x - (i === 0 ? 82 : 146), y - 82) > 49) return;
+      if (i === 1 && e.detail > 0 && invalidSwipe) return;
+      if (active !== 3 && i !== 1 && e.detail > 0) {
+        const rect = board.querySelector('.pulse')!.getBoundingClientRect();
+        if (Math.hypot(e.clientX - rect.x - rect.width / 2, e.clientY - rect.y - rect.height / 2) > rect.width * 0.72) return;
       }
       run(i);
     });
   });
-  const end = boards[2];
+  const swipe = boards[1];
   let start: { x: number; y: number } | null = null;
-  end.addEventListener('pointerdown', (e) => {
+  swipe.addEventListener('pointerdown', (e) => {
     invalidSwipe = false;
-    if (!e.isPrimary || active !== 2) return;
-    end.setPointerCapture(e.pointerId);
+    if (!e.isPrimary || active !== 1) return;
+    swipe.setPointerCapture(e.pointerId);
     start = { x: e.clientX, y: e.clientY };
   });
-  end.addEventListener('pointercancel', () => {
+  swipe.addEventListener('pointercancel', () => {
     start = null;
   });
-  end.addEventListener('pointerup', (e) => {
+  swipe.addEventListener('pointerup', (e) => {
     if (!start || !e.isPrimary) return;
     const dx = e.clientX - start.x;
     const dy = Math.abs(e.clientY - start.y);
     start = null;
-    if (dx > 25 && dx > dy) run(2);
+    if (dx > 25 && dx > dy) run(1);
     else invalidSwipe = Math.max(Math.abs(dx), dy) > 12;
   });
-  end.addEventListener('keydown', (e) => {
+  swipe.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      run(2);
+      run(1);
     }
   });
 }
