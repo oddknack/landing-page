@@ -6,6 +6,7 @@ import { guide } from '../i18n/cheeky-guide';
 import { cheekyRollMediaBase, studioMedia, trailer, worldClips } from '../lib/cheeky-media';
 import CheekyTrailer from './CheekyTrailer.astro';
 import CheekyActions from './CheekyActions.astro';
+import ProductHuntBadge from './ProductHuntBadge.astro';
 interface Props {
   locale: Locale;
 }
@@ -66,7 +67,10 @@ const details = localePath(locale, 'cheeky-roll');
         <b>{c.game}</b>
         {c.features}
       </span>
-      <a href={trailer} data-video-title={c.tour} aria-haspopup="dialog" aria-controls="trailer">{c.trailer}</a>
+      <div class="row-actions">
+        <a href={trailer} data-video-title={c.tour} aria-haspopup="dialog" aria-controls="trailer">{c.trailer}</a>
+        <ProductHuntBadge size="compact" loading="lazy" />
+      </div>
     </div>
   </section>
   <section id="notes">
@@ -350,6 +354,12 @@ const details = localePath(locale, 'cheeky-roll');
     margin-top: 24px;
     font-size: 15px;
     color: var(--fg-muted);
+  }
+  .row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
   }
   .row a {
     color: var(--blue);
