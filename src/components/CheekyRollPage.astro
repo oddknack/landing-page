@@ -1,8 +1,7 @@
 ---
-import { getSiteContent, getSubpageContent, type Locale } from '../i18n';
+import { getSiteContent, getSubpageContent, localePath, type Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DeliveryStory from './DeliveryStory.astro';
-import TopRail from './TopRail.astro';
 import SignalFooter from './SignalFooter.astro';
 import MeadowSound from './MeadowSound.astro';
 import CheekyStep from './CheekyStep.astro';
@@ -69,9 +68,11 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
   appleAppId={CHEEKY_ROLL_APPLE_APP_ID}
   jsonLd={gameJsonLd}
 >
-  <TopRail locale={locale} content={content} pagePath="cheeky-roll">
-    <MeadowSound slot="controls" locale={locale} />
-  </TopRail>
+  <a class="studio-return" href={localePath(locale, '')}>
+    <Icon name="arrow-left" size="16px" />
+    {game.backToStudio}
+  </a>
+  <div class="sound-control"><MeadowSound locale={locale} /></div>
 
   <main id="main-content" class="game-main">
       <section class="game-hero">
@@ -385,28 +386,37 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     border-radius: 22px;
     box-shadow: 0 4px var(--hard-shadow);
   }
-  :global(body:has(.game-main) #site-header) {
-    position: fixed;
-    inset-inline: 0;
-    --rail-progress: 1;
+  :global(html:has(.game-main)) {
+    scroll-padding-top: 0;
   }
-  :global(body:has(.game-main) #site-header::before) {
-    background: light-dark(#fff4dced, #24202aed);
-    backdrop-filter: blur(14px);
-    opacity: var(--rail-progress);
+  .studio-return,
+  .sound-control {
+    top: calc(clamp(14px, 2vw, 30px) + env(safe-area-inset-top, 0px));
+    z-index: 30;
+    border-radius: 999px;
+    box-shadow: 0 2px 12px #48280818;
   }
-  :global(body:has(.game-main) #site-header::after) {
-    content: '';
+  .studio-return {
     position: absolute;
-    inset: 0 0 -48px;
-    z-index: -2;
-    background: linear-gradient(light-dark(#fff3dacc, #1e1425ec), transparent);
-    opacity: calc(1 - var(--rail-progress));
+    left: max(clamp(14px, 2.5vw, 44px), env(safe-area-inset-left));
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 15px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #352214;
+    background: #fffaf0df;
+    text-decoration: none;
   }
-  @media (max-width: 354px) {
-    :global(body:has(.game-main) #site-header .brand-label) {
-      display: none;
-    }
+  .studio-return:hover {
+    background: white;
+  }
+  .sound-control {
+    position: fixed;
+    right: max(clamp(14px, 2.5vw, 44px), env(safe-area-inset-right));
+    display: grid;
   }
   .media-tools,
   .down {

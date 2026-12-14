@@ -18,8 +18,8 @@ const [on, off] = sceneLabels[Astro.props.locale];
     background: var(--bg-elevated);
     color: var(--fg);
     border: 1.5px solid var(--border-subtle);
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     box-sizing: border-box;
     padding: 0;
     flex: none;
@@ -29,7 +29,4 @@ const [on, off] = sceneLabels[Astro.props.locale];
   button:hover { border-color: currentColor; }
   button[aria-pressed='true'] { background: #354ee3; color: white; }
   [aria-pressed='true'] .muted, [aria-pressed='false'] .playing { display: none; }
-  @media (max-width: 640px) {
-    button[data-game-sound] { width: 40px; height: 40px; }
-  }
 </style>
