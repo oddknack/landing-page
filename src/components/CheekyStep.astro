@@ -1,0 +1,311 @@
+---
+import { cheekyRollMediaBase, studioMedia } from '../lib/cheeky-media';
+import type { Locale } from '../i18n';
+
+interface Props { index: number; locale: Locale; title: string }
+const { index, locale, title } = Astro.props;
+const replay: Record<Locale,string> = {
+  'zh-cn': '重播', 'zh-tw': '重播', en: 'Replay', ja: 'もう一度', ko: '다시 보기', fr: 'Revoir', es: 'Repetir',
+};
+const x = index === 0 ? 82 : 146;
+const hedge = studioMedia + '/tile-hedge-meadow.webp';
+---
+<button type="button" class="step-demo" data-step={index} aria-label={`${replay[locale]} · ${title}`} title={replay[locale]}>
+  <svg viewBox="0 0 420 210" aria-hidden="true">
+    <rect width="420" height="210" fill="#abdb48" />
+    {[-14,50,114,178,242,306,370].map(left => (
+      <image href={hedge} x={left} y="-14" width="65" height="65"/>
+    ))}
+    {[[-14,50],[370,50],[-14,114],[114,114],[178,114],[242,114],[306,114],[370,114],[50,178]].map(([left,top])=>(
+      <image href={hedge} x={left} y={top} width="65" height="65"/>
+    ))}
+    <path d="M50 50H370V114H114V178H50Z" fill="#f3d6a0" stroke="#b98b50" stroke-width="3"/>
+    {[82,146,210,274,338].map(cx=>(
+      <rect x={cx-30} y="52" width="60" height="60" rx="9" fill="#ffe9bf" stroke="#fff5d7" stroke-width="2"/>
+    ))}
+    <rect x="52" y="116" width="60" height="60" rx="9" fill="#ffe9bf" stroke="#fff5d7" stroke-width="2"/>
+    <image href={studioMedia+'/nest-strawberry.webp'} x="244" y="50" width="60" height="60"/>
+    <image href={studioMedia+'/nest-blueberry.webp'} x="308" y="50" width="60" height="60"/>
+    {index < 2 && <image class:list={{ snack:index===1 }} href={studioMedia+'/snack-blueberry.webp'} x="126" y="60" width="40" height="44"/>}
+    {index === 0 && <image class="snack" href={studioMedia+'/snack-strawberry.webp'} x="59" y="59" width="46" height="46"/>}
+    {index === 2 && <path class="route" d="M175 82H317M303 69L317 82L303 95" fill="none" stroke="#334bd6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />}
+    {index < 2 && <g class="walk">
+      <image href={studioMedia+'/hamster-slim-front.webp'} x="52" y={index===0 ? 115 : 51} width="60" height="62"/>
+    </g>}
+    {index > 0 && <g class="ball">
+      <image href={cheekyRollMediaBase+'/hamster-ball-front.webp'} x="114" y="50" width="64" height="64"/>
+    </g>}
+    <g transform={`translate(${x} 82)`}>
+      <circle class="pulse" r="27" fill="none" stroke="#f90" stroke-width="5" />
+      <g class="pointer">
+        <path d="M0 33V4a6 6 0 0 1 12 0v15a6 6 0 0 1 10 2a6 6 0 0 1 10 3q10-3 10 7v8q0 8-9 16H10L-9 37q-6-10 3-10Z" fill="#fff" stroke="#392616" stroke-linejoin="round" stroke-width="3.5"/>
+      </g>
+    </g>
+    {index===2 && [274,338].map((cx,i)=>(
+      <g transform={`translate(${cx} 41)`}>
+        <g class={i ? 'check second' : 'check'}>
+          <circle r="17" fill="#138640" stroke="white" stroke-width="3"/>
+          <path d="M-8 0L-2 6L9-6" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+    ))}
+  </svg>
+  <span aria-hidden="true">↻</span>
+</button>
+
+<script>
+  const demos = Array.from(document.querySelectorAll<HTMLButtonElement>('.step-demo'));
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter(e => e.intersectionRatio >= 0.55);
+    visible.forEach(({ target }, i) => {
+      observer.unobserve(target);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const demo = target as HTMLButtonElement;
+        demo.style.setProperty('--delay', i * 1.1 + 's');
+        demo.classList.add('playing');
+      }
+    });
+  }, { threshold: 0.55 });
+  for (const demo of demos) {
+    // Restore the starting position so the pickup targets stay visible after playback.
+    demo.querySelector('.pointer')?.addEventListener('animationend', () => {
+      demo.classList.remove('playing');
+    });
+    observer.observe(demo);
+    demo.addEventListener('click', () => {
+      observer.unobserve(demo);
+      demo.classList.remove('playing');
+      demo.style.setProperty('--delay', '0s');
+      void demo.offsetWidth;
+      demo.classList.add('playing');
+    });
+  }
+</script>
+<style>
+  .step-demo {
+    display: block;
+    position: relative;
+    background: #abdb48;
+    border: none;
+    padding: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .step-demo svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .step-demo span {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: white;
+    background: #151721cc;
+    font: 22px/1 system-ui;
+  }
+  .step-demo:hover span,
+  .step-demo:focus-visible span {
+    background: #334bd6;
+  }
+  .ball,
+  .snack {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .check,
+  [data-step='1'] .ball {
+    opacity: 0;
+  }
+  .playing :is(.pointer, .pulse, .snack, .walk, .ball, .route, .check) {
+    animation: var(--move) 3s ease-in-out var(--delay, 0s) both;
+  }
+  .pointer {
+    --move: tap;
+  }
+  .pulse {
+    --move: ripple;
+  }
+  .snack {
+    --move: collect;
+  }
+  .walk {
+    --move: up;
+  }
+  [data-step='1'] .walk {
+    --move: right;
+  }
+  .ball {
+    --move: puff;
+  }
+  [data-step='2'] .pointer {
+    --move: swipe;
+  }
+  [data-step='2'] .ball {
+    --move: roll;
+  }
+  .route {
+    --move: fade;
+  }
+  .check {
+    --move: tick;
+  }
+  .check.second {
+    --move: done;
+  }
+  @keyframes tap {
+    0%,
+    10% {
+      transform: translate(10px, 8px);
+    }
+    24% {
+      transform: scale(0.8);
+    }
+    37%,
+    100% {
+      opacity: 0;
+      transform: translate(8px, 12px);
+    }
+  }
+  @keyframes ripple {
+    0%,
+    16% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    22% {
+      opacity: 1;
+    }
+    42%,
+    100% {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+  @keyframes collect {
+    0%,
+    40% {
+      transform: scale(1);
+    }
+    55%,
+    100% {
+      transform: scale(0);
+    }
+  }
+  @keyframes up {
+    0%,
+    30% {
+      transform: translateY(0);
+    }
+    55%,
+    100% {
+      transform: translateY(-64px);
+    }
+  }
+  @keyframes right {
+    0%,
+    30% {
+      transform: none;
+    }
+    54% {
+      opacity: 1;
+      transform: translateX(64px);
+    }
+    58%,
+    100% {
+      opacity: 0;
+      transform: translateX(64px);
+    }
+  }
+  @keyframes puff {
+    0%,
+    52% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    64% {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+    75%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes swipe {
+    0%,
+    15% {
+      transform: translateX(0);
+    }
+    36% {
+      opacity: 1;
+      transform: translateX(120px);
+    }
+    43%,
+    100% {
+      opacity: 0;
+      transform: translateX(146px);
+    }
+  }
+  @keyframes fade {
+    0%,
+    32% {
+      opacity: 1;
+    }
+    46%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes roll {
+    0%,
+    35% {
+      transform: none;
+    }
+    78%,
+    100% {
+      transform: translateX(192px) rotate(360deg);
+    }
+  }
+  @keyframes tick {
+    0%,
+    59% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    68% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    75%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes done {
+    0%,
+    74% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    82% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    90%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

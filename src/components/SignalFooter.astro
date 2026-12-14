@@ -22,7 +22,7 @@ interface Props {
 
 const { locale, content, pagePath = '', game } = Astro.props;
 const { footer, runtime } = content;
-const studioFooter = pagePath === '' || pagePath === 'cheeky-roll';
+const studioFooter = pagePath === '' || pagePath === 'cheeky-roll' || game === 'cheeky-roll';
 const studio = studioCopy[locale];
 const { navLabels } = getSubpageContent(locale);
 const gamePath = game ?? 'cheeky-roll';

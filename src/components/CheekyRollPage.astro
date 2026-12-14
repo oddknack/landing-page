@@ -3,6 +3,7 @@ import { getSiteContent, getSubpageContent, localePath, type Locale } from '../i
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopRail from './TopRail.astro';
 import SignalFooter from './SignalFooter.astro';
+import CheekyStep from './CheekyStep.astro';
 import CheekyTrailer from './CheekyTrailer.astro';
 import { CHEEKY_STORE_INFO } from '../lib/cheeky-store';
 import CheekyActions from './CheekyActions.astro';
@@ -25,7 +26,6 @@ const { locale } = Astro.props;
 const content = getSiteContent(locale);
 const sub = getSubpageContent(locale);
 const game = sub.cheekyRoll;
-const steps = ['tap', 'roll', 'deliver'];
 const features = CHEEKY_STORE_INFO[locale].featureChips;
 const homeHref = localePath(locale, '');
 const gameplayVideoUrl = `${cheekyRollMediaBase}/gameplay-demo-en.mp4`;
@@ -108,7 +108,7 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
         <div class="cr-pillars">
           {game.pillars.map((p, idx) => (
             <article class="cr-pillar sticker-card" style={`--acc:${p.accent};`}>
-              <img class="step-image" src={`${studioMedia}/step-${steps[idx]}.webp`} alt="" width="540" height="270" />
+              <CheekyStep index={idx} locale={locale} title={p.title} />
               <h3><span class={`cr-num ${idx === 0 ? 'cr-num--light' : ''}`}>{p.num}</span>{p.title}</h3>
               <p>{p.body}</p>
             </article>
@@ -525,13 +525,6 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     .route-tip p {
       font-size: 15px;
     }
-  }
-  .step-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 13px;
-    margin-bottom: 8px;
   }
   @media (max-width: 920px) {
     .features {
