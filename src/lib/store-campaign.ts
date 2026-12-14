@@ -18,7 +18,12 @@ if (campaign) {
   // Preserve the channel when a visitor goes from the studio to the game.
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
     const dest = new URL(link.href);
-    if (dest.origin !== location.origin || !dest.pathname.endsWith('/cheeky-roll/') || dest.pathname === location.pathname) continue;
+    if (
+      dest.origin !== location.origin ||
+      !dest.pathname.endsWith('/cheeky-roll/') ||
+      dest.pathname === location.pathname
+    )
+      continue;
     dest.searchParams.set('utm_source', campaign);
     dest.searchParams.set('utm_medium', campaign === 'producthunt' ? 'launch' : 'social');
     dest.searchParams.set('utm_campaign', 'cheeky_roll');

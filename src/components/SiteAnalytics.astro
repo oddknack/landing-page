@@ -48,6 +48,14 @@ const [prompt, allow, decline, settings] = consent[locale];
   }
   button:hover { border-color: #5265da; }
   @media (max-width: 840px) {
+    aside:not([hidden]):not([data-edit]) {
+      position: static;
+      margin: 14px auto;
+      width: min(100%, 420px);
+      text-align: start;
+      box-shadow: none;
+    }
+    aside:not([hidden])[data-edit] { bottom: max(40px, env(safe-area-inset-bottom)); }
     :global(body:has(#analytics-choice:not([hidden])) .lang-nudge) { display: none; }
   }
 </style>
