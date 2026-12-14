@@ -69,7 +69,9 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
   appleAppId={CHEEKY_ROLL_APPLE_APP_ID}
   jsonLd={gameJsonLd}
 >
-  <TopRail locale={locale} content={content} pagePath="cheeky-roll" />
+  <TopRail locale={locale} content={content} pagePath="cheeky-roll">
+    <MeadowSound slot="controls" locale={locale} />
+  </TopRail>
 
   <main id="main-content" class="game-main">
       <section class="game-hero">
@@ -80,7 +82,6 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
           <p>{game.overview[0]}</p>
           <CheekyActions locale={locale} />
           <div class="media-tools">
-            <MeadowSound locale={locale} />
             <a class="watch" href={`${cheekyRollMediaBase}/clip-intro.mp4`} data-video-title={rules.intro} data-portrait aria-haspopup="dialog" aria-controls="trailer">
               <span aria-hidden="true">▶</span>{copy.video} · 0:09
             </a>
@@ -97,7 +98,6 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
           <div class="field">
             <div class="field-controls">
               <strong>LEVEL 01</strong>
-              <MeadowSound locale={locale} />
             </div>
             {game.pillars.map((p, idx) => <CheekyStep index={idx} title={p.title} />)}
             <div class="game-status">
@@ -232,7 +232,6 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
         </div>
       </section>
     </div>
-    <div class="floating-sound" hidden><MeadowSound locale={locale} /></div>
   </main>
 
   <SignalFooter locale={locale} content={content} pagePath="cheeky-roll" game="cheeky-roll" />
@@ -386,13 +385,28 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     border-radius: 22px;
     box-shadow: 0 4px var(--hard-shadow);
   }
-  .floating-sound {
+  :global(body:has(.game-main) #site-header) {
     position: fixed;
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(14px, env(safe-area-inset-bottom));
-    z-index: 30;
-    border-radius: 28px;
-    box-shadow: 0 3px 12px #0d123c30;
+    inset-inline: 0;
+    --rail-progress: 1;
+  }
+  :global(body:has(.game-main) #site-header::before) {
+    background: light-dark(#fff4dced, #24202aed);
+    backdrop-filter: blur(14px);
+    opacity: var(--rail-progress);
+  }
+  :global(body:has(.game-main) #site-header::after) {
+    content: '';
+    position: absolute;
+    inset: 0 0 -48px;
+    z-index: -2;
+    background: linear-gradient(light-dark(#fff3dacc, #1e1425ec), transparent);
+    opacity: calc(1 - var(--rail-progress));
+  }
+  @media (max-width: 354px) {
+    :global(body:has(.game-main) #site-header .brand-label) {
+      display: none;
+    }
   }
   .media-tools,
   .down {
@@ -434,7 +448,8 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     }
   }
   .game-hero {
-    min-height: calc(100svh - 76px);
+    min-height: 100svh;
+    padding-top: calc(76px + env(safe-area-inset-top, 0px));
     display: flex;
     align-items: center;
     padding-bottom: 75px;
@@ -492,16 +507,15 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     gap: 9px;
     align-items: center;
     text-decoration: none;
-    color: white;
-    background: #201611dc;
-    border: 1px solid #fff9;
+    color: #452b1a;
     padding: 11px 18px;
     border-radius: 30px;
     font-size: 14px;
     font-weight: 700;
   }
   .watch:hover {
-    background: #334de0;
+    color: #334de0;
+    text-decoration: underline;
   }
   .features {
     display: grid;
@@ -749,16 +763,16 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
   }
   @media (max-width: 800px) {
     .game-main .game-hero {
-      padding-top: clamp(240px, 42svh, 520px);
-      min-height: calc(100svh - 62px);
+      padding-top: clamp(275px, 46svh, 535px);
     }
     .sunset {
-      height: clamp(285px, 50svh, 600px);
+      height: clamp(315px, 54svh, 620px);
       object-position: 86% center;
+      mask-image: linear-gradient(black 76%, transparent 99%);
     }
     .game-hero:before {
       background: linear-gradient(transparent 65%, #fff0cb 99%);
-      height: clamp(285px, 50svh, 600px);
+      height: clamp(315px, 54svh, 620px);
     }
     .hero-copy {
       width: 100%;

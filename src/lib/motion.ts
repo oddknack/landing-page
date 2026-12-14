@@ -73,18 +73,19 @@ export function playStickerSettle(inner: Element): void {
  * Initialize all page-wide Motion spring choreographies, scroll links, and micro-interactions.
  */
 export function initStudioMotion(): void {
-  if (prefersReduced()) return;
-
+  const reduced = prefersReduced();
   const header = document.getElementById('site-header');
-  if (header) {
-    let previous = 0;
+  if (header && (!reduced || document.querySelector('.game-main'))) {
+    let previous = -1;
     scroll((_, { y }) => {
       const progress = Math.max(0, Math.min(1, y.current / 120));
       if (progress === previous) return;
       previous = progress;
-      header.style.setProperty('--rail-progress', String(1 - (1 - progress) ** 2));
+      header.style.setProperty('--rail-progress', String(reduced ? Number(progress > 0) : 1 - (1 - progress) ** 2));
     });
   }
+
+  if (reduced) return;
 
   // 1. Hero Entrance Choreography
   const mascotSpring = document.getElementById('hero-mascot-spring');
