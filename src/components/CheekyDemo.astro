@@ -1,29 +1,28 @@
 ---
 import type { Locale } from '../i18n';
+import { CHEEKY_ITCH_DEMO_URL, CHEEKY_STORE_INFO } from '../lib/cheeky-store';
 
 interface Props {
   locale: Locale;
 }
 
-const copy: Record<Locale, [string, string]> = {
-  en: ['Play 20 Levels Free', 'No download · No sign-up · No ads in the demo'],
-  'zh-cn': ['免费试玩 20 关', '免下载 · 免注册 · 试玩无广告'],
-  'zh-tw': ['免費試玩 20 關', '免下載 · 免註冊 · 試玩無廣告'],
-  ja: ['20ステージを無料体験', 'ダウンロード不要・登録不要・体験版は広告なし'],
-  ko: ['20개 스테이지 무료 체험', '다운로드 없이 · 가입 없이 · 체험판 광고 없음'],
-  fr: ['Jouer à 20 niveaux gratuits', 'Démo sans téléchargement, inscription ni publicité'],
-  es: ['Juega 20 niveles gratis', 'Demo sin descargas, registro ni anuncios'],
-};
-const [label, hint] = copy[Astro.props.locale];
+const store = CHEEKY_STORE_INFO[Astro.props.locale];
 ---
 <div class="demo">
-  <a class="btn-tactile btn-tactile--lime" href="https://oddknack.itch.io/cheeky-roll" target="_blank" rel="noopener">
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+  <a
+    class="btn-tactile btn-tactile--lime"
+    href={CHEEKY_ITCH_DEMO_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={store.demoCta}
+  >
+    <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
       <path d="M3 2a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 3 14Z"/>
     </svg>
-    {label}
+    <span class="demo-full">{store.demoCta}</span>
+    <span class="demo-short">{store.demoShortCta}</span>
   </a>
-  <small>{hint}</small>
+  <small>{store.demoHint}</small>
 </div>
 
 <style>
@@ -33,9 +32,20 @@ const [label, hint] = copy[Astro.props.locale];
     gap: 0.75rem;
     margin: 1rem 0;
   }
+  .demo-short {
+    display: none;
+  }
   small {
     color: var(--fg-muted);
     line-height: 1.45;
+  }
+  @media (max-width: 1060px) {
+    .demo-full {
+      display: none;
+    }
+    .demo-short {
+      display: inline;
+    }
   }
   @media (max-width: 600px) {
     .demo {

@@ -9,6 +9,7 @@ import CheekyTrailer from './CheekyTrailer.astro';
 import { CHEEKY_STORE_INFO } from '../lib/cheeky-store';
 import CheekyActions from './CheekyActions.astro';
 import AppStoreDownloadDock from './AppStoreDownloadDock.astro';
+import ProductHuntBadge from './ProductHuntBadge.astro';
 import Icon from './Icon.astro';
 import { guide, sceneLabels } from '../i18n/cheeky-guide';
 import { cheekyRollMediaBase, studioMedia, worldClips } from '../lib/cheeky-media';
@@ -86,6 +87,7 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
             <a class="watch" href={`${cheekyRollMediaBase}/clip-intro.mp4`} data-video-title={rules.intro} data-portrait aria-haspopup="dialog" aria-controls="trailer">
               <span aria-hidden="true">▶</span>{copy.video} · 0:09
             </a>
+            <ProductHuntBadge size="compact" />
           </div>
         </div>
         <a class="down" href="#story">
@@ -437,7 +439,7 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     flex-wrap: wrap;
   }
   .media-tools {
-    margin-top: 22px;
+    margin-top: 18px;
   }
   .down {
     position: absolute;
@@ -526,18 +528,21 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
   }
   .watch {
     display: inline-flex;
-    gap: 9px;
+    gap: 8px;
     align-items: center;
     text-decoration: none;
-    color: #452b1a;
-    padding: 11px 18px;
-    border-radius: 30px;
+    color: #352214;
+    background: #fff9ebcc;
+    border: 1.5px solid #35221429;
+    padding: 10px 16px;
+    min-height: 44px;
+    border-radius: 999px;
     font-size: 14px;
     font-weight: 700;
   }
   .watch:hover {
+    background: white;
     color: #334de0;
-    text-decoration: underline;
   }
   .features {
     display: grid;
