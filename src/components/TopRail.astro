@@ -171,9 +171,20 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: light-dark(#fbfaf5, #14161f);
     padding-top: env(safe-area-inset-top, 0px);
-    border-bottom: 1px solid var(--border-subtle);
+    --rail-progress: 0;
+    pointer-events: none;
+    --rail-lift: calc(-6px * var(--rail-progress));
+  }
+  /* Keep the sticky box in flow while its surface and controls rise together. */
+  .top-rail-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: light-dark(#fbfaf5, #14161f);
+    transform: translateY(calc(2 * var(--rail-lift)));
+    box-shadow: 0 5px 18px rgb(10 16 40 / calc(.09 * var(--rail-progress)));
   }
   .top-rail {
     display: flex;
@@ -181,6 +192,8 @@ const links = [
     justify-content: space-between;
     gap: 0.75rem;
     min-height: 76px;
+    transform: translateY(var(--rail-lift));
+    pointer-events: auto;
   }
   .brand-chip {
     display: inline-flex;
@@ -421,6 +434,9 @@ const links = [
   }
 
   @media (max-width: 640px) {
+    .top-rail-wrap {
+      --rail-lift: calc(-3px * var(--rail-progress));
+    }
     .top-rail {
       gap: 0.4rem;
       min-height: 62px;

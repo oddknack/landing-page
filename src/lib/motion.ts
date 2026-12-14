@@ -75,6 +75,17 @@ export function playStickerSettle(inner: Element): void {
 export function initStudioMotion(): void {
   if (prefersReduced()) return;
 
+  const header = document.getElementById('site-header');
+  if (header) {
+    let previous = 0;
+    scroll((_, { y }) => {
+      const progress = Math.max(0, Math.min(1, y.current / 120));
+      if (progress === previous) return;
+      previous = progress;
+      header.style.setProperty('--rail-progress', String(1 - (1 - progress) ** 2));
+    });
+  }
+
   // 1. Hero Entrance Choreography
   const mascotSpring = document.getElementById('hero-mascot-spring');
   if (mascotSpring) {
