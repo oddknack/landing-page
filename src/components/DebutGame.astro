@@ -1,6 +1,7 @@
 ---
 import { getSubpageContent, localePath, type Locale, type SiteContent } from '../i18n';
 import CheekyPosterArt from './CheekyPosterArt.astro';
+import CheekyDemo from './CheekyDemo.astro';
 import AppStoreDownloadDock from './AppStoreDownloadDock.astro';
 import Icon from './Icon.astro';
 import { CHEEKY_STORE_INFO } from '../lib/cheeky-store';
@@ -81,6 +82,7 @@ const store = CHEEKY_STORE_INFO[locale];
           </ol>
         </div>
 
+        <CheekyDemo locale={locale} />
         <AppStoreDownloadDock locale={locale} variant="compact" />
 
         <div class="debut-actions">
@@ -141,7 +143,7 @@ const store = CHEEKY_STORE_INFO[locale];
       </div>
 
       <div class="brief-foot">
-        <a href={store.iosUrl} target="_blank" rel="noopener noreferrer" class="btn-tactile">
+        <a data-cheeky-ios href={store.iosUrl} target="_blank" rel="noopener noreferrer" class="btn-tactile">
           <span>{store.iosCta}</span>
           <Icon name="arrow-right" />
         </a>
