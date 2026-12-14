@@ -9,7 +9,7 @@ interface Props {
 const { locale } = Astro.props;
 const c = studioCopy[locale];
 const details = localePath(locale, 'cheeky-roll');
-const trailer = 'https://youtu.be/gwHiKnKmRCU';
+const trailer = '/studio/cheeky-roll-trailer.mp4';
 const posts = [
   { image: 'honey', category: c.design, title: c.honey },
   { image: 'bounce', category: c.video, title: c.tour, href: trailer },
@@ -68,7 +68,7 @@ const posts = [
         <b>{c.game}</b>
         {c.features}
       </span>
-      <a href={trailer}>{c.trailer}</a>
+      <a href={trailer} aria-haspopup="dialog" aria-controls="trailer">{c.trailer}</a>
     </div>
   </section>
   <section id="notes">
@@ -87,8 +87,8 @@ const posts = [
           <Tag
             class="card"
             href={href}
-            aria-haspopup={!href ? 'dialog' : undefined}
-            aria-controls={!href ? 'note' : undefined}
+            aria-haspopup={href === details ? undefined : 'dialog'}
+            aria-controls={href === trailer ? 'trailer' : !href ? 'note' : undefined}
           >
             <span class="thumb">
               <img src={`/studio/${image}.webp`} alt="" loading="lazy" />
@@ -112,17 +112,22 @@ const posts = [
       </div>
     </dialog>
   </section>
+  <dialog id="trailer" class="odd-dialog" closedby="any" aria-labelledby="trailer-title">
+    <div class="player-bar">
+      <h3 id="trailer-title">{c.tour}</h3>
+      <button type="button" data-dialog-close aria-label={c.close} autofocus>×</button>
+    </div>
+    <video src={trailer} aria-label={c.tour} preload="none" controls playsinline></video>
+  </dialog>
   <section id="about" class="about">
     <div id="knack">
       <span class="label" lang="en">
         THE STUDIO
       </span>
       <h2>{c.about}</h2>
-      <p>
-        {c.question}
-        <br />
-        {c.answer}
-      </p>
+      <p><strong>{c.origin}</strong></p>
+      <p><strong class="question">{c.question}</strong><br />{c.story}</p>
+      <p>{c.answer}</p>
       <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
     </div>
     <img src="/brand/github-avatar.svg" alt="" loading="lazy" />
@@ -132,6 +137,23 @@ const posts = [
   import '../lib/store-campaign';
   import { wireDialog } from '../lib/dialog';
   import { sfx } from '../lib/sfx';
+  const player = document.querySelector<HTMLDialogElement>('#trailer');
+  const video = player?.querySelector('video');
+  if (player && video) {
+    wireDialog(player);
+    document.querySelectorAll('[aria-controls="trailer"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event instanceof MouseEvent && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+        event.preventDefault();
+        player.showModal();
+        void video.play().catch(() => video.focus());
+      });
+    });
+    player.addEventListener('close', () => {
+      video.pause();
+      video.currentTime = 0;
+    });
+  }
   const note = document.querySelector<HTMLDialogElement>('#note');
   if (note) {
     wireDialog(note);
@@ -434,6 +456,50 @@ const posts = [
   #note p {
     line-height: 1.8;
   }
+  :global(html:has(#trailer[open])) {
+    scrollbar-gutter: stable;
+    overflow: hidden;
+  }
+  #trailer {
+    width: min(940px, 94vw, calc((100dvh - 120px) * 16 / 9));
+    border: 2px solid var(--border-ink);
+    border-radius: 20px;
+    background: var(--bg-elevated);
+    box-shadow: 0 8px 32px #0003;
+    overflow: auto;
+  }
+  .player-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px 6px 20px;
+    gap: 8px;
+  }
+  .player-bar h3 {
+    font-size: clamp(15px, 2vw, 20px);
+  }
+  .player-bar button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 28px;
+    cursor: pointer;
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  .player-bar button:hover {
+    background: var(--bg-muted);
+  }
+  #trailer video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: black;
+  }
+  .about .question {
+    color: #ffef9b;
+  }
   .about {
     background: #4a65e8;
     color: white;
@@ -453,7 +519,7 @@ const posts = [
   .about p {
     font-size: 17px;
     line-height: 1.8;
-    margin: 14px 0 24px;
+    margin: 14px 0 18px;
   }
   .about .label {
     background: var(--lime);
@@ -609,7 +675,7 @@ const posts = [
     }
     .about p {
       font-size: 14px;
-      margin: 14px 0 20px;
+      margin: 12px 0 16px;
     }
     .about a {
       font-size: 14px;
