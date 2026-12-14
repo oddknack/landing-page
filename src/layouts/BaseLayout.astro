@@ -205,7 +205,11 @@ const clientPayload = JSON.stringify({
   </head>
   <body>
     <a class="skip-link" href="#main-content">{content.meta.skipToMain}</a>
+    {/* Keep public studio and support addresses as mailto links. Cloudflare
+        otherwise inserts crawlable /cdn-cgi/l/email-protection URLs. */}
+    <!--email_off-->
     <slot />
+    <!--/email_off-->
 
     <aside id="oddknack-lang-nudge" class="lang-nudge" aria-label="Language suggestion" hidden>
       <span id="oddknack-lang-nudge-text" class="lang-nudge-text"></span>

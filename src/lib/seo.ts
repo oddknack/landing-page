@@ -11,7 +11,7 @@ import {
   type SubPage,
 } from '../i18n';
 import { CHEEKY_STORE_INFO } from './cheeky-store';
-import { STUDIO_EMAIL } from './contact';
+import { STUDIO_CHANNELS, STUDIO_EMAIL } from './contact';
 
 export const SITE_ORIGIN = 'https://oddknack.com';
 export const MEDIA_ORIGIN = 'https://media.oddknack.com/cheeky-roll';
@@ -93,7 +93,7 @@ function organizationNode() {
     },
     image: `${SITE_ORIGIN}/og/studio-og.png`,
     sameAs: [
-      'https://oddknack.itch.io',
+      ...STUDIO_CHANNELS.map(({ href }) => href),
       `https://apps.apple.com/us/app/id${CHEEKY_ROLL_APPLE_APP_ID}`,
     ],
     knowsAbout: [

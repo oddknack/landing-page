@@ -194,7 +194,7 @@ export interface SiteContent {
     emailPlaceholder: string;
     submitBtn: string;
     channelsHead: string;
-    channels: { label: string; href: string; badge: string }[];
+    itchStudioLabel: string;
     presskitBtn: string;
     copyright: string;
     pkTitle: string;

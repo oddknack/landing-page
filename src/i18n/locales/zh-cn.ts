@@ -232,11 +232,7 @@ export const zhCn: SiteContent = {
     emailPlaceholder: 'player@example.com',
     submitBtn: '投递暗号',
     channelsHead: 'STUDIO CHANNELS // 联络频道',
-    channels: [
-      { label: 'itch.io 工作室主页', href: 'https://oddknack.itch.io', badge: 'LIVE ↗' },
-      { label: 'GitHub', href: '#signal', badge: 'SOON' },
-      { label: 'X / Bluesky', href: '#signal', badge: 'SOON' },
-    ],
+    itchStudioLabel: 'itch.io 工作室主页',
     presskitBtn: '品牌素材包 (Press Kit)',
     copyright: '© 2026 Oddknack Studio',
     pkTitle: '官方 Logo 与品牌色卡',

@@ -8,7 +8,7 @@ import {
 } from '../i18n';
 
 const SITE_ORIGIN = 'https://oddknack.com';
-const DEFAULT_LASTMOD = '2026-12-11';
+const DEFAULT_LASTMOD = '2026-12-14';
 
 interface SitemapRoute {
   subpage: SubPage;

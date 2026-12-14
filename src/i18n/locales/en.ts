@@ -232,11 +232,7 @@ export const en: SiteContent = {
     emailPlaceholder: 'player@example.com',
     submitBtn: 'Send Signal',
     channelsHead: 'STUDIO CHANNELS',
-    channels: [
-      { label: 'itch.io Studio Page', href: 'https://oddknack.itch.io', badge: 'LIVE ↗' },
-      { label: 'GitHub', href: '#signal', badge: 'SOON' },
-      { label: 'X / Bluesky', href: '#signal', badge: 'SOON' },
-    ],
+    itchStudioLabel: 'itch.io Studio Page',
     presskitBtn: 'Press Kit & Logos',
     copyright: '© 2026 Oddknack Studio',
     pkTitle: 'Official Logos & Brand Palette',

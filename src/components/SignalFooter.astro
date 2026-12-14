@@ -1,7 +1,7 @@
 ---
 import { GAME_NAMES, getSubpageContent, LOCALE_LIST, localePath, type GameSlug, type Locale, type SiteContent, type SubPage } from '../i18n';
 import Icon from './Icon.astro';
-import { STUDIO_EMAIL } from '../lib/contact';
+import { STUDIO_CHANNELS, STUDIO_EMAIL } from '../lib/contact';
 
 interface Props {
   locale: Locale;
@@ -68,22 +68,20 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
           <div class="channel-card">
             <span class="channel-head">{footer.channelsHead}</span>
             <ul class="channel-list">
-              {footer.channels.map((item) => {
-                const isExternal = /^https?:\/\//.test(item.href);
-                return (
-                  <li>
-                    <a
-                      href={item.href}
-                      class="channel-link"
-                      target={isExternal ? '_blank' : undefined}
-                      rel={isExternal ? 'noopener noreferrer' : undefined}
-                    >
-                      <span>{item.label}</span>
-                      <span class={`channel-badge ${isExternal ? 'channel-badge--live' : ''}`}>{item.badge}</span>
-                    </a>
-                  </li>
-                );
-              })}
+              {STUDIO_CHANNELS.map(({ label, href }) => (
+                <li>
+                  <a
+                    class="channel-link"
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label === 'itch.io' ? footer.itchStudioLabel : undefined}
+                  >
+                    <span>{label}</span>
+                    <span class="channel-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
             </ul>
             <div class="press-row">
               <button type="button" class="btn-tactile btn-tactile--paper press-btn" id="open-presskit-btn">
@@ -468,6 +466,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
   }
 
   .channel-card {
+    container-type: inline-size;
     padding: 1.2rem;
     border-radius: 18px;
     background: var(--bg-muted);
@@ -489,16 +488,19 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 
   .channel-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.58rem 0.85rem;
+    gap: 0.35rem;
+    min-block-size: 46px;
+    height: 100%;
+    padding: 0.55rem 0.65rem;
     border-radius: 12px;
     background: var(--bg-elevated);
     border: 2px solid var(--border-ink);
@@ -508,25 +510,39 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     transition: transform 120ms ease, background-color 120ms ease;
   }
 
-  .channel-link:hover {
-    transform: translateX(4px);
+  .channel-link:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
     background: var(--yellow);
     color: var(--ink);
   }
 
-  .channel-badge {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 800;
-    padding: 0.14rem 0.45rem;
+  .channel-arrow {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.45rem;
+    height: 1.45rem;
+    border: 1.5px solid var(--ink);
     border-radius: 6px;
-    border: 1.5px solid currentColor;
-  }
-
-  .channel-badge--live {
     background: var(--lime);
     color: var(--ink);
-    border-color: var(--ink);
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+
+  @container (max-width: 22rem) {
+    .channel-link {
+      font-size: 0.82rem;
+      padding-inline: 0.45rem;
+    }
+  }
+
+  @container (max-width: 15.5rem) {
+    .channel-link {
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.2rem;
+    }
   }
 
   .press-row {
@@ -839,12 +855,6 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
       padding: 1rem;
       border-radius: 16px;
       gap: 0.78rem;
-    }
-
-    .channel-link {
-      min-block-size: 46px;
-      padding: 0.56rem 0.82rem;
-      font-size: 0.88rem;
     }
 
     .press-row {
