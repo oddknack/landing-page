@@ -75,6 +75,7 @@ async function toggle() {
       loading = false;
     }
     mix();
+    if (enabled) document.dispatchEvent(new Event('oddknack:sound'));
   } catch {
     loading = false;
     enabled = false;

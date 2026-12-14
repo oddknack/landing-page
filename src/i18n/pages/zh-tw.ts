@@ -81,7 +81,7 @@ export const zhTwPages: SubpagePack = {
       kicker: 'LEGAL // PRIVACY POLICY',
       title: '隱私權政策',
       updatedLabel: '生效與最後更新日期',
-      updatedDate: '2026-12-07',
+      updatedDate: '2026-12-14',
       intro:
         '本政策說明 Oddknack 如何處理 oddknack.com 的網站造訪及聯絡資訊。',
       sections: [
@@ -91,6 +91,7 @@ export const zhTwPages: SubpagePack = {
           paragraphs: [],
           bullets: [
             '官網在瀏覽器儲存語言、主題和音效偏好。網站代管服務可能處理 IP 位址、瀏覽器資訊及請求紀錄，以提供網頁、排查故障及維護安全。網站透過 Google Fonts 載入字型，字型請求會傳送至 Google。',
+            '我們使用 Cloudflare Web Analytics 查看整體流量和效能。只有在你同意後，首頁和遊戲介紹頁才會載入 Google Analytics 4。Google 使用 Cookie 統計瀏覽、來源、裝置、捲動、影片、試玩、商店點擊和訂閱成功等事件。我們不會將訂閱信箱傳送給 Google Analytics。選擇會儲存在此瀏覽器，可隨時在首頁或遊戲介紹頁底部的「統計偏好」變更。',
             '你透過電子郵件與我們聯絡時，我們會收到你的電子郵件地址及來信內容。透過頁尾表單訂閱時，我們會保存你的電子郵件地址、訂閱的遊戲和登記時間，以便寄送該遊戲的開發近況和發布通知。你可以寄信到 support@oddknack.com 取消訂閱。',
           ],
         },

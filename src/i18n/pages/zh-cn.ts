@@ -81,7 +81,7 @@ export const zhCnPages: SubpagePack = {
       kicker: 'LEGAL // PRIVACY POLICY',
       title: '隐私政策',
       updatedLabel: '生效与最后更新日期',
-      updatedDate: '2026-12-07',
+      updatedDate: '2026-12-14',
       intro:
         '本政策说明 Oddknack 在运营 oddknack.com 时如何处理网站访问和联系信息。',
       sections: [
@@ -91,6 +91,7 @@ export const zhCnPages: SubpagePack = {
           paragraphs: [],
           bullets: [
             '官网在浏览器中保存语言、主题和音效偏好。官网托管服务可能处理 IP 地址、浏览器信息和请求日志，以提供页面、排查故障和保障安全。官网使用 Google Fonts 加载字体，字体请求会发送给 Google。',
+            '我们使用 Cloudflare Web Analytics 查看总体流量和性能。仅在你允许后，官网首页和游戏介绍页才会加载 Google Analytics 4。Google 使用 Cookie 统计访问、来源、设备、浏览进度、视频、试玩、商店点击和订阅成功等事件。我们不会将订阅邮箱发送给 Google Analytics。你的选择保存在本浏览器，可在首页或游戏介绍页底部的“统计偏好”中随时更改。',
             '你通过电子邮件联系我们时，我们会收到你的邮箱地址和来信内容。通过页脚表单订阅时，我们会保存你的邮箱地址、所订阅的游戏和登记时间，用于发送该游戏的进展和发布通知。你可以发邮件到 support@oddknack.com 申请取消订阅。',
           ],
         },

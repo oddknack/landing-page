@@ -9,6 +9,7 @@ if (game) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
   let busy = false;
+  let nextStep = 0;
   let invalidSwipe = false;
   let timers: number[] = [];
   function show(index: number) {
@@ -16,6 +17,7 @@ if (game) {
     timers = [];
     busy = false;
     active = index;
+    if (index === 0) nextStep = 0;
     boards[2].setAttribute('aria-label', finalTitle);
     game!.classList.remove('won');
     status.textContent = boards[index].getAttribute('aria-label')!;
@@ -38,6 +40,10 @@ if (game) {
       return;
     }
     if (active !== index) return;
+    if (index === 0) {
+      nextStep = 0;
+      document.dispatchEvent(new Event('oddknack:demo-start'));
+    }
     busy = true;
     const board = boards[index];
     const duration = reduced.matches ? 90 : [1000, 1080, 1400][index];
@@ -54,6 +60,7 @@ if (game) {
     }
     timers.push(
       window.setTimeout(() => {
+        nextStep = index === nextStep ? index + 1 : -1;
         const focusNext = document.activeElement === board;
         if (index < 2) {
           show(index + 1);
@@ -62,6 +69,7 @@ if (game) {
         }
         busy = false;
         active = 3;
+        if (nextStep === 3) document.dispatchEvent(new Event('oddknack:demo-complete'));
         status.textContent = '★★★  ' + game!.dataset.complete;
         game!.classList.add('won');
         moves[2].removeAttribute('aria-current');

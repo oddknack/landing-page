@@ -1,0 +1,61 @@
+---
+import { localePath, getSubpageContent, type Locale } from '../i18n';
+import { consent } from '../i18n/analytics';
+interface Props { locale: Locale; page: string }
+const { locale, page } = Astro.props;
+const [prompt, allow, decline, settings] = consent[locale];
+---
+<aside id="analytics-choice" hidden aria-label={settings} data-page={page} data-locale={locale}>
+  <p>{prompt} <a href={localePath(locale, 'privacy')} target="_blank" rel="noopener">{getSubpageContent(locale).navLabels.privacy}</a></p>
+  <div>
+    <button type="button" data-choice="denied">{decline}</button>
+    <button type="button" data-choice="granted">{allow}</button>
+  </div>
+</aside>
+<script>
+  import { setupAnalytics } from '../lib/analytics';
+  setupAnalytics();
+</script>
+<style>
+  aside:not([hidden]) {
+    display: grid;
+    gap: 12px;
+    position: fixed;
+    z-index: 960;
+    inset-inline-end: max(14px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: min(360px, calc(100vw - 28px));
+    padding: 16px;
+    color: var(--fg);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    box-shadow: 0 5px 26px #151a3526;
+    font: 500 14px/1.5 var(--font-body);
+  }
+  p { margin: 0; }
+  div { display: flex; gap: 10px; }
+  button {
+    flex: 1;
+    background: var(--bg-muted);
+    color: var(--fg);
+    font: inherit;
+    font-weight: 700;
+    padding: 9px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  button:hover { border-color: #5265da; }
+  @media (max-width: 840px) {
+    aside:not([hidden]):not([data-edit]) {
+      position: static;
+      margin: 14px auto;
+      width: min(100%, 420px);
+      text-align: start;
+      box-shadow: none;
+    }
+    aside:not([hidden])[data-edit] { bottom: max(40px, env(safe-area-inset-bottom)); }
+    :global(body:has(#analytics-choice:not([hidden])) .lang-nudge) { display: none; }
+  }
+</style>
