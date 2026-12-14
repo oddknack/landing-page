@@ -1,0 +1,78 @@
+---
+import type { Locale } from '../i18n';
+import { CHEEKY_STORE_INFO } from '../lib/cheeky-store';
+import CheekyDemo from './CheekyDemo.astro';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const store = CHEEKY_STORE_INFO[locale];
+---
+
+<div class="actions">
+  <CheekyDemo locale={locale} />
+  <a aria-label={store.iosCta} class="btn-tactile" data-cheeky-ios href={store.iosUrl} target="_blank" rel="noopener">
+    <span class="full">{store.iosCta}</span><span class="short">App Store</span>
+  </a>
+</div>
+
+<style>
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: var(--action-align, center);
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .actions :global(.demo) {
+    display: block;
+    margin: 0;
+  }
+  .actions :global(.demo small) {
+    display: none;
+  }
+  .actions :global(.btn-tactile) {
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: white;
+    box-shadow: 0 3px var(--ink);
+    border-radius: 14px;
+    font-size: clamp(14px, 1.1vw, 17px);
+    padding: 10px 19px;
+    min-height: 50px;
+    line-height: 1.25;
+  }
+  .actions :global(.demo a) {
+    background: #354ee3;
+  }
+  .short {
+    display: none;
+  }
+  @media (max-width: 1060px) {
+    .short {
+      display: inline;
+    }
+    .full {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1060px) {
+    .actions {
+      gap: 9px;
+    }
+    .actions :global(.btn-tactile) {
+      font-size: 13px;
+      padding: 9px 11px;
+      min-height: 44px;
+    }
+  }
+  @media (max-width: 760px) {
+    .actions :global(.btn-tactile) {
+      border-radius: 12px;
+      gap: 5px;
+      font-size: clamp(11px, 3.25vw, 14px);
+      padding-inline: 8px;
+    }
+  }
+</style>

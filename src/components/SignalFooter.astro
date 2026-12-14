@@ -1,7 +1,8 @@
 ---
 import { GAME_NAMES, getSubpageContent, LOCALE_LIST, localePath, type GameSlug, type Locale, type SiteContent, type SubPage } from '../i18n';
+import { studioCopy } from '../i18n/studio';
 import Icon from './Icon.astro';
-import { STUDIO_CHANNELS, STUDIO_EMAIL } from '../lib/contact';
+import { STUDIO_CHANNELS, STUDIO_EMAIL, SUPPORT_EMAIL } from '../lib/contact';
 
 interface Props {
   locale: Locale;
@@ -13,6 +14,8 @@ interface Props {
 
 const { locale, content, pagePath = '', game, contactEmail = STUDIO_EMAIL } = Astro.props;
 const { footer, runtime } = content;
+const studioFooter = pagePath === '' || pagePath === 'cheeky-roll';
+const studio = studioCopy[locale];
 const { navLabels } = getSubpageContent(locale);
 const gamePath = game ?? 'cheeky-roll';
 const gameLabel = game ? GAME_NAMES[game] : navLabels.cheekyRoll;
@@ -24,17 +27,17 @@ const subscriptionGameIds: Record<GameSlug, string> = {
 const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
 ---
 
-<footer id="signal" class="footer-section">
+<footer id="signal" class:list={["footer-section", { "studio-footer": studioFooter }]}>
   <div class="container">
     <div class="signal-panel sticker-card reveal-on-scroll">
       <div class="signal-grid">
         <!-- Left: Tactile Signal Subscription -->
         <div class="signal-left">
-          <span class="section-kicker">{footer.kicker}</span>
-          <h2 class="signal-title">{footer.title}</h2>
-          <p class="signal-lead">
+          {!studioFooter && <span class="section-kicker">{footer.kicker}</span>}
+          <h2 class="signal-title">{studioFooter ? studio.subscribe : footer.title}</h2>
+          {!studioFooter && <p class="signal-lead">
             {footer.leadBefore}<strong>{footer.leadStrong}</strong>{footer.leadAfter}
-          </p>
+          </p>}
 
           <form
             class="signal-form"
@@ -55,8 +58,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
               class="signal-input"
             />
             <button type="submit" class="btn-tactile btn-tactile--yellow">
-              <span>{footer.submitBtn}</span>
-              <Icon name="arrow-right" />
+              <span>{studioFooter ? studio.submit : footer.submitBtn}</span>
             </button>
             <div class="signal-challenge" id="signal-challenge"></div>
           </form>
@@ -78,7 +80,6 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
                     aria-label={label === 'itch.io' ? footer.itchStudioLabel : undefined}
                   >
                     <span>{label}</span>
-                    <span class="channel-arrow" aria-hidden="true">↗</span>
                   </a>
                 </li>
               ))}
@@ -110,6 +111,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
           ))}
         </div>
         <nav class="footer-legal-links" aria-label={navLabels.legalHeading}>
+          {studioFooter && <a href={`mailto:${SUPPORT_EMAIL}`}>{studio.support}</a>}
           <a href={localePath(locale, gamePath)} class:list={{ 'is-current': pagePath === gamePath }} aria-current={pagePath === gamePath ? 'page' : undefined}>{gameLabel}</a>
           <span aria-hidden="true">·</span>
           <a href={localePath(locale, privacyPath)} class:list={{ 'is-current': pagePath === privacyPath }} aria-current={pagePath === privacyPath ? 'page' : undefined}>{navLabels.privacy}</a>
@@ -119,7 +121,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
       </div>
 
       <!-- Cobalt Brand Sign-off Banner -->
-      <div class="footer-cobalt-band">
+      {studioFooter ? <small>© {new Date().getFullYear()} Oddknack</small> : <div class="footer-cobalt-band">
         <img
           src="/brand/oddknack-logo.svg"
           alt="Oddknack Studio"
@@ -132,7 +134,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
           <span class="play-counter-pill" id="workshop-play-counter">{runtime.playCounterZero}</span>
           <span>{footer.copyright}</span>
         </div>
-      </div>
+      </div>}
     </div>
   </div>
 
@@ -437,7 +439,10 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     font-size: 0.92rem;
     font-weight: 600;
     box-shadow: inset 2px 2px 0 rgba(22, 24, 32, 0.08);
-    transition: background-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    transition:
+      background-color 140ms ease,
+      box-shadow 140ms ease,
+      transform 140ms ease;
   }
 
   .signal-input:focus,
@@ -507,7 +512,9 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     text-decoration: none;
     font-weight: 700;
     font-size: 0.9rem;
-    transition: transform 120ms ease, background-color 120ms ease;
+    transition:
+      transform 120ms ease,
+      background-color 120ms ease;
   }
 
   .channel-link:is(:hover, :focus-visible) {
@@ -516,19 +523,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     color: var(--ink);
   }
 
-  .channel-arrow {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 1.45rem;
-    height: 1.45rem;
-    border: 1.5px solid var(--ink);
-    border-radius: 6px;
-    background: var(--lime);
-    color: var(--ink);
-    font-size: 0.9rem;
-    line-height: 1;
-  }
+
 
   @container (max-width: 22rem) {
     .channel-link {
@@ -599,7 +594,9 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     color: var(--fg-muted);
     text-decoration: none;
     border-bottom: 2px solid transparent;
-    transition: color 120ms ease, border-color 120ms ease;
+    transition:
+      color 120ms ease,
+      border-color 120ms ease;
   }
 
   .footer-legal-links a:hover,
@@ -616,7 +613,9 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     border: 2px solid var(--border-ink);
     background: var(--bg-elevated);
     text-decoration: none;
-    transition: transform 110ms ease, background-color 120ms ease;
+    transition:
+      transform 110ms ease,
+      background-color 120ms ease;
   }
 
   .footer-lang-pill:hover {
@@ -958,5 +957,88 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     .swatch-btn {
       min-block-size: 56px;
     }
+  }
+
+  .studio-footer {
+    padding: 0 0 24px;
+  }
+  .studio-footer .signal-panel {
+    border: none;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    overflow: visible;
+  }
+  .studio-footer .signal-grid {
+    padding: 40px 0 20px;
+    gap: clamp(18px, 5vw, 80px);
+    align-items: start;
+  }
+  .studio-footer .signal-title {
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.25;
+    margin: 0 0 18px;
+  }
+  .studio-footer .signal-form {
+    margin: 0;
+  }
+  .studio-footer .signal-input,
+  .studio-footer .btn-tactile {
+    border-width: 2px;
+    box-shadow: 0 2px var(--hard-shadow);
+  }
+  .studio-footer .channel-card {
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+  .studio-footer .channel-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 22px;
+    margin: 10px 0;
+  }
+  .studio-footer .channel-link {
+    padding: 6px 0;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: none;
+    box-shadow: none;
+    font-size: 14px;
+    gap: 3px;
+    min-block-size: 36px;
+  }
+  .studio-footer .channel-link:hover {
+    color: var(--cobalt-bright);
+  }
+
+  .studio-footer .press-row {
+    margin-top: 12px;
+  }
+  .studio-footer .press-btn {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .studio-footer .footer-lang-bar {
+    background: none;
+    border-top: 1px solid var(--border-subtle);
+    padding: 18px 0;
+    margin: 0;
+  }
+
+  .studio-footer .signal-input {
+    background: var(--bg-elevated);
+    color: var(--fg);
+    border-color: var(--card-ring);
+  }
+
+  .studio-footer .signal-input::placeholder {
+    color: var(--fg-muted);
+  }
+
+  .studio-footer .footer-legal-links {
+    flex-wrap: wrap;
   }
 </style>

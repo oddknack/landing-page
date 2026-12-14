@@ -193,6 +193,18 @@ export function initStudioMotion(): void {
     );
   };
 
+  animateRevealGroup('.studio-home .cards > .card', { y: 20, staggerStep: 0.085, scaleFrom: 0.985 });
+  const hero = document.querySelector<HTMLElement>('.studio-home .hero');
+  const art = hero?.querySelector<HTMLElement>('.art');
+  if (hero && art) {
+    scroll(animate(art, { y: ['-1.5%', '1.5%'], scale: [1.04, 1.04] }, { ease: 'linear' }), {
+      target: hero, offset: ['start end', 'end start'],
+    });
+  }
+  inView('.studio-home .about', (node) => {
+    animate(node, { opacity: [0.2, 1], y: [26, 0] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
+  });
+
   // Section heads
   document.querySelectorAll<HTMLElement>('.about-head, .debut-head, .manifesto-head, .devlog-head').forEach((head) => {
     inView(
