@@ -532,17 +532,24 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     align-items: center;
     text-decoration: none;
     color: #352214;
-    background: #fff9ebcc;
-    border: 1.5px solid #35221429;
-    padding: 10px 16px;
-    min-height: 44px;
-    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #35221436;
+    box-shadow: 0 2px 8px #48280814;
+    padding: 0 18px;
+    height: 44px;
+    border-radius: 9px;
     font-size: 14px;
     font-weight: 700;
+    transition: transform 140ms ease, border-color 140ms ease, color 140ms ease;
   }
   .watch:hover {
-    background: white;
+    border-color: #354ee380;
     color: #334de0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .watch:hover {
+      transform: translateY(-2px);
+    }
   }
   .features {
     display: grid;
@@ -820,7 +827,9 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     }
     .watch {
       font-size: 13px;
-      padding: 10px 13px;
+      padding: 0 14px;
+      height: 40px;
+      border-radius: 8px;
     }
     .features {
       font-size: 13px;

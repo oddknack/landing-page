@@ -30,7 +30,7 @@ const height = size === 'compact' ? 44 : 54;
     display: inline-flex;
     align-items: center;
     line-height: 0;
-    border-radius: 12px;
+    border-radius: 9px;
     text-decoration: none;
     flex-shrink: 0;
   }
@@ -41,11 +41,12 @@ const height = size === 'compact' ? 44 : 54;
     height: 54px;
     max-width: 100%;
     border-radius: 10px;
-    box-shadow: 0 2px 10px #48280818;
+    box-shadow: 0 2px 8px #48280814;
   }
 
   .ph-badge--compact img {
     height: 44px;
+    border-radius: 9px;
   }
 
   .ph-badge:focus-visible {
@@ -63,9 +64,14 @@ const height = size === 'compact' ? 44 : 54;
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 800px) {
+    .ph-badge--compact {
+      border-radius: 8px;
+    }
+
     .ph-badge--compact img {
       height: 40px;
+      border-radius: 8px;
     }
   }
 </style>
