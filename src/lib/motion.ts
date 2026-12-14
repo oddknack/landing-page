@@ -75,6 +75,17 @@ export function playStickerSettle(inner: Element): void {
 export function initStudioMotion(): void {
   if (prefersReduced()) return;
 
+  const header = document.getElementById('site-header');
+  if (header) {
+    let previous = 0;
+    scroll((_, { y }) => {
+      const progress = Math.max(0, Math.min(1, y.current / 120));
+      if (progress === previous) return;
+      previous = progress;
+      header.style.setProperty('--rail-progress', String(1 - (1 - progress) ** 2));
+    });
+  }
+
   // 1. Hero Entrance Choreography
   const mascotSpring = document.getElementById('hero-mascot-spring');
   if (mascotSpring) {
@@ -193,6 +204,18 @@ export function initStudioMotion(): void {
     );
   };
 
+  animateRevealGroup('.studio-home .cards > .card', { y: 20, staggerStep: 0.085, scaleFrom: 0.985 });
+  const hero = document.querySelector<HTMLElement>('.studio-home .hero');
+  const art = hero?.querySelector<HTMLElement>('.art');
+  if (hero && art) {
+    scroll(animate(art, { y: ['-1.5%', '1.5%'], scale: [1.04, 1.04] }, { ease: 'linear' }), {
+      target: hero, offset: ['start end', 'end start'],
+    });
+  }
+  inView('.studio-home .about', (node) => {
+    animate(node, { opacity: [0.2, 1], y: [26, 0] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
+  });
+
   // Section heads
   document.querySelectorAll<HTMLElement>('.about-head, .debut-head, .manifesto-head, .devlog-head').forEach((head) => {
     inView(
@@ -265,7 +288,14 @@ export function initStudioMotion(): void {
   if (gameHero) {
     animate(gameHero, { opacity: [0, 1], y: [22, 0] }, { type: spring, stiffness: 300, damping: 24 });
   }
-  animateRevealGroup('.cr-pillar', { y: 24, staggerStep: 0.08, scaleFrom: 0.95 });
+  animateRevealGroup('.forms article', { y: 18, staggerStep: 0.08, scaleFrom: 0.985 });
+  animateRevealGroup('.worlds a', { y: 20, staggerStep: 0.09, scaleFrom: 0.98 });
+  const sunset = document.querySelector<HTMLElement>('.game-hero .sunset');
+  if (sunset && gameHero && matchMedia('(min-width: 801px)').matches) {
+    scroll(animate(sunset, { y: ['-1.5%', '1.5%'], scale: [1.04, 1.04] }, { ease: 'linear' }), {
+      target: gameHero, offset: ['start end', 'end start'],
+    });
+  }
   animateRevealGroup('.shot-card', { y: 24, staggerStep: 0.08, scaleFrom: 0.96 });
 
   // Studio Notes Accordion items & Signal Footer

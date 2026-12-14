@@ -23,6 +23,7 @@ class StudioSfx {
   }
 
   private ensureContext(): AudioContext | null {
+    if (typeof document !== 'undefined' && document.querySelector('.game-main [data-game-sound][aria-pressed="false"]')) return null;
     if (!this.enabled || typeof window === 'undefined') return null;
     const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return null;

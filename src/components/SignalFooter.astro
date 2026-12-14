@@ -1,18 +1,29 @@
 ---
 import { GAME_NAMES, getSubpageContent, LOCALE_LIST, localePath, type GameSlug, type Locale, type SiteContent, type SubPage } from '../i18n';
-import Icon from './Icon.astro';
-import { STUDIO_CHANNELS, STUDIO_EMAIL } from '../lib/contact';
+import { studioCopy } from '../i18n/studio';
+import { STUDIO_CHANNELS, SUPPORT_EMAIL } from '../lib/contact';
+import { siFacebook, siInstagram, siItchdotio, siTiktok, siX, siYoutube } from 'simple-icons';
+
+const channelIcons = {
+  YouTube: siYoutube,
+  Instagram: siInstagram,
+  TikTok: siTiktok,
+  Facebook: siFacebook,
+  'itch.io': siItchdotio,
+  X: siX,
+};
 
 interface Props {
   locale: Locale;
   content: SiteContent;
   pagePath?: SubPage;
   game?: GameSlug;
-  contactEmail?: string;
 }
 
-const { locale, content, pagePath = '', game, contactEmail = STUDIO_EMAIL } = Astro.props;
+const { locale, content, pagePath = '', game } = Astro.props;
 const { footer, runtime } = content;
+const studioFooter = pagePath === '' || pagePath === 'cheeky-roll' || game === 'cheeky-roll';
+const studio = studioCopy[locale];
 const { navLabels } = getSubpageContent(locale);
 const gamePath = game ?? 'cheeky-roll';
 const gameLabel = game ? GAME_NAMES[game] : navLabels.cheekyRoll;
@@ -24,17 +35,17 @@ const subscriptionGameIds: Record<GameSlug, string> = {
 const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
 ---
 
-<footer id="signal" class="footer-section">
+<footer id="signal" class:list={["footer-section", { "studio-footer": studioFooter }]}>
   <div class="container">
     <div class="signal-panel sticker-card reveal-on-scroll">
       <div class="signal-grid">
         <!-- Left: Tactile Signal Subscription -->
         <div class="signal-left">
-          <span class="section-kicker">{footer.kicker}</span>
-          <h2 class="signal-title">{footer.title}</h2>
-          <p class="signal-lead">
+          {!studioFooter && <span class="section-kicker">{footer.kicker}</span>}
+          <h2 class="signal-title">{studioFooter ? studio.subscribe : footer.title}</h2>
+          {!studioFooter && <p class="signal-lead">
             {footer.leadBefore}<strong>{footer.leadStrong}</strong>{footer.leadAfter}
-          </p>
+          </p>}
 
           <form
             class="signal-form"
@@ -55,8 +66,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
               class="signal-input"
             />
             <button type="submit" class="btn-tactile btn-tactile--yellow">
-              <span>{footer.submitBtn}</span>
-              <Icon name="arrow-right" />
+              <span>{studioFooter ? studio.submit : footer.submitBtn}</span>
             </button>
             <div class="signal-challenge" id="signal-challenge"></div>
           </form>
@@ -77,19 +87,14 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
                     rel="noopener noreferrer"
                     aria-label={label === 'itch.io' ? footer.itchStudioLabel : undefined}
                   >
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d={channelIcons[label].path} />
+                    </svg>
                     <span>{label}</span>
-                    <span class="channel-arrow" aria-hidden="true">↗</span>
                   </a>
                 </li>
               ))}
             </ul>
-            <div class="press-row">
-              <button type="button" class="btn-tactile btn-tactile--paper press-btn" id="open-presskit-btn">
-                <Icon name="sparkles" />
-                <span>{footer.presskitBtn}</span>
-              </button>
-              <a href={`mailto:${contactEmail}`} class="mail-pill">{contactEmail}</a>
-            </div>
           </div>
         </div>
       </div>
@@ -110,6 +115,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
           ))}
         </div>
         <nav class="footer-legal-links" aria-label={navLabels.legalHeading}>
+          {studioFooter && <a href={`mailto:${SUPPORT_EMAIL}`}>{studio.support}</a>}
           <a href={localePath(locale, gamePath)} class:list={{ 'is-current': pagePath === gamePath }} aria-current={pagePath === gamePath ? 'page' : undefined}>{gameLabel}</a>
           <span aria-hidden="true">·</span>
           <a href={localePath(locale, privacyPath)} class:list={{ 'is-current': pagePath === privacyPath }} aria-current={pagePath === privacyPath ? 'page' : undefined}>{navLabels.privacy}</a>
@@ -119,7 +125,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
       </div>
 
       <!-- Cobalt Brand Sign-off Banner -->
-      <div class="footer-cobalt-band">
+      {studioFooter ? <small>© {new Date().getFullYear()} Oddknack</small> : <div class="footer-cobalt-band">
         <img
           src="/brand/oddknack-logo.svg"
           alt="Oddknack Studio"
@@ -132,86 +138,12 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
           <span class="play-counter-pill" id="workshop-play-counter">{runtime.playCounterZero}</span>
           <span>{footer.copyright}</span>
         </div>
-      </div>
+      </div>}
     </div>
   </div>
-
-  <!-- Native Modern Press Kit <dialog> -->
-  <dialog id="presskit-dialog" class="odd-dialog" closedby="any" aria-labelledby="presskit-title">
-    <div class="pk-head">
-      <div>
-        <span class="pk-kicker">ODDKNACK // PRESS KIT</span>
-        <h3 id="presskit-title">{footer.pkTitle}</h3>
-      </div>
-      <button type="button" class="pk-close" data-dialog-close aria-label={footer.pkCloseAria}>
-        <Icon name="x" size="16px" />
-      </button>
-    </div>
-
-    <div class="pk-body">
-      <div class="pk-preview-row">
-        <div class="pk-asset-box">
-          <img
-            src="/brand/oddknack-logo.svg"
-            alt={footer.pkLogoAlt}
-            width="240"
-            height="67"
-            loading="lazy"
-            fetchpriority="low"
-            decoding="async"
-            class="pk-logo-thumb"
-          />
-          <div class="pk-dl-row">
-            <a href="/brand/oddknack-logo.svg" download class="pk-dl">{footer.pkDlLogoSvg}</a>
-            <a href="/brand/oddknack-logo.png" download class="pk-dl">{footer.pkDlLogoPng}</a>
-          </div>
-        </div>
-        <div class="pk-asset-box">
-          <img
-            src="/brand/github-avatar.svg"
-            alt={footer.pkAvatarAlt}
-            width="78"
-            height="78"
-            loading="lazy"
-            fetchpriority="low"
-            decoding="async"
-            class="pk-avatar-thumb"
-          />
-          <div class="pk-dl-row">
-            <a href="/brand/github-avatar.svg" download class="pk-dl">{footer.pkDlAvatarSvg}</a>
-            <a href="/brand/github-avatar.png" download class="pk-dl">{footer.pkDlAvatarPng}</a>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <span class="pk-sub">{footer.pkSwatchHint}</span>
-        <div class="swatch-grid">
-          <button type="button" class="swatch-btn" data-copy-hex="#4A65E8" style="--sw:#4A65E8; --swf:#F8F7F4;">
-            <strong>Cobalt</strong>
-            <span>#4A65E8</span>
-          </button>
-          <button type="button" class="swatch-btn" data-copy-hex="#161820" style="--sw:#161820; --swf:#F8F7F4;">
-            <strong>Comic Ink</strong>
-            <span>#161820</span>
-          </button>
-          <button type="button" class="swatch-btn" data-copy-hex="#F8F7F4" style="--sw:#F8F7F4; --swf:#161820;">
-            <strong>Warm Paper</strong>
-            <span>#F8F7F4</span>
-          </button>
-          <button type="button" class="swatch-btn" data-copy-hex="#FFD84D" style="--sw:#FFD84D; --swf:#161820;">
-            <strong>Spark Yellow</strong>
-            <span>#FFD84D</span>
-          </button>
-        </div>
-        <p class="swatch-status" id="swatch-status" aria-live="polite"></p>
-      </div>
-    </div>
-  </dialog>
 </footer>
 
 <script>
-  import { wireDialog } from '../lib/dialog';
   import { fmt, getClientRuntime } from '../lib/i18n-client';
   import { sfx } from '../lib/sfx';
   import { renderSubscriptionChallenge } from '../lib/subscription-challenge';
@@ -353,31 +285,6 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
       reset?.();
     }
   });
-
-  const pkDialog = document.getElementById('presskit-dialog') as HTMLDialogElement | null;
-  const pkBtn = document.getElementById('open-presskit-btn');
-  const swatchStatus = document.getElementById('swatch-status');
-
-  if (pkDialog) wireDialog(pkDialog);
-
-  pkBtn?.addEventListener('click', () => {
-    sfx.playSnap();
-    sfx.recordInteraction();
-    pkDialog?.showModal();
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-hex]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const hex = btn.dataset.copyHex ?? '';
-      sfx.playClick(760);
-      try {
-        await navigator.clipboard.writeText(hex);
-        if (swatchStatus) swatchStatus.textContent = fmt(rt.swatchCopied, { hex });
-      } catch {
-        if (swatchStatus) swatchStatus.textContent = fmt(rt.swatchFallback, { hex });
-      }
-    });
-  });
 </script>
 
 <style>
@@ -437,7 +344,10 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     font-size: 0.92rem;
     font-weight: 600;
     box-shadow: inset 2px 2px 0 rgba(22, 24, 32, 0.08);
-    transition: background-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    transition:
+      background-color 140ms ease,
+      box-shadow 140ms ease,
+      transform 140ms ease;
   }
 
   .signal-input:focus,
@@ -496,8 +406,7 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
   .channel-link {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.35rem;
+    gap: 0.5rem;
     min-block-size: 46px;
     height: 100%;
     padding: 0.55rem 0.65rem;
@@ -507,27 +416,15 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     text-decoration: none;
     font-weight: 700;
     font-size: 0.9rem;
-    transition: transform 120ms ease, background-color 120ms ease;
+    transition:
+      transform 120ms ease,
+      background-color 120ms ease;
   }
 
   .channel-link:is(:hover, :focus-visible) {
     transform: translateY(-2px);
     background: var(--yellow);
     color: var(--ink);
-  }
-
-  .channel-arrow {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 1.45rem;
-    height: 1.45rem;
-    border: 1.5px solid var(--ink);
-    border-radius: 6px;
-    background: var(--lime);
-    color: var(--ink);
-    font-size: 0.9rem;
-    line-height: 1;
   }
 
   @container (max-width: 22rem) {
@@ -543,28 +440,6 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
       justify-content: center;
       gap: 0.2rem;
     }
-  }
-
-  .press-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem;
-    padding-top: 0.4rem;
-  }
-
-  .press-btn {
-    padding: 0.54rem 0.9rem;
-    font-size: 0.84rem;
-  }
-
-  .mail-pill {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--cobalt-bright);
-    text-decoration: underline;
-    text-underline-offset: 4px;
   }
 
   .footer-lang-bar {
@@ -599,7 +474,9 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     color: var(--fg-muted);
     text-decoration: none;
     border-bottom: 2px solid transparent;
-    transition: color 120ms ease, border-color 120ms ease;
+    transition:
+      color 120ms ease,
+      border-color 120ms ease;
   }
 
   .footer-legal-links a:hover,
@@ -616,7 +493,9 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     border: 2px solid var(--border-ink);
     background: var(--bg-elevated);
     text-decoration: none;
-    transition: transform 110ms ease, background-color 120ms ease;
+    transition:
+      transform 110ms ease,
+      background-color 120ms ease;
   }
 
   .footer-lang-pill:hover {
@@ -666,142 +545,6 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
     color: var(--ink);
     border: 2.5px solid var(--ink);
     box-shadow: 3px 3px 0 var(--ink);
-  }
-
-  /* Press Kit Dialog */
-  .pk-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    padding: 1.2rem 1.4rem;
-    background: var(--ink);
-    color: var(--paper);
-    border-bottom: 3px solid var(--ink);
-  }
-
-  .pk-kicker {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--lime);
-    font-weight: 800;
-  }
-
-  .pk-head h3 {
-    margin: 0.2rem 0 0;
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-  }
-
-  .pk-close {
-    width: 36px;
-    height: 36px;
-    display: inline-grid;
-    place-items: center;
-    padding: 0;
-    border-radius: 10px;
-    border: 2.5px solid var(--paper);
-    background: transparent;
-    color: var(--paper);
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .pk-body {
-    padding: 1.35rem;
-    background: var(--bg-elevated);
-    max-height: calc(100dvh - 9.5rem);
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .pk-preview-row {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 0.9rem;
-  }
-
-  .pk-asset-box {
-    padding: 1rem;
-    border-radius: 14px;
-    background: var(--bg-muted);
-    border: 2.5px solid var(--border-ink);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.9rem;
-  }
-
-  .pk-logo-thumb {
-    width: 100%;
-    max-width: 240px;
-    height: auto;
-  }
-
-  .pk-avatar-thumb {
-    width: 78px;
-    height: 78px;
-    border-radius: 16px;
-    border: 2.5px solid var(--ink);
-  }
-
-  .pk-dl-row {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .pk-dl {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 800;
-    padding: 0.28rem 0.6rem;
-    border-radius: 8px;
-    background: var(--bg-elevated);
-    border: 2px solid var(--border-ink);
-    text-decoration: none;
-  }
-
-  .pk-sub {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--fg-muted);
-    margin-bottom: 0.55rem;
-    font-weight: 700;
-  }
-
-  .swatch-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.6rem;
-  }
-
-  .swatch-btn {
-    padding: 0.7rem 0.55rem;
-    border-radius: 12px;
-    border: 2.5px solid var(--ink);
-    background: var(--sw);
-    color: var(--swf);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.15rem;
-    cursor: pointer;
-    box-shadow: 3px 3px 0 var(--ink);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-  }
-
-  .swatch-status {
-    margin: 0.55rem 0 0;
-    min-height: 1.2em;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--cobalt-bright);
   }
 
   @media (max-width: 860px) {
@@ -857,26 +600,6 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
       gap: 0.78rem;
     }
 
-    .press-row {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.55rem;
-    }
-
-    .press-btn {
-      width: 100%;
-      min-block-size: 44px;
-      justify-content: center;
-    }
-
-    .mail-pill {
-      min-block-size: 40px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
     .footer-lang-bar {
       padding: 0.95rem 1.05rem;
       gap: 0.85rem;
@@ -921,42 +644,81 @@ const subscriptionEndpoint = import.meta.env.PUBLIC_SUBSCRIPTION_API_URL;
   }
 
   @media (max-width: 560px) {
-    .pk-head {
-      padding: 1rem 1.05rem;
-    }
+  }
 
-    .pk-head h3 {
-      font-size: 1.18rem;
-    }
+  .studio-footer {
+    padding: 0 0 24px;
+  }
+  .studio-footer .signal-panel {
+    border: none;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    overflow: visible;
+  }
+  .studio-footer .signal-grid {
+    padding: 40px 0 20px;
+    gap: clamp(18px, 5vw, 80px);
+    align-items: start;
+  }
+  .studio-footer .signal-title {
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.25;
+    margin: 0 0 18px;
+  }
+  .studio-footer .signal-form {
+    margin: 0;
+  }
+  .studio-footer .signal-input,
+  .studio-footer .btn-tactile {
+    border-width: 2px;
+    box-shadow: 0 2px var(--hard-shadow);
+  }
+  .studio-footer .channel-card {
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+  .studio-footer .channel-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 22px;
+    margin: 10px 0;
+  }
+  .studio-footer .channel-link {
+    padding: 6px 0;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: none;
+    box-shadow: none;
+    font-size: 14px;
+    gap: 10px;
+    min-block-size: 36px;
+  }
+  .studio-footer .channel-link:hover {
+    color: var(--cobalt-bright);
+  }
 
-    .pk-close {
-      width: 40px;
-      height: 40px;
-    }
+  .studio-footer .footer-lang-bar {
+    background: none;
+    border-top: 1px solid var(--border-subtle);
+    padding: 18px 0;
+    margin: 0;
+  }
 
-    .pk-body {
-      padding: 1.05rem;
-      gap: 1rem;
-      max-height: calc(100dvh - 7.5rem);
-    }
+  .studio-footer .signal-input {
+    background: var(--bg-elevated);
+    color: var(--fg);
+    border-color: var(--card-ring);
+  }
 
-    .pk-preview-row {
-      grid-template-columns: 1fr;
-    }
+  .studio-footer .signal-input::placeholder {
+    color: var(--fg-muted);
+  }
 
-    .pk-dl {
-      min-block-size: 38px;
-      display: inline-flex;
-      align-items: center;
-      padding: 0.32rem 0.72rem;
-    }
-
-    .swatch-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .swatch-btn {
-      min-block-size: 56px;
-    }
+  .studio-footer .footer-legal-links {
+    flex-wrap: wrap;
   }
 </style>

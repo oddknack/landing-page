@@ -2,11 +2,7 @@
 import { getSiteContent, type Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopRail from './TopRail.astro';
-import HeroWorkbench from './HeroWorkbench.astro';
-import MarqueeTape from './MarqueeTape.astro';
-import WhoWeAre from './WhoWeAre.astro';
-import DebutGame from './DebutGame.astro';
-import KnackManifesto from './KnackManifesto.astro';
+import StudioHome from './StudioHome.astro';
 import SignalFooter from './SignalFooter.astro';
 import {
   buildStudioJsonLd,
@@ -35,12 +31,6 @@ const studioJsonLd = buildStudioJsonLd(locale, content);
   jsonLd={studioJsonLd}
 >
   <TopRail locale={locale} content={content} pagePath="" />
-  <main id="main-content">
-    <HeroWorkbench content={content} />
-    <MarqueeTape content={content} />
-    <WhoWeAre content={content} />
-    <DebutGame locale={locale} content={content} />
-    <KnackManifesto content={content} />
-  </main>
+  <StudioHome locale={locale} />
   <SignalFooter locale={locale} content={content} pagePath="" />
 </BaseLayout>

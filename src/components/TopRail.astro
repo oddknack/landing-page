@@ -1,5 +1,6 @@
 ---
 import { getLocaleMeta, LOCALE_LIST, localePath, type Locale, type SiteContent, type SubPage } from '../i18n';
+import { studioCopy } from '../i18n/studio';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -12,8 +13,15 @@ const { locale, content, pagePath = '' } = Astro.props;
 const currentMeta = getLocaleMeta(locale);
 const { nav } = content;
 const homeHref = localePath(locale, '');
-const cheekyHref = localePath(locale, 'cheeky-roll');
+
 const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${hash}`);
+const studio = studioCopy[locale];
+const links = [
+  { href: sectionHref('#debut'), label: studio.games },
+  { href: sectionHref('#notes'), label: studio.journal },
+  { href: sectionHref('#about'), label: studio.about },
+  { href: sectionHref('#signal'), label: nav.contact },
+];
 ---
 
 <header class="top-rail-wrap" id="site-header">
@@ -42,26 +50,7 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
       </a>
 
       <div class="nav-tabs">
-        <a href={sectionHref('#about')} class="tab-pill" style="--tab-acc:#4A65E8; --tab-fg:#F8F7F4;">
-          <span class="tab-badge">01</span><span>{nav.about}</span>
-        </a>
-        <a
-          href={cheekyHref}
-          class={`tab-pill tab-pill--featured ${pagePath === 'cheeky-roll' ? 'is-active' : ''}`}
-          aria-current={pagePath === 'cheeky-roll' ? 'page' : undefined}
-        >
-          <img class="game-nav-portrait" src="/brand/cheeky-roll-nav.webp" alt="" width="28" height="28" />
-          <span>{nav.game}</span>
-        </a>
-        <a href={sectionHref('#knack')} class="tab-pill" style="--tab-acc:#D6F34B; --tab-fg:#161820;">
-          <span class="tab-badge">03</span><span>{nav.knack}</span>
-        </a>
-        <a href={sectionHref('#notes')} class="tab-pill" style="--tab-acc:#FF6B4A; --tab-fg:#161820;">
-          <span class="tab-badge">04</span><span>{nav.notes}</span>
-        </a>
-        <a href={sectionHref('#signal')} class="tab-pill" style="--tab-acc:#161820; --tab-fg:#F8F7F4;">
-          <span class="tab-badge">05</span><span>{nav.contact}</span>
-        </a>
+        {links.map(({href, label}) => <a href={href} class="tab-pill">{label}</a>)}
       </div>
 
       <div class="rail-controls">
@@ -124,46 +113,13 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
 
         <div id="mobile-nav-popover" popover="auto" class="mobile-nav-popover" aria-label={nav.ariaLabel}>
           <ul class="mobile-nav-list">
-            <li>
-              <a href={sectionHref('#about')} class="mobile-nav-link" data-mobile-nav-link style="--tab-acc:#4A65E8; --tab-fg:#F8F7F4;">
-                <span class="mobile-nav-badge">01</span>
-                <span class="mobile-nav-text">{nav.about}</span>
-                <Icon name="arrow-right" size="15px" class="mobile-nav-arrow" />
-              </a>
-            </li>
-            <li>
-              <a
-                href={cheekyHref}
-                class={`mobile-nav-link mobile-nav-link--featured ${pagePath === 'cheeky-roll' ? 'is-active' : ''}`}
-                data-mobile-nav-link
-                aria-current={pagePath === 'cheeky-roll' ? 'page' : undefined}
-              >
-                <img class="game-nav-portrait" src="/brand/cheeky-roll-nav.webp" alt="" width="28" height="28" />
-                <span class="mobile-nav-text">{nav.game}</span>
-                <Icon name="arrow-right" size="15px" class="mobile-nav-arrow" />
-              </a>
-            </li>
-            <li>
-              <a href={sectionHref('#knack')} class="mobile-nav-link" data-mobile-nav-link style="--tab-acc:#D6F34B; --tab-fg:#161820;">
-                <span class="mobile-nav-badge">03</span>
-                <span class="mobile-nav-text">{nav.knack}</span>
-                <Icon name="arrow-right" size="15px" class="mobile-nav-arrow" />
-              </a>
-            </li>
-            <li>
-              <a href={sectionHref('#notes')} class="mobile-nav-link" data-mobile-nav-link style="--tab-acc:#FF6B4A; --tab-fg:#161820;">
-                <span class="mobile-nav-badge">04</span>
-                <span class="mobile-nav-text">{nav.notes}</span>
-                <Icon name="arrow-right" size="15px" class="mobile-nav-arrow" />
-              </a>
-            </li>
-            <li>
-              <a href={sectionHref('#signal')} class="mobile-nav-link" data-mobile-nav-link style="--tab-acc:#161820; --tab-fg:#F8F7F4;">
-                <span class="mobile-nav-badge">05</span>
-                <span class="mobile-nav-text">{nav.contact}</span>
-                <Icon name="arrow-right" size="15px" class="mobile-nav-arrow" />
-              </a>
-            </li>
+            {links.map(({href, label}) => (
+              <li>
+                <a href={href} class="mobile-nav-link" data-mobile-nav-link>
+                  <span class="mobile-nav-text">{label}</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
@@ -177,33 +133,6 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
 
   const lampBtn = document.getElementById('lamp-toggle');
   const brandChip = document.getElementById('rail-brand-chip');
-  const header = document.getElementById('site-header');
-
-  if (header) {
-    let previousScroll = Math.max(0, window.scrollY);
-    let scrollQueued = false;
-    const showHeader = () => header.removeAttribute('data-scroll-hidden');
-
-    window.addEventListener('scroll', () => {
-      if (scrollQueued) return;
-      scrollQueued = true;
-      requestAnimationFrame(() => {
-        scrollQueued = false;
-        const scroll = Math.max(0, window.scrollY);
-        const distance = scroll - previousScroll;
-        const hasOpenPopover = Boolean(header.querySelector(':popover-open'));
-        if (scroll <= header.offsetHeight || hasOpenPopover || header.querySelector(':focus-visible')) {
-          showHeader();
-          previousScroll = scroll;
-        } else if (Math.abs(distance) >= 8) {
-          if (distance < 0) showHeader();
-          else header.setAttribute('data-scroll-hidden', '');
-          previousScroll = scroll;
-        }
-      });
-    }, { passive: true });
-  }
-
   lampBtn?.addEventListener('click', () => {
     toggleColorScheme();
     sfx.playClick(760);
@@ -240,48 +169,32 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
 <style>
   .top-rail-wrap {
     position: sticky;
-    top: max(0.55rem, env(safe-area-inset-top, 0px));
+    top: 0;
     z-index: 50;
-    padding-top: 0.6rem;
+    padding-top: env(safe-area-inset-top, 0px);
+    --rail-progress: 0;
     pointer-events: none;
-    opacity: 1;
-    translate: 0 0;
+    --rail-lift: calc(-6px * var(--rail-progress));
   }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .top-rail-wrap {
-      transition:
-        translate 240ms cubic-bezier(0.23, 1, 0.32, 1),
-        opacity 210ms ease;
-    }
-
-    .top-rail-wrap[data-scroll-hidden]:not(:has(:focus-visible)):not(:has(:popover-open)) {
-      transition-duration: 150ms, 125ms;
-    }
+  /* Keep the sticky box in flow while its surface and controls rise together. */
+  .top-rail-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: light-dark(#fbfaf5, #14161f);
+    transform: translateY(calc(2 * var(--rail-lift)));
+    box-shadow: 0 5px 18px rgb(10 16 40 / calc(.09 * var(--rail-progress)));
   }
-
-  .top-rail-wrap[data-scroll-hidden]:not(:has(:focus-visible)):not(:has(:popover-open)) {
-    opacity: 0;
-    translate: 0 calc(-100% - 1.5rem);
-  }
-
-  .top-rail-wrap[data-scroll-hidden]:not(:has(:focus-visible)):not(:has(:popover-open)) .top-rail {
-    pointer-events: none;
-  }
-
   .top-rail {
-    pointer-events: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.45rem 0.65rem;
-    background: var(--bg-elevated);
-    border: var(--ink-width) solid var(--border-ink);
-    border-radius: 18px;
-    box-shadow: 5px 5px 0 var(--hard-shadow);
+    min-height: 76px;
+    transform: translateY(var(--rail-lift));
+    pointer-events: auto;
   }
-
   .brand-chip {
     display: inline-flex;
     align-items: center;
@@ -353,34 +266,6 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
       transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .tab-badge {
-    display: inline-grid;
-    place-items: center;
-    min-width: 24px;
-    height: 22px;
-    padding-inline: 0.28rem;
-    border-radius: 7px;
-    border: 2px solid var(--border-ink);
-    background: var(--bg-muted);
-    color: var(--fg);
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    box-shadow: 1.5px 1.5px 0 var(--hard-shadow);
-    transform: rotate(-4deg);
-    transition:
-      background-color 140ms ease,
-      color 140ms ease,
-      transform 180ms cubic-bezier(0.34, 1.8, 0.64, 1),
-      box-shadow 140ms ease;
-  }
-
-  .tab-pill:nth-child(even) .tab-badge {
-    transform: rotate(4deg);
-  }
-
   .tab-pill:hover,
   .tab-pill.is-active {
     background: var(--bg-muted);
@@ -389,45 +274,9 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
     transform: translate(-1px, -1.5px);
   }
 
-  .tab-pill:hover .tab-badge,
-  .tab-pill.is-active .tab-badge {
-    background: var(--tab-acc);
-    color: var(--tab-fg);
-    border-color: var(--ink);
-    box-shadow: 2px 2px 0 var(--ink);
-    transform: rotate(-8deg) scale(1.08);
-  }
-
   .tab-pill:active {
     transform: translate(1.5px, 1.5px);
     box-shadow: 0.5px 0.5px 0 var(--hard-shadow);
-  }
-
-  .tab-pill--featured,
-  .tab-pill--featured:hover,
-  .tab-pill--featured.is-active {
-    height: 40px;
-    background: var(--yellow);
-    color: var(--ink);
-    border-color: var(--ink);
-    box-shadow: 2px 2px 0 var(--ink);
-    font-family: var(--font-display);
-    font-size: 1rem;
-    letter-spacing: -0.035em;
-  }
-
-  .tab-pill--featured:hover {
-    box-shadow: 3px 3px 0 var(--ink);
-  }
-
-  .game-nav-portrait {
-    display: block;
-    width: 28px;
-    height: 28px;
-    flex: none;
-    border: 1.5px solid var(--ink);
-    border-radius: 6px;
-    object-fit: cover;
   }
 
   .rail-controls {
@@ -454,7 +303,9 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
     font-weight: 700;
     cursor: pointer;
     box-shadow: 2px 2px 0 var(--hard-shadow);
-    transition: transform 100ms ease, box-shadow 100ms ease;
+    transition:
+      transform 100ms ease,
+      box-shadow 100ms ease;
     white-space: nowrap;
   }
 
@@ -515,7 +366,10 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
     font-size: 0.96rem;
     font-weight: 800;
     box-shadow: 2.5px 2.5px 0 var(--hard-shadow);
-    transition: transform 110ms ease, background-color 120ms ease, box-shadow 110ms ease;
+    transition:
+      transform 110ms ease,
+      background-color 120ms ease,
+      box-shadow 110ms ease;
   }
 
   .mobile-nav-link:active {
@@ -523,45 +377,9 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
     box-shadow: 0.5px 0.5px 0 var(--hard-shadow);
   }
 
-  .mobile-nav-link--featured {
-    background: var(--yellow);
-    color: var(--ink);
-    border-color: var(--ink);
-    box-shadow: 2.5px 2.5px 0 var(--ink);
-  }
-
-  .mobile-nav-link--featured.is-active {
-    outline: 2.5px solid var(--cobalt);
-    outline-offset: -5px;
-  }
-
-  .mobile-nav-badge {
-    display: inline-grid;
-    place-items: center;
-    min-width: 28px;
-    height: 26px;
-    padding-inline: 0.3rem;
-    border-radius: 8px;
-    border: 2px solid var(--ink);
-    background: var(--tab-acc);
-    color: var(--tab-fg);
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 800;
-    line-height: 1;
-    box-shadow: 1.5px 1.5px 0 var(--ink);
-    transform: rotate(-3deg);
-    flex-shrink: 0;
-  }
-
   .mobile-nav-text {
     flex: 1;
     min-inline-size: 0;
-  }
-
-  .mobile-nav-arrow {
-    opacity: 0.55;
-    flex-shrink: 0;
   }
 
   /* Language Popover List */
@@ -586,7 +404,9 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
     text-decoration: none;
     font-size: 0.86rem;
     font-weight: 700;
-    transition: background-color 120ms ease, border-color 120ms ease;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
   }
 
   .lang-option:hover {
@@ -608,21 +428,18 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
   }
 
   @media (max-width: 1040px) {
-    .nav-tabs .tab-pill:not(.tab-pill--featured) {
-      display: none;
-    }
-
     .ctrl-btn--menu {
       display: inline-flex;
     }
   }
 
   @media (max-width: 640px) {
+    .top-rail-wrap {
+      --rail-lift: calc(-3px * var(--rail-progress));
+    }
     .top-rail {
       gap: 0.4rem;
-      padding: 0.38rem 0.45rem;
-      border-radius: 16px;
-      box-shadow: 4px 4px 0 var(--hard-shadow);
+      min-height: 62px;
     }
 
     .brand-chip {
@@ -636,20 +453,6 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
 
     .nav-tabs {
       padding: 0;
-    }
-
-    .tab-pill--featured,
-    .tab-pill--featured:hover,
-    .tab-pill--featured.is-active {
-      height: 40px;
-      gap: 0.35rem;
-      padding-inline: 0.32rem 0.56rem;
-      font-size: 0.92rem;
-    }
-
-    .game-nav-portrait {
-      width: 26px;
-      height: 26px;
     }
 
     .rail-controls {
@@ -680,6 +483,61 @@ const sectionHref = (hash: string) => (pagePath === '' ? hash : `${homeHref}${ha
     .ctrl-btn--lang span,
     .ctrl-btn--lang :global(.lang-caret) {
       display: none;
+    }
+  }
+
+  .nav-tabs .tab-pill:last-child {
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 0 2px var(--ink);
+  }
+
+  .brand-label {
+    display: flex;
+  }
+  .brand-label small {
+    display: none;
+  }
+  .brand-label strong {
+    font-size: clamp(18px, 3.5vw, 26px);
+  }
+  .nav-tabs {
+    margin-left: auto;
+    flex: 0 1 auto;
+    gap: 12px;
+  }
+  .ctrl-btn {
+    border-width: 1.5px;
+    box-shadow: none;
+  }
+
+  @media (max-width: 365px) {
+    .brand-label small {
+      display: none;
+    }
+    .brand-label strong {
+      font-size: 16px;
+    }
+  }
+
+  .ctrl-btn--lang {
+    background: var(--bg-elevated);
+    color: var(--fg);
+    border-color: var(--border-subtle);
+  }
+
+  .top-rail .nav-tabs .tab-pill:last-child {
+    padding-inline: 16px;
+  }
+
+  @media (max-width: 1120px) {
+    .nav-tabs {
+      display: none;
+    }
+    .ctrl-btn--menu {
+      display: inline-flex;
     }
   }
 </style>
