@@ -1,16 +1,13 @@
 ---
 import { cheekyRollMediaBase, studioMedia } from '../lib/cheeky-media';
-import type { Locale } from '../i18n';
 
-interface Props { index: number; locale: Locale; title: string }
-const { index, locale, title } = Astro.props;
-const replay: Record<Locale,string> = {
-  'zh-cn': '重播', 'zh-tw': '重播', en: 'Replay', ja: 'もう一度', ko: '다시 보기', fr: 'Revoir', es: 'Repetir',
-};
+
+interface Props { index: number; title: string }
+const { index, title } = Astro.props;
 const x = index === 0 ? 82 : 146;
 const hedge = studioMedia + '/tile-hedge-meadow.webp';
 ---
-<button type="button" class="step-demo" data-step={index} aria-label={`${replay[locale]} · ${title}`} title={replay[locale]}>
+<button type="button" class="step-demo" data-step={index} aria-label={title} hidden={index !== 0}>
   <svg viewBox="0 0 420 210" aria-hidden="true">
     <rect width="420" height="210" fill="#abdb48" />
     {[-14,50,114,178,242,306,370].map(left => (
@@ -50,71 +47,36 @@ const hedge = studioMedia + '/tile-hedge-meadow.webp';
       </g>
     ))}
   </svg>
-  <span aria-hidden="true">↻</span>
 </button>
-
-<script>
-  const demos = Array.from(document.querySelectorAll<HTMLButtonElement>('.step-demo'));
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries.filter(e => e.intersectionRatio >= 0.55);
-    visible.forEach(({ target }, i) => {
-      observer.unobserve(target);
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const demo = target as HTMLButtonElement;
-        demo.style.setProperty('--delay', i * 1.1 + 's');
-        demo.classList.add('playing');
-      }
-    });
-  }, { threshold: 0.55 });
-  for (const demo of demos) {
-    // Restore the starting position so the pickup targets stay visible after playback.
-    demo.querySelector('.pointer')?.addEventListener('animationend', () => {
-      demo.classList.remove('playing');
-    });
-    observer.observe(demo);
-    demo.addEventListener('click', () => {
-      observer.unobserve(demo);
-      demo.classList.remove('playing');
-      demo.style.setProperty('--delay', '0s');
-      void demo.offsetWidth;
-      demo.classList.add('playing');
-    });
-  }
-</script>
 <style>
   .step-demo {
     display: block;
-    position: relative;
-    background: #abdb48;
-    border: none;
-    padding: 0;
-    border-radius: 14px;
-    overflow: hidden;
-    cursor: pointer;
     width: 100%;
-    margin-bottom: 8px;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    touch-action: pan-y;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #abdb48;
+  }
+  .step-demo[hidden] {
+    display: none;
   }
   .step-demo svg {
     display: block;
     width: 100%;
     height: auto;
   }
-  .step-demo span {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    color: white;
-    background: #151721cc;
-    font: 22px/1 system-ui;
-  }
-  .step-demo:hover span,
-  .step-demo:focus-visible span {
-    background: #334bd6;
+  @media (prefers-reduced-motion: no-preference) {
+    .step-demo:not(.playing) .pointer {
+      animation: hint 1.25s ease-in-out infinite alternate;
+    }
+    @keyframes hint {
+      to {
+        transform: translate(3px, 7px);
+      }
+    }
   }
   .ball,
   .snack {
@@ -126,7 +88,7 @@ const hedge = studioMedia + '/tile-hedge-meadow.webp';
     opacity: 0;
   }
   .playing :is(.pointer, .pulse, .snack, .walk, .ball, .route, .check) {
-    animation: var(--move) 3s ease-in-out var(--delay, 0s) both;
+    animation: var(--move) var(--play-time, 800ms) ease-in-out both;
   }
   .pointer {
     --move: tap;

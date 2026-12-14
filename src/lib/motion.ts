@@ -288,7 +288,14 @@ export function initStudioMotion(): void {
   if (gameHero) {
     animate(gameHero, { opacity: [0, 1], y: [22, 0] }, { type: spring, stiffness: 300, damping: 24 });
   }
-  animateRevealGroup('.cr-pillar', { y: 24, staggerStep: 0.08, scaleFrom: 0.95 });
+  animateRevealGroup('.forms article', { y: 18, staggerStep: 0.08, scaleFrom: 0.985 });
+  animateRevealGroup('.worlds a', { y: 20, staggerStep: 0.09, scaleFrom: 0.98 });
+  const sunset = document.querySelector<HTMLElement>('.game-hero .sunset');
+  if (sunset && gameHero && matchMedia('(min-width: 801px)').matches) {
+    scroll(animate(sunset, { y: ['-1.5%', '1.5%'], scale: [1.04, 1.04] }, { ease: 'linear' }), {
+      target: gameHero, offset: ['start end', 'end start'],
+    });
+  }
   animateRevealGroup('.shot-card', { y: 24, staggerStep: 0.08, scaleFrom: 0.96 });
 
   // Studio Notes Accordion items & Signal Footer

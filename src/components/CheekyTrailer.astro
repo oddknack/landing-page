@@ -1,5 +1,4 @@
 ---
-import { trailer } from '../lib/cheeky-media';
 import type { Locale } from '../i18n';
 import { studioCopy } from '../i18n/studio';
 interface Props { locale: Locale }
@@ -10,25 +9,32 @@ const c = studioCopy[Astro.props.locale];
       <h3 id="trailer-title">{c.tour}</h3>
       <button type="button" data-dialog-close aria-label={c.close} autofocus>×</button>
     </div>
-    <video src={trailer} aria-label={c.tour} preload="none" controls playsinline></video>
+    <video aria-label={c.tour} preload="none" controls playsinline></video>
   </dialog>
 <script>
   import { wireDialog } from '../lib/dialog';
   const player = document.querySelector<HTMLDialogElement>('#trailer');
   const video = player?.querySelector('video');
-  if (player && video) {
+  const title = player?.querySelector('h3');
+  if (player && video && title) {
     wireDialog(player);
-    document.querySelectorAll('[aria-controls="trailer"]').forEach((link) => {
+    document.querySelectorAll<HTMLAnchorElement>('[aria-controls="trailer"]').forEach((link) => {
       link.addEventListener('click', (event) => {
         if (event instanceof MouseEvent && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
         event.preventDefault();
+        const label = link.dataset.videoTitle || link.textContent?.trim() || 'Cheeky Roll';
+        title.textContent = label;
+        video.setAttribute('aria-label', label);
+        player.classList.toggle('portrait', link.hasAttribute('data-portrait'));
+        video.src = link.href;
         player.showModal();
         void video.play().catch(() => video.focus());
       });
     });
     player.addEventListener('close', () => {
       video.pause();
-      video.currentTime = 0;
+      video.removeAttribute('src');
+      video.load();
     });
   }
 </script>
@@ -44,6 +50,20 @@ const c = studioCopy[Astro.props.locale];
     background: var(--bg-elevated);
     box-shadow: 0 8px 32px #0003;
     overflow: auto;
+  }
+  #trailer.portrait {
+    width: min(450px, 94vw, calc((100dvh - 126px) * 9 / 16));
+  }
+  #trailer.portrait video {
+    aspect-ratio: 9 / 16;
+  }
+  @media (max-height: 500px) {
+    #trailer.portrait {
+      width: min(94vw, 360px);
+    }
+    #trailer.portrait video {
+      max-height: calc(100dvh - 118px);
+    }
   }
   .player-bar {
     display: flex;

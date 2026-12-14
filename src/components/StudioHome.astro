@@ -2,7 +2,8 @@
 import { localePath, type Locale } from '../i18n';
 import { studioCopy } from '../i18n/studio';
 import { STUDIO_EMAIL } from '../lib/contact';
-import { studioMedia, trailer } from '../lib/cheeky-media';
+import { guide } from '../i18n/cheeky-guide';
+import { cheekyRollMediaBase, studioMedia, trailer, worldClips } from '../lib/cheeky-media';
 import CheekyTrailer from './CheekyTrailer.astro';
 import CheekyActions from './CheekyActions.astro';
 interface Props {
@@ -12,11 +13,6 @@ const { locale } = Astro.props;
 const c = studioCopy[locale];
 const details = localePath(locale, 'cheeky-roll');
 
-const posts = [
-  { image: 'honey', category: c.design, title: c.honey },
-  { image: 'bounce', category: c.video, title: c.tour, href: trailer },
-  { image: 'snow', category: c.release, title: c.launch, href: details },
-];
 ---
 
 <main class="container studio-home" id="main-content">
@@ -70,7 +66,7 @@ const posts = [
         <b>{c.game}</b>
         {c.features}
       </span>
-      <a href={trailer} aria-haspopup="dialog" aria-controls="trailer">{c.trailer}</a>
+      <a href={trailer} data-video-title={c.tour} aria-haspopup="dialog" aria-controls="trailer">{c.trailer}</a>
     </div>
   </section>
   <section id="notes">
@@ -83,24 +79,27 @@ const posts = [
       )}
     </div>
     <div class="cards">
-      {posts.map(({ image, category, title, href }) => {
-        const Tag = href ? 'a' : 'button';
-        return (
-          <Tag
-            class="card"
-            href={href}
-            aria-haspopup={href === details ? undefined : 'dialog'}
-            aria-controls={href === trailer ? 'trailer' : !href ? 'note' : undefined}
-          >
-            <span class="thumb">
-              <img src={`${studioMedia}/${image}.webp`} alt="" loading="lazy" />
-              {href === trailer && <i>▶　00:26</i>}
-            </span>
-            <small>{category}</small>
-            <b>{title}</b>
-          </Tag>
-        );
-      })}
+      {worldClips.map(({ image, level, time }, i) => (
+        <a
+          class="card"
+          href={`${cheekyRollMediaBase}/clip-${image}.mp4`}
+          aria-haspopup="dialog"
+          aria-controls="trailer"
+          data-video-title={guide[locale].clips[i]}
+          data-portrait
+        >
+          <span class="thumb">
+            <img src={`${studioMedia}/${image}.webp`} alt="" loading="lazy" />
+            <i>▶　{time}</i>
+          </span>
+          <small>{c.video} · Lv. {level}</small>
+          <b>{guide[locale].clips[i]}</b>
+        </a>
+      ))}
+    </div>
+    <div class="news-links">
+      <button type="button" aria-controls="note" aria-haspopup="dialog">{c.design} · {c.honey}</button>
+      <a href={details}>{c.release} · {c.launch}</a>
     </div>
     <dialog id="note" class="odd-dialog" closedby="any" aria-labelledby="note-title">
       <img src={`${studioMedia}/honey.webp`} alt="" loading="lazy" />
@@ -418,6 +417,30 @@ const posts = [
   .card:hover b {
     color: var(--blue);
   }
+  .news-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 24px;
+    padding-top: 18px;
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .news-links button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+  }
+  .news-links :is(button, a):hover {
+    text-decoration: underline;
+  }
   #note {
     width: min(92vw, 590px);
     padding: 22px;
@@ -585,7 +608,10 @@ const posts = [
       aspect-ratio: 1.48;
     }
     .thumb i {
-      display: none;
+      right: 5px;
+      bottom: 5px;
+      font-size: 10px;
+      padding: 4px 7px;
     }
     .card small {
       align-self: end;
