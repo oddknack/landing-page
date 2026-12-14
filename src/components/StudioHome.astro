@@ -2,6 +2,8 @@
 import { localePath, type Locale } from '../i18n';
 import { studioCopy } from '../i18n/studio';
 import { STUDIO_EMAIL } from '../lib/contact';
+import { studioMedia, trailer } from '../lib/cheeky-media';
+import CheekyTrailer from './CheekyTrailer.astro';
 import CheekyActions from './CheekyActions.astro';
 interface Props {
   locale: Locale;
@@ -9,7 +11,7 @@ interface Props {
 const { locale } = Astro.props;
 const c = studioCopy[locale];
 const details = localePath(locale, 'cheeky-roll');
-const trailer = '/studio/cheeky-roll-trailer.mp4';
+
 const posts = [
   { image: 'honey', category: c.design, title: c.honey },
   { image: 'bounce', category: c.video, title: c.tour, href: trailer },
@@ -19,8 +21,8 @@ const posts = [
 
 <main class="container studio-home" id="main-content">
   <section class="intro" id="top">
-    <img class="sticker berry" src="/studio/snack-strawberry.webp" alt="" draggable="false" />
-    <img class="sticker star" src="/studio/icon-star.webp" alt="" draggable="false" />
+    <img class="sticker berry" src={`${studioMedia}/snack-strawberry.webp`} alt="" draggable="false" />
+    <img class="sticker star" src={`${studioMedia}/icon-star.webp`} alt="" draggable="false" />
     <h1>
       {c.slogan}{['en', 'fr', 'es', 'ko'].includes(locale) ? ' ' : ''}<span>{c.accent}
         <svg viewBox="0 0 260 16" aria-hidden="true">
@@ -51,13 +53,13 @@ const posts = [
         class="art"
         alt=""
         fetchpriority="high"
-        src="/studio/meadow.webp"
-        srcset="/studio/meadow-small.webp 1120w, /studio/meadow.webp 2048w"
+        src={`${studioMedia}/meadow.webp`}
+        srcset={`${studioMedia}/meadow-small.webp 1120w, ${studioMedia}/meadow.webp 2048w`}
         sizes="(max-width:760px) 135vw, (max-width:1200px) 100vw, 1180px"
       />
       <div class="copy">
         <h3>
-          <img class="logo" src="/studio/logo-en.webp" width="760" height="463" alt="Cheeky Roll" />
+          <img class="logo" src={`${studioMedia}/logo-en.webp`} width="760" height="463" alt="Cheeky Roll" />
         </h3>
         <p>{c.pitch}</p>
         <CheekyActions locale={locale} />
@@ -91,7 +93,7 @@ const posts = [
             aria-controls={href === trailer ? 'trailer' : !href ? 'note' : undefined}
           >
             <span class="thumb">
-              <img src={`/studio/${image}.webp`} alt="" loading="lazy" />
+              <img src={`${studioMedia}/${image}.webp`} alt="" loading="lazy" />
               {href === trailer && <i>▶　00:26</i>}
             </span>
             <small>{category}</small>
@@ -101,7 +103,7 @@ const posts = [
       })}
     </div>
     <dialog id="note" class="odd-dialog" closedby="any" aria-labelledby="note-title">
-      <img src="/studio/honey.webp" alt="" loading="lazy" />
+      <img src={`${studioMedia}/honey.webp`} alt="" loading="lazy" />
       <h3 id="note-title">{c.honey}</h3>
       <p>{c.note}</p>
       <div class="row">
@@ -112,13 +114,7 @@ const posts = [
       </div>
     </dialog>
   </section>
-  <dialog id="trailer" class="odd-dialog" closedby="any" aria-labelledby="trailer-title">
-    <div class="player-bar">
-      <h3 id="trailer-title">{c.tour}</h3>
-      <button type="button" data-dialog-close aria-label={c.close} autofocus>×</button>
-    </div>
-    <video src={trailer} aria-label={c.tour} preload="none" controls playsinline></video>
-  </dialog>
+  <CheekyTrailer locale={locale} />
   <section id="about" class="about">
     <div id="knack">
       <span class="label" lang="en">
@@ -137,23 +133,6 @@ const posts = [
   import '../lib/store-campaign';
   import { wireDialog } from '../lib/dialog';
   import { sfx } from '../lib/sfx';
-  const player = document.querySelector<HTMLDialogElement>('#trailer');
-  const video = player?.querySelector('video');
-  if (player && video) {
-    wireDialog(player);
-    document.querySelectorAll('[aria-controls="trailer"]').forEach((link) => {
-      link.addEventListener('click', (event) => {
-        if (event instanceof MouseEvent && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
-        event.preventDefault();
-        player.showModal();
-        void video.play().catch(() => video.focus());
-      });
-    });
-    player.addEventListener('close', () => {
-      video.pause();
-      video.currentTime = 0;
-    });
-  }
   const note = document.querySelector<HTMLDialogElement>('#note');
   if (note) {
     wireDialog(note);
@@ -455,47 +434,6 @@ const posts = [
   }
   #note p {
     line-height: 1.8;
-  }
-  :global(html:has(#trailer[open])) {
-    scrollbar-gutter: stable;
-    overflow: hidden;
-  }
-  #trailer {
-    width: min(940px, 94vw, calc((100dvh - 120px) * 16 / 9));
-    border: 2px solid var(--border-ink);
-    border-radius: 20px;
-    background: var(--bg-elevated);
-    box-shadow: 0 8px 32px #0003;
-    overflow: auto;
-  }
-  .player-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 8px 6px 20px;
-    gap: 8px;
-  }
-  .player-bar h3 {
-    font-size: clamp(15px, 2vw, 20px);
-  }
-  .player-bar button {
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font-size: 28px;
-    cursor: pointer;
-    flex: 0 0 44px;
-    height: 44px;
-    border-radius: 50%;
-  }
-  .player-bar button:hover {
-    background: var(--bg-muted);
-  }
-  #trailer video {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: black;
   }
   .about .question {
     color: #ffef9b;
