@@ -1,7 +1,7 @@
 ---
 import { getSiteContent, getSubpageContent, localePath, type Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TopRail from './TopRail.astro';
+import DeliveryStory from './DeliveryStory.astro';
 import SignalFooter from './SignalFooter.astro';
 import MeadowSound from './MeadowSound.astro';
 import CheekyStep from './CheekyStep.astro';
@@ -29,7 +29,6 @@ const content = getSiteContent(locale);
 const sub = getSubpageContent(locale);
 const game = sub.cheekyRoll;
 const features = CHEEKY_STORE_INFO[locale].featureChips;
-const homeHref = localePath(locale, '');
 const gameplayVideoUrl = `${cheekyRollMediaBase}/gameplay-demo-en.mp4`;
 const gallery = [
   { file: 'home-en.webp', alt: game.galleryAlt.home },
@@ -54,15 +53,6 @@ const totalSlides = gallery.length + 1;
 const copy = studioCopy[locale];
 const rules = guide[locale];
 const [, , complete, replay, worlds] = sceneLabels[locale];
-const breadcrumbLabel: Record<Locale, string> = {
-  'zh-cn': '面包屑导航',
-  'zh-tw': '麵包屑導覽',
-  en: 'Breadcrumb',
-  ja: 'パンくずリスト',
-  ko: '현재 위치',
-  fr: 'Fil d’Ariane',
-  es: 'Ruta de navegación',
-};
 const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
 ---
 
@@ -78,67 +68,44 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
   appleAppId={CHEEKY_ROLL_APPLE_APP_ID}
   jsonLd={gameJsonLd}
 >
-  <TopRail locale={locale} content={content} pagePath="cheeky-roll" />
+  <a class="studio-return" href={localePath(locale, '')}>
+    <Icon name="arrow-left" size="16px" />
+    {game.backToStudio}
+  </a>
+  <div class="sound-control"><MeadowSound locale={locale} /></div>
 
   <main id="main-content" class="game-main">
-    <div class="container">
-      <!-- Top Breadcrumb -->
-      <nav class="crumb-row" aria-label={breadcrumbLabel[locale]}>
-        <a href={homeHref} class="crumb-back">
-          <Icon name="arrow-left" />
-          <span>{game.backToStudio}</span>
-        </a>
-        <MeadowSound locale={locale} />
-      </nav>
-
-      <section class="game-hero sticker-card">
+      <section class="game-hero">
         <img class="sunset" src={`${studioMedia}/sunset.webp`} alt="" width="2048" height="1152" fetchpriority="high" />
         <div class="hero-copy">
           <h1><img src={`${studioMedia}/logo-en.webp`} alt={copy.game} width="760" height="463" /></h1>
           <h2>{game.subtitle}</h2>
           <p>{game.overview[0]}</p>
           <CheekyActions locale={locale} />
+          <div class="media-tools">
+            <a class="watch" href={`${cheekyRollMediaBase}/clip-intro.mp4`} data-video-title={rules.intro} data-portrait aria-haspopup="dialog" aria-controls="trailer">
+              <span aria-hidden="true">▶</span>{copy.video} · 0:09
+            </a>
+          </div>
         </div>
-        <a class="watch" href={`${cheekyRollMediaBase}/clip-intro.mp4`} data-video-title={rules.intro} data-portrait aria-haspopup="dialog" aria-controls="trailer">
-          <span aria-hidden="true">▶</span>{copy.video} · 0:09
+        <a class="down" href="#story">
+          <span>{rules.heading}</span>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m4 4 5 4 5-4" />
+            <path d="M4 10l5 4 5-4" />
+          </svg>
         </a>
       </section>
       <CheekyTrailer locale={locale} />
-      <ul class="features">
-        {features.map((feature) => <li>{feature}</li>)}
-      </ul>
-
-      <section class="sub-section">
-        <h2 class="sub-h2">{rules.heading}</h2>
-        <div class="forms">
-          <article>
-            <img src={`${studioMedia}/hamster-slim-front.webp`} alt="" width="116" height="116" />
-            <h3>{rules.walk}</h3>
-            <p>{rules.tap}</p>
-          </article>
-          <article>
-            <img src={`${cheekyRollMediaBase}/hamster-ball-front.webp`} alt="" width="116" height="116" />
-            <h3>{rules.roll}</h3>
-            <p>{rules.swipe}</p>
-          </article>
-        </div>
-        <div class="delivery">
-          <div aria-hidden="true">
-            <img src={`${studioMedia}/snack-strawberry.webp`} width="34" height="34" alt="" />
-            <span>→</span>
-            <img src={`${studioMedia}/nest-strawberry.webp`} width="46" height="46" alt="" />
-          </div>
-          <p>{rules.delivery}</p>
-        </div>
-      </section>
-
+      <DeliveryStory locale={locale} />
+    <div class="container">
       <section class="sub-section">
         <h2 class="sub-h2">{game.pillarsHeading}</h2>
         <div class="delivery-game" data-complete={complete}>
           <div class="field">
             <div class="field-controls">
-              <strong>LEVEL 01</strong>
-              <MeadowSound locale={locale} />
+              <strong>LEVEL 02</strong>
             </div>
             {game.pillars.map((p, idx) => <CheekyStep index={idx} title={p.title} />)}
             <div class="game-status">
@@ -160,6 +127,9 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
       </section>
 
       <section class="sub-section">
+        <ul class="features">
+          {features.map((feature) => <li>{feature}</li>)}
+        </ul>
         <h2 class="sub-h2">{worlds}</h2>
         <p class="world-tip">{game.overview[1]}</p>
         <div class="worlds">
@@ -177,7 +147,6 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
       <section class="sub-section">
         <div class="gallery-head">
           <h2 class="sub-h2">{game.galleryHeading}</h2>
-          <p class="gallery-sub">{rules.example}</p>
         </div>
         <div class="gallery-carousel" role="region" aria-roledescription="carousel" aria-label={game.galleryHeading}>
           <div class="gallery-grid" id="cr-gallery-track" tabindex="0" role="group" aria-label={game.galleryHeading}>
@@ -270,7 +239,6 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
         </div>
       </section>
     </div>
-    <div class="floating-sound" hidden><MeadowSound locale={locale} /></div>
   </main>
 
   <SignalFooter locale={locale} content={content} pagePath="cheeky-roll" game="cheeky-roll" />
@@ -278,6 +246,10 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
 
 <script>
   import '../lib/meadow-demo';
+
+  import { connectCover } from '../lib/cover-motion';
+
+  connectCover(document.querySelector('.down')!, document.querySelector('#story')!);
 
   const preview = document.querySelector<HTMLVideoElement>('.gameplay-video');
   if (preview && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -413,34 +385,8 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
 
 <style>
   .game-main {
-    padding-top: 1.4rem;
     padding-bottom: 1.5rem;
   }
-
-  .crumb-row {
-    justify-content: space-between;
-    gap: 6px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-bottom: 1.25rem;
-  }
-
-  .crumb-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--font-mono);
-    font-size: 0.84rem;
-    font-weight: 800;
-    text-decoration: none;
-    transition: transform 120ms ease;
-  }
-
-  .crumb-back:hover {
-    transform: translateX(-2px);
-  }
-
   :global(body:has(.game-main)) {
     background: light-dark(#fbfaf5, #14161f);
   }
@@ -450,15 +396,85 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     border-radius: 22px;
     box-shadow: 0 4px var(--hard-shadow);
   }
-  .floating-sound {
-    position: fixed;
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(14px, env(safe-area-inset-bottom));
+  :global(html:has(.game-main)) {
+    scroll-padding-top: 0;
+  }
+  .studio-return,
+  .sound-control {
+    top: calc(clamp(14px, 2vw, 30px) + env(safe-area-inset-top, 0px));
     z-index: 30;
-    border-radius: 28px;
-    box-shadow: 0 3px 12px #0d123c30;
+    border-radius: 999px;
+    box-shadow: 0 2px 12px #48280818;
+  }
+  .studio-return {
+    position: absolute;
+    left: max(clamp(14px, 2.5vw, 44px), env(safe-area-inset-left));
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 15px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #352214;
+    background: #fffaf0df;
+    text-decoration: none;
+  }
+  .studio-return:hover {
+    background: white;
+  }
+  .sound-control {
+    position: fixed;
+    right: max(clamp(14px, 2.5vw, 44px), env(safe-area-inset-right));
+    display: grid;
+  }
+  .media-tools,
+  .down {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .media-tools {
+    margin-top: 22px;
+  }
+  .down {
+    position: absolute;
+    flex-wrap: nowrap;
+    gap: 8px;
+    line-height: 18px;
+    white-space: nowrap;
+    bottom: max(46px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff9e8ee;
+    color: #331d11;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 18px;
+    border-radius: 24px;
+    text-decoration: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .down path {
+      animation: guide-down 1.9s ease-in-out infinite;
+    }
+    .down path + path {
+      animation-delay: 150ms;
+    }
+  }
+  @keyframes guide-down {
+    0%, 60%, 100% { opacity: 0.78; transform: translateY(0); }
+    25% { opacity: 1; transform: translateY(2px); }
+    44% { opacity: 0.48; transform: translateY(1px); }
   }
   .game-hero {
+    min-height: 100dvh;
+    padding-top: calc(76px + env(safe-area-inset-top, 0px));
+    display: flex;
+    align-items: center;
+    padding-bottom: calc(48px + max(46px, env(safe-area-inset-bottom)));
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -482,13 +498,13 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     z-index: -1;
   }
   .hero-copy {
-    width: 51%;
+    width: min(51%, 820px);
     text-align: center;
     padding: clamp(30px, 4vw, 58px) 3%;
   }
   .hero-copy h1 {
     margin: 0 auto;
-    width: min(64%, 310px);
+    width: min(70%, 400px, 53svh);
     line-height: 0;
   }
   .hero-copy h1 img {
@@ -509,29 +525,25 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     text-wrap: balance;
   }
   .watch {
-    position: absolute;
-    bottom: 24px;
-    right: 24px;
     display: inline-flex;
     gap: 9px;
     align-items: center;
     text-decoration: none;
-    color: white;
-    background: #201611dc;
-    border: 1px solid #fff9;
+    color: #452b1a;
     padding: 11px 18px;
     border-radius: 30px;
     font-size: 14px;
     font-weight: 700;
   }
   .watch:hover {
-    background: #334de0;
+    color: #334de0;
+    text-decoration: underline;
   }
   .features {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     padding: 0;
-    margin: 28px 0 0;
+    margin: 0 0 42px;
     list-style: none;
     text-align: center;
     font-weight: 700;
@@ -544,94 +556,9 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
   .features li + li {
     border-left: 1px solid var(--border-subtle);
   }
-  .forms {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  .forms article {
-    display: grid;
-    grid-template-columns: 24% 1fr;
-    gap: 8px 22px;
-    padding: clamp(20px, 2.3vw, 34px);
-    border-radius: 22px;
-    background: light-dark(#e6edff, #202b47);
-  }
-  .forms article + article {
-    background: light-dark(#fff0cb, #392c20);
-  }
-  .forms img {
-    width: 100%;
-    height: auto;
-    grid-row: span 2;
-    align-self: center;
-    filter: drop-shadow(0 6px 5px #36160824);
-  }
-  .forms h3 {
-    font: 800 clamp(19px, 1.8vw, 25px)/1.3 var(--font-display);
-    margin: 0;
-  }
-  .forms p,
-  .delivery p {
-    line-height: 1.72;
-    margin: 0;
-    text-wrap: pretty;
-  }
-  .delivery,
-  .delivery div {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .delivery {
-    margin: 24px 0 0;
-    gap: 26px;
-    padding: 0 2%;
-  }
-  .delivery div {
-    font-size: 22px;
-    flex-shrink: 0;
-  }
-  @media (max-width: 900px) {
-    .forms {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    .forms article {
-      grid-template-columns: 76px 1fr;
-      gap: 10px 16px;
-    }
-    .forms img {
-      max-width: 76px;
-    }
-  }
-  @media (max-width: 540px) {
-    .forms article {
-      grid-template-columns: 52px 1fr;
-      align-items: center;
-    }
-    .forms img {
-      grid-row: auto;
-    }
-    .forms p {
-      grid-column: 1/-1;
-    }
-    .forms p,
-    .delivery p {
-      font-size: 15px;
-    }
-    .delivery {
-      display: block;
-      padding-inline: 6px;
-      margin-top: 17px;
-    }
-    .delivery div {
-      margin-bottom: 8px;
-    }
-  }
   .delivery-game {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: minmax(0, 480px) 1fr;
     gap: 24px;
     align-items: center;
   }
@@ -806,7 +733,7 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     }
     .field {
       width: 100%;
-      max-width: 680px;
+      max-width: 480px;
       justify-self: center;
     }
     .instructions {
@@ -858,39 +785,37 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
   }
   @media (max-width: 800px) {
     .game-main .game-hero {
-      padding-top: clamp(210px, 60vw, 340px);
+      padding-top: clamp(275px, 46svh, 535px);
     }
     .sunset {
-      height: clamp(246px, 68vw, 384px);
-      object-position: 88% 40%;
+      height: clamp(315px, 54svh, 620px);
+      object-position: 86% center;
+      mask-image: linear-gradient(black 76%, transparent 99%);
     }
     .game-hero:before {
-      background: linear-gradient(transparent 58%, #fff0cb 94%);
-      height: calc(clamp(246px, 68vw, 384px) + 2px);
+      background: linear-gradient(transparent 65%, #fff0cb 99%);
+      height: clamp(315px, 54svh, 620px);
     }
     .hero-copy {
       width: 100%;
-      padding: 0 12px 25px;
+      padding: 0 12px 14px;
     }
     .hero-copy h1 {
-      width: clamp(144px, 39vw, 212px);
+      width: clamp(140px, 42vw, 225px);
     }
     .hero-copy h2 {
-      margin: 10px 0 6px;
+      margin: 8px 0 14px;
       font-size: 21px;
     }
     .hero-copy p {
-      font-size: 14px;
-      margin-bottom: 16px;
-      max-width: 38ch;
+      display: none;
+    }
+    .media-tools {
+      margin-top: 16px;
     }
     .watch {
-      top: 10px;
-      left: 10px;
-      bottom: auto;
-      right: auto;
-      font-size: 12px;
-      padding: 9px 13px;
+      font-size: 13px;
+      padding: 10px 13px;
     }
     .features {
       font-size: 13px;
@@ -916,12 +841,6 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
 
   .gallery-head .sub-h2 {
     margin-bottom: 0.45rem;
-  }
-
-  .gallery-sub {
-    margin: 0;
-    color: var(--fg-muted);
-    font-size: 0.95rem;
   }
 
   .gallery-grid {
@@ -991,20 +910,6 @@ const gameJsonLd = buildCheekyRollJsonLd(locale, game, 'Oddknack');
     }
   }
   @media (max-width: 640px) {
-    .game-main {
-      padding-top: 0.5rem;
-    }
-
-    .crumb-row {
-      margin-bottom: 0.95rem;
-    }
-
-    .crumb-back {
-      min-block-size: 42px;
-      padding: 0;
-      font-size: 0.8rem;
-    }
-
     .sub-section {
       margin-top: 2.2rem;
     }

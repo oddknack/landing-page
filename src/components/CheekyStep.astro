@@ -1,49 +1,45 @@
 ---
 import { cheekyRollMediaBase, studioMedia } from '../lib/cheeky-media';
 
-
 interface Props { index: number; title: string }
 const { index, title } = Astro.props;
-const x = index === 0 ? 82 : 146;
+// Corner Roll (level 2), including the four-tile walk down the right side.
+const cells = [0, 1, 2, 3, 4, 5, 9, 14, 19, 24];
 const hedge = studioMedia + '/tile-hedge-meadow.webp';
+const x = index === 2 ? 320 : 128;
+const y = index === 2 ? 320 : 64;
 ---
 <button type="button" class="step-demo" data-step={index} aria-label={title} hidden={index !== 0}>
-  <svg viewBox="0 0 420 210" aria-hidden="true">
-    <rect width="420" height="210" fill="#abdb48" />
-    {[-14,50,114,178,242,306,370].map(left => (
-      <image href={hedge} x={left} y="-14" width="65" height="65"/>
-    ))}
-    {[[-14,50],[370,50],[-14,114],[114,114],[178,114],[242,114],[306,114],[370,114],[50,178]].map(([left,top])=>(
-      <image href={hedge} x={left} y={top} width="65" height="65"/>
-    ))}
-    <path d="M50 50H370V114H114V178H50Z" fill="#f3d6a0" stroke="#b98b50" stroke-width="3"/>
-    {[82,146,210,274,338].map(cx=>(
-      <rect x={cx-30} y="52" width="60" height="60" rx="9" fill="#ffe9bf" stroke="#fff5d7" stroke-width="2"/>
-    ))}
-    <rect x="52" y="116" width="60" height="60" rx="9" fill="#ffe9bf" stroke="#fff5d7" stroke-width="2"/>
-    <image href={studioMedia+'/nest-strawberry.webp'} x="244" y="50" width="60" height="60"/>
-    <image href={studioMedia+'/nest-blueberry.webp'} x="308" y="50" width="60" height="60"/>
-    {index < 2 && <image class:list={{ snack:index===1 }} href={studioMedia+'/snack-blueberry.webp'} x="126" y="60" width="40" height="44"/>}
-    {index === 0 && <image class="snack" href={studioMedia+'/snack-strawberry.webp'} x="59" y="59" width="46" height="46"/>}
-    {index === 2 && <path class="route" d="M175 82H317M303 69L317 82L303 95" fill="none" stroke="#334bd6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />}
-    {index < 2 && <g class="walk">
-      <image href={studioMedia+'/hamster-slim-front.webp'} x="52" y={index===0 ? 115 : 51} width="60" height="62"/>
-    </g>}
-    {index > 0 && <g class="ball">
-      <image href={cheekyRollMediaBase+'/hamster-ball-front.webp'} x="114" y="50" width="64" height="64"/>
-    </g>}
-    <g transform={`translate(${x} 82)`}>
-      <circle class="pulse" r="27" fill="none" stroke="#f90" stroke-width="5" />
+  <svg viewBox="0 0 384 384" aria-hidden="true">
+    <rect width="384" height="384" fill="#acdc4e"/>
+    {Array.from({length:49}, (_,i) => {
+      const col = i%7-1, row = Math.floor(i/7)-1;
+      const floor = col>=0 && col<5 && cells.includes(row*5+col);
+      const left = col*64+32, top = row*64+32;
+      return floor
+        ? <rect x={left+1} y={top+1} width="62" height="62" rx="8" fill="#ffe9bf" stroke="#fff5d7" stroke-width="2"/>
+        : <image href={hedge} x={left} y={top} width="65" height="65"/>;
+    })}
+    <image href={studioMedia+'/nest-cheese.webp'} x="226" y="32" width="60" height="60"/>
+    <image href={studioMedia+'/nest-acorn.webp'} x="290" y="288" width="60" height="60"/>
+    {index===0 && <>
+      <image class="cheese" href={studioMedia+'/snack-cheese.webp'} x="40" y="40" width="48" height="48"/>
+      <image class="acorn" href={studioMedia+'/snack-acorn.webp'} x="104" y="40" width="48" height="48"/>
+      <image class="collect" href={studioMedia+'/hamster-slim-front.webp'} x="34" y="98" width="60" height="60"/>
+    </>}
+    {index===1 && <path class="hint" d="M158 64H300M288 52L300 64L288 76" stroke="#364ee3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>}
+    {index<2 && <image class="ball" href={cheekyRollMediaBase+'/hamster-ball-front.webp'} x="96" y="32" width="64" height="64"/>}
+    {index>0 && <image class="slim" href={studioMedia+'/hamster-slim-front.webp'} x="290" y="34" width="60" height="60"/>}
+    <g class="hint" transform={`translate(${x} ${y})`}>
+      <circle class="pulse" r="28" fill="none" stroke="#ff9400" stroke-width="4"/>
       <g class="pointer">
-        <path d="M0 33V4a6 6 0 0 1 12 0v15a6 6 0 0 1 10 2a6 6 0 0 1 10 3q10-3 10 7v8q0 8-9 16H10L-9 37q-6-10 3-10Z" fill="#fff" stroke="#392616" stroke-linejoin="round" stroke-width="3.5"/>
+        <path d="M0 33V4a6 6 0 0 1 12 0v15a6 6 0 0 1 10 2a6 6 0 0 1 10 3q10-3 10 7v8q0 8-9 16H10L-9 37q-6-10 3-10Z" fill="white" stroke="#392616" stroke-linejoin="round" stroke-width="3"/>
       </g>
     </g>
-    {index===2 && [274,338].map((cx,i)=>(
-      <g transform={`translate(${cx} 41)`}>
-        <g class={i ? 'check second' : 'check'}>
-          <circle r="17" fill="#138640" stroke="white" stroke-width="3"/>
-          <path d="M-8 0L-2 6L9-6" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
+    {[[256,26],[320,286]].map(([cx,cy],i)=>(
+      <g class:list={['check',{visible:index>i+1, reveal:index===i+1}]} transform={`translate(${cx} ${cy})`}>
+        <circle r="15" fill="#138640" stroke="white" stroke-width="3"/>
+        <path d="M-7 0L-2 5L8-5" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
       </g>
     ))}
   </svg>
@@ -58,216 +54,173 @@ const hedge = studioMedia + '/tile-hedge-meadow.webp';
     touch-action: pan-y;
     border-radius: 16px;
     overflow: hidden;
-    background: #abdb48;
   }
   .step-demo[hidden] {
     display: none;
   }
-  .step-demo svg {
+  svg {
     display: block;
     width: 100%;
     height: auto;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .step-demo:not(.playing) .pointer {
-      animation: hint 1.25s ease-in-out infinite alternate;
-    }
-    @keyframes hint {
-      to {
-        transform: translate(3px, 7px);
-      }
-    }
-  }
-  .ball,
-  .snack {
+  .ball {
     transform-box: fill-box;
     transform-origin: center;
   }
-  .check,
-  [data-step='1'] .ball {
+  .check:not(.visible),
+  [data-step='0'] .ball,
+  [data-step='1'] .slim {
     opacity: 0;
   }
-  .playing :is(.pointer, .pulse, .snack, .walk, .ball, .route, .check) {
-    animation: var(--move) var(--play-time, 800ms) ease-in-out both;
+  .playing .hint {
+    opacity: 0;
   }
-  .pointer {
-    --move: tap;
+  .playing :is(.collect, .cheese, .acorn, .ball, .slim, .reveal) {
+    animation: var(--move) var(--play-time) linear both;
   }
-  .pulse {
-    --move: ripple;
-  }
-  .snack {
+  .collect {
     --move: collect;
   }
-  .walk {
-    --move: up;
+  .cheese {
+    --move: cheese;
   }
-  [data-step='1'] .walk {
-    --move: right;
+  .acorn {
+    --move: acorn;
   }
   .ball {
-    --move: puff;
+    --move: appear;
   }
-  [data-step='2'] .pointer {
-    --move: swipe;
-  }
-  [data-step='2'] .ball {
+  [data-step='1'] .ball {
     --move: roll;
   }
-  .route {
-    --move: fade;
+  .slim {
+    --move: appear;
   }
-  .check {
-    --move: tick;
+  [data-step='2'] .slim {
+    --move: walk;
   }
-  .check.second {
-    --move: done;
+  .reveal {
+    --move: delivered;
   }
-  @keyframes tap {
-    0%,
-    10% {
-      transform: translate(10px, 8px);
-    }
-    24% {
-      transform: scale(0.8);
-    }
-    37%,
-    100% {
-      opacity: 0;
-      transform: translate(8px, 12px);
-    }
-  }
-  @keyframes ripple {
-    0%,
-    16% {
-      opacity: 0;
-      transform: scale(0.6);
-    }
-    22% {
-      opacity: 1;
-    }
-    42%,
-    100% {
-      opacity: 0;
-      transform: scale(1.6);
-    }
+  [data-step='2'] .reveal {
+    --move: appear;
   }
   @keyframes collect {
-    0%,
+    0% {
+      transform: translate(0);
+    }
     40% {
-      transform: scale(1);
-    }
-    55%,
-    100% {
-      transform: scale(0);
-    }
-  }
-  @keyframes up {
-    0%,
-    30% {
-      transform: translateY(0);
-    }
-    55%,
-    100% {
       transform: translateY(-64px);
     }
-  }
-  @keyframes right {
-    0%,
-    30% {
-      transform: none;
-    }
-    54% {
-      opacity: 1;
-      transform: translateX(64px);
-    }
-    58%,
+    80%,
     100% {
-      opacity: 0;
-      transform: translateX(64px);
+      transform: translate(64px, -64px);
     }
-  }
-  @keyframes puff {
-    0%,
-    52% {
-      opacity: 0;
-      transform: scale(0.6);
-    }
-    64% {
+    80% {
       opacity: 1;
-      transform: scale(1.22);
-    }
-    75%,
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-  @keyframes swipe {
-    0%,
-    15% {
-      transform: translateX(0);
-    }
-    36% {
-      opacity: 1;
-      transform: translateX(120px);
-    }
-    43%,
-    100% {
-      opacity: 0;
-      transform: translateX(146px);
-    }
-  }
-  @keyframes fade {
-    0%,
-    32% {
-      opacity: 1;
-    }
-    46%,
-    100% {
-      opacity: 0;
-    }
-  }
-  @keyframes roll {
-    0%,
-    35% {
-      transform: none;
-    }
-    78%,
-    100% {
-      transform: translateX(192px) rotate(360deg);
-    }
-  }
-  @keyframes tick {
-    0%,
-    59% {
-      opacity: 0;
-      transform: scale(0.5);
-    }
-    68% {
-      opacity: 1;
-      transform: scale(1.2);
-    }
-    75%,
-    100% {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @keyframes done {
-    0%,
-    74% {
-      opacity: 0;
-      transform: scale(0.5);
-    }
-    82% {
-      opacity: 1;
-      transform: scale(1.2);
     }
     90%,
     100% {
+      opacity: 0;
+    }
+  }
+  @keyframes cheese {
+    0%,
+    30% {
       opacity: 1;
-      transform: none;
+    }
+    40%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes acorn {
+    0%,
+    70% {
+      opacity: 1;
+    }
+    80%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes appear {
+    0%,
+    80% {
+      opacity: 0;
+    }
+    94%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes delivered {
+    0%,
+    52% {
+      opacity: 0;
+    }
+    62%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes roll {
+    0% {
+      transform: translateX(0) rotate(0);
+    }
+    82% {
+      opacity: 1;
+    }
+    82%,
+    100% {
+      transform: translateX(192px) rotate(360deg);
+    }
+    94%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes walk {
+    0% {
+      transform: translateY(0);
+    }
+    22% {
+      transform: translateY(64px);
+    }
+    44% {
+      transform: translateY(128px);
+    }
+    66% {
+      transform: translateY(192px);
+      opacity: 1;
+    }
+    88%,
+    100% {
+      transform: translateY(256px);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pointer {
+      animation: tap 1s ease-in-out infinite alternate;
+    }
+    [data-step='1'] .pointer {
+      animation-name: swipe;
+    }
+    @keyframes tap {
+      to {
+        transform: translateY(7px);
+      }
+    }
+    @keyframes swipe {
+      to {
+        transform: translateX(112px);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .playing :is(.collect, .cheese, .acorn, .ball, .slim, .reveal) {
+      animation-duration: 0s;
     }
   }
 </style>

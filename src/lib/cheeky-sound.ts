@@ -17,25 +17,6 @@ function blocked() {
   );
 }
 
-const floating = document.querySelector<HTMLElement>('.floating-sound');
-const inline = new Set<Element>();
-function updateFloating() {
-  if (floating) floating.hidden = !enabled || inline.size > 0;
-}
-const visibility = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (entry.intersectionRatio >= 0.9) inline.add(entry.target);
-      else inline.delete(entry.target);
-    }
-    updateFloating();
-  },
-  { threshold: 0.9, rootMargin: '-76px 0px 0px 0px' },
-);
-buttons.forEach((button) => {
-  if (!floating?.contains(button)) visibility.observe(button);
-});
-
 function mix() {
   if (!context) return;
   if (blocked()) {
@@ -69,10 +50,9 @@ function play(id: Track, rate = 1) {
 }
 
 function render() {
-  updateFloating();
   buttons.forEach((button) => {
     button.setAttribute('aria-pressed', String(enabled));
-    button.querySelector('span')!.textContent = (enabled ? button.dataset.off : button.dataset.on) || '';
+    button.title = (enabled ? button.dataset.off : button.dataset.on) || '';
   });
 }
 
