@@ -232,11 +232,7 @@ export const ko: SiteContent = {
     emailPlaceholder: 'player@example.com',
     submitBtn: '신호 보내기',
     channelsHead: 'STUDIO CHANNELS',
-    channels: [
-      { label: 'itch.io 스튜디오 페이지', href: 'https://oddknack.itch.io', badge: 'LIVE ↗' },
-      { label: 'GitHub', href: '#signal', badge: 'SOON' },
-      { label: 'X / Bluesky', href: '#signal', badge: 'SOON' },
-    ],
+    itchStudioLabel: 'itch.io 스튜디오 페이지',
     presskitBtn: '프레스킷 & 로고팩',
     copyright: '© 2026 Oddknack Studio',
     pkTitle: '공식 로고 & 브랜드 컬러',

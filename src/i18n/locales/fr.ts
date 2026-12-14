@@ -232,11 +232,7 @@ export const fr: SiteContent = {
     emailPlaceholder: 'joueur@exemple.com',
     submitBtn: 'Envoyer',
     channelsHead: 'CANAUX DU STUDIO',
-    channels: [
-      { label: 'Studio sur itch.io', href: 'https://oddknack.itch.io', badge: 'LIVE ↗' },
-      { label: 'GitHub', href: '#signal', badge: 'SOON' },
-      { label: 'X / Bluesky', href: '#signal', badge: 'SOON' },
-    ],
+    itchStudioLabel: 'Studio sur itch.io',
     presskitBtn: 'Press Kit & Logos',
     copyright: '© 2026 Oddknack Studio',
     pkTitle: 'Logos officiels & Palette',
