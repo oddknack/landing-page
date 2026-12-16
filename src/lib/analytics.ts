@@ -17,6 +17,7 @@ export function setupAnalytics() {
   const live = ['oddknack.com', 'www.oddknack.com'].includes(location.hostname);
   if (!live && !import.meta.env.DEV) return;
   const ga = window as AnalyticsWindow;
+  // QA can inspect the local dataLayer without sending events to production.
   const qa = new URLSearchParams(location.search).get('utm_source') === 'oddknack_qa';
   const game = panel.dataset.page === 'cheeky-roll';
   const context = { game_id: 'cheeky-roll', page_type: game ? 'detail' : 'studio', locale: panel.dataset.locale! };
@@ -65,7 +66,7 @@ export function setupAnalytics() {
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
       });
-      if (live) {
+      if (live && !qa) {
         const tag = document.createElement('script');
         tag.async = true;
         tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
